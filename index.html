@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <!-- TITLE -->
+  <title>PixelPlay Portal</title>
+  <!-- CSS FILE -->
+  <link rel="stylesheet" type="text/css" href="Scss/home.css" />
+  <!-- responsive file -->
+  <link rel="stylesheet" type="text/css" href="Scss/resposnive.css" />
+  <!--  FAVICON -->
+  <link rel="icon" type="image/x-icon" href="Img/logo/PixelPlay.png" />
+  <!--  font awesome -->
+  <!-- <script src="https://kit.fontawesome.com/cb104e752f.js" crossorigin="anonymous"></script> -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css">
+
+  <!-- Css animation -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <!-- Aos animation -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <!-- Bootstrap CSS v5.2.1 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+  <!-- Add the slick-theme.css for default styling -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+  <!-- Add the slick-theme.css if you want default styling -->
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+</head>
+
+<body>
+  <style>
+    @font-face {
+      font-family: "Starzone";
+      src: url("Font/starzone-scifi-game-font/Web-TT/Starzone.ttf") format("truetype"),
+        url("Font/starzone-scifi-game-font/OpenType-TT/Starzone.ttf") format("truetype"),
+        url("Font/starzone-scifi-game-font/OpenType-PS/Starzone.otf") format("opentype"),
+        url("Font/starzone-scifi-game-font/Web-PS/Starzone.otf") format("opentype");
+    }
+
+    @font-face {
+      font-family: "CustomFont1";
+      src: url("Font/oxstar-font/OpenType-TT/Oxstars-Regular.ttf");
+    }
+
+    @font-face {
+      font-family: "CustomFont2";
+      src: url("Font/oxstar-font/Web-TT/Oxstars-Regular.ttf");
+    }
+  </style>
+
+  <!--------------------------------------- Navbar ------------------------------->
+
+  <div class="search__wrap text-center">
+    <div class="serch-type">
+      <h2 class="title-s">... <span>Search Here</span> ...</h2>
+      <input placeholder="Type here" class="ser-big"/>
+      <div class="aline"></div>
+      <i class="fa-brands fa-searchengin" id="search-section-ic"></i>
+    </div>
+    <button class="item-6" id="sandbox-two">
+      <span class="inner">
+        <span class="label">Close</span>
+        </span>
+    </button>
+  </div>
+
+  <header class="pixel-head" id="pix-head">
+    <!-- Background-part -->
+    <div class=" back-one-part ">
+      <div id="background-part-sec"></div>
+      <!-- <div id="background-part-sec-two"></div>
+     <div id="background-part-sec-three"></div> -->
+    </div>
+
+    <!-- Menu + Logo -->
+
+    <div class="logo-menu-part" id="logo-menu-partt">
+      <!-- logo -->
+
+      <div class="pixel-nav" id="pix-nav">
+       <a href="index.html"> <img src="Img/logo/PixelPlay.png" class="logo-sec" alt="PIXEL PLAY PORTAL" /></a>
+      </div>
+
+      <!-- Menu -->
+
+      <div class="pixel-menu-section" id="pix-menu-section">
+        <ul class="pixel-menu">
+          <!-- home -->
+          <li class="nav-item"> 
+            <a href="index.html"  class="nav-link text-uppercase act" onclick="changeActiveClass(event)">home</a>
+          </li>
+          <!-- arcade -->
+          <li class="nav-item">
+            <a href="#arcade-section" class="nav-link text-uppercase "onclick="changeActiveClass(event)">arcade</a>
+          </li>
+          <!-- event -->
+          <li class="nav-item">
+            <a href="#event-section" class="nav-link text-uppercase" onclick="changeActiveClass(event)">event</a>
+          </li>
+          <!-- contact -->
+          <li class="nav-item">
+            <a href="#contact" class="nav-link text-uppercase" onclick="changeActiveClass(event)">Contact</a>
+          </li>
+
+          <!-- search box -->
+
+          <div class=" nav-link search-box" id="search-sec-p" >
+            <i class="fa-solid fa-magnifying-glass search-icon" ></i>
+          </div>
+
+          <!-- settings  -->
+
+          <button class='nav-link text-uppercase setting-part' onclick="changeActiveClass(event)">settings</button>
+
+          <!-- login  -->
+
+          <li class="nav-item login-section" id="loginButton">
+            <a href="login.html" class="nav-link text-uppercase" onclick="changeActiveClass(event)"> <i
+                class="fa-solid fa-right-to-bracket login-logo"></i>login</a>
+          </li>
+
+          <!-- more -->
+
+          <div class="dropdown more-part-section">
+            <button type="button" class="btn  dropdown-toggle nav-link text-uppercase more-part-drop"
+              data-bs-toggle="dropdown" >
+              More
+            </button>
+            <ul class="dropdown-menu more-section">
+              <li><a class="dropdown-ite nav-link text-uppercase" href="profile.html" onclick="changeActiveClass(event)">Profile</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="#characters" onclick="changeActiveClass(event)">Character</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="about.html" onclick="changeActiveClass(event)">about</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="intro.html" onclick="changeActiveClass(event)">intro</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="news.html" onclick="changeActiveClass(event)">news</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="wallpaper.html" onclick="changeActiveClass(event)">wallpaper</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="tournament.html" onclick="changeActiveClass(event)">tournament</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="Quaver/music.html" onclick="changeActiveClass(event)">music</a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="trending.html" onclick="changeActiveClass(event)">trending </a></li>
+              <li><a class="dropdown-ite nav-link text-uppercase" href="stream.html" onclick="changeActiveClass(event)">game stream</a></li>
+            </ul>
+          </div>
+        </ul>
+
+        <!-- search box two  -->
+     
+      
+        <div class="search-box-two">
+          <button class="btn-search" id="search-sec-p-two"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+
+      <!-- Hamburger-part -->
+
+      <svg class="ham ham6 ham-part-section" viewBox="0 0 100 100" width="80" onclick="this.classList.toggle('active')">
+        <path class="line top"
+          d="m 30,33 h 40 c 13.100415,0 14.380204,31.80258 6.899646,33.421777 -24.612039,5.327373 9.016154,-52.337577 -12.75751,-30.563913 l -28.284272,28.284272">
+        </path>
+        <path class="line middle"
+          d="m 70,50 c 0,0 -32.213436,0 -40,0 -7.786564,0 -6.428571,-4.640244 -6.428571,-8.571429 0,-5.895471 6.073743,-11.783399 12.286435,-5.570707 6.212692,6.212692 28.284272,28.284272 28.284272,28.284272">
+        </path>
+        <path class="line bottom"
+          d="m 69.575405,67.073826 h -40 c -13.100415,0 -14.380204,-31.80258 -6.899646,-33.421777 24.612039,-5.327373 -9.016154,52.337577 12.75751,30.563913 l 28.284272,-28.284272">
+        </path>
+      </svg>
+
+    </div>
+    </div>
+
+    <!-- title text part -->
+
+    <div class="main-name-part">
+      <h1 class="text-uppercase main-name">Pixel</h1>
+      <p class="text-uppercase main-name-two"> play portal</p>
+      <div class="glowing-part ">
+        <p class="text-uppercase main-name-three" id="glowing_text"> Gateway to the gaming worlds</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ---Arcade section--- -->
+
+  <div class="arcade-section-part" id="arcade-section">
+    <div class="arcade-title-part">
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img">
+      <p class="text-uppercase arcade-title ">Arcade</p>
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img-two">
+    </div>
+  </div>
+
+
+  <div class="arcade-head-part">
+    <div class="container-fluid">
+      <div class="row slick-slider-one">
+        <div class="col-xl-4">
+          <div class=" card arcade-card-one">
+            <div class="img-part-main-arc">
+              <img src="Img/arcade-part/arcade-card/rdr2.jpg" class="card-img-top arcade-card-img"
+                alt="Red Dead Redemption 2 ">
+              <img src="Img/arcade-part/arcade-card/rdr2_hover.png" class="ca-arc-hov-img" alt="Red Dead Redemption 2">
+            </div>
+            <div class="card-body arcade-body-card">
+              <h5 class="text-uppercase card-title arcade-t-card">Red Dead Redemption 2</h5>
+              <p class="card-text arcade-b-card">TRed Dead Redemption 2 is a 2018 action-adventure game developed and published by Rockstar Games. A bounty system governs the response of law enforcement and bounty hunters to crimes committed by the player.</p>
+              <div class="button-card-part">
+                <button type="button"
+                  class="btn text-uppercase btn-primary arcade-btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;view more</button>
+                <p class="button-card-part-price"><i class="fa-solid fa-skull-crossbones"></i></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4 gap-3">
+          <div class="card arcade-card-one">
+            <div class="img-part-main-arc">
+              <img src="Img/arcade-part/arcade-card/er.jpg" class="card-img-top arcade-card-img"
+                alt="Red Dead Redemption 2 ">
+              <img src="Img/arcade-part/arcade-card/er_hover.png" class="ca-arc-hov-img" alt="Red Dead Redemption 2"
+                style="width: auto!important; top:7px; right: 4rem;">
+            </div>
+            <div class="card-body arcade-body-card">
+              <h5 class="text-uppercase card-title arcade-t-card">Elden Ring</h5>
+              <p class="card-text arcade-b-card">THE NEW FANTASY ACTION RPG. Rise, Tarnished, and be guided by grace to brandish the power of the Elden Ring and become an Elden Lord in the Lands Between.</p>
+                <div class="button-card-part">
+                  <button type="button"
+                    class="btn text-uppercase btn-primary arcade-btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;view more</button>
+                  <p class="button-card-part-price"><i class="fa-solid fa-skull-crossbones"></i></p>
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="card arcade-card-one">
+            <div class="img-part-main-arc">
+              <img src="Img/arcade-part/arcade-card/nier.jpg" class="card-img-top arcade-card-img"
+                alt="Red Dead Redemption 2 ">
+              <img src="Img/arcade-part/arcade-card/nier_hover.png" class="ca-arc-hov-img" alt="Red Dead Redemption 2"
+                style="    height: 284px !important; width: auto !important; top: 5rem; right: 2rem;">
+            </div>
+            <div class="card-body arcade-body-card">
+              <h5 class="text-uppercase card-title arcade-t-card">NieR: Automata</h5>
+              <p class="card-text arcade-b-card">NieR: Automata tells the story of androids 2B, 9S and A2 and their battle to reclaim the machine-driven dystopia overrun by powerful machines.</p>
+              <div class="button-card-part">
+                <button type="button"
+                  class="btn text-uppercase btn-primary arcade-btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;view more</button>
+                <p class="button-card-part-price"><i class="fa-solid fa-skull-crossbones"></i></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="card arcade-card-one">
+            <div class="img-part-main-arc">
+              <img src="Img/arcade-part/arcade-card/gta5.jpg" class="card-img-top arcade-card-img"
+                alt="Red Dead Redemption 2 ">
+              <img src="Img/arcade-part/arcade-card/gta5_hover.png" style="width: 26rem !important;
+            height: 18rem !important; top: 5rem; right: -2rem;" class="ca-arc-hov-img" alt="Red Dead Redemption 2">
+            </div>
+            <div class="card-body arcade-body-card">
+              <h5 class="text-uppercase card-title arcade-t-card">Grand Theft Auto V</h5>
+              <p class="card-text arcade-b-card">Grand Theft Auto V is a 2013 action-adventure game developed by Rockstar North and published by Rockstar Games. It is the seventh main entry in the Grand Theft Auto series, following 2008's Grand Theft Auto IV, and the fifteenth instalment overall.</p>
+              <div class="button-card-part">
+                <button type="button"
+                  class="btn text-uppercase btn-primary arcade-btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;view more</button>
+                <p class="button-card-part-price"><i class="fa-solid fa-skull-crossbones"></i></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="card arcade-card-one">
+            <div class="img-part-main-arc">
+              <img src="Img/arcade-part/arcade-card/minecraft.jpg" class="card-img-top arcade-card-img"
+                alt="Red Dead Redemption 2 ">
+              <img src="Img/arcade-part/arcade-card/mine_hover.png" class="ca-arc-hov-img" alt="Red Dead Redemption 2"
+                style="    width: 27rem !important; height: 16rem !important; top: 6rem; right: 0rem;">
+            </div>
+            <div class="card-body arcade-body-card">
+              <h5 class="text-uppercase card-title arcade-t-card">Minecraft</h5>
+              <p class="card-text arcade-b-card">Minecraft is a 2011 sandbox game developed by Mojang Studios and originally released in 2009. The game was created by Markus "Notch" Persson in the Java programming language.
+              </p>
+              <div class="button-card-part">
+                <button type="button"
+                  class="btn text-uppercase btn-primary arcade-btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;view more</button>
+                <p class="button-card-part-price"><i class="fa-solid fa-skull-crossbones"></i></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-4">
+          <div class="card arcade-card-one">
+            <div class="img-part-main-arc">
+              <img src="Img/arcade-part/arcade-card/dota2.jpg" class="card-img-top arcade-card-img"
+                alt="Red Dead Redemption 2 ">
+              <img src="Img/arcade-part/arcade-card/dota2_hover.png" class="ca-arc-hov-img" alt="Red Dead Redemption 2"
+                style="    height: 320px !important; width: 435px !important; top: 4rem; right: 0rem;">    
+            </div>
+            <div class="card-body arcade-body-card">
+              <h5 class="text-uppercase card-title arcade-t-card">Dota 2</h5>
+              <p class="card-text arcade-b-card">Dota 2 is a 2013 multiplayer online battle arena video game by Valve. The game is a sequel to Defense of the Ancients, a community-created mod for Blizzard Entertainment's Warcraft III: Reign of Chaos.</p>
+                <div class="button-card-part">
+                  <button type="button"
+                    class="btn text-uppercase btn-primary arcade-btn">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;view more</button>
+                  <p class="button-card-part-price"><i class="fa-solid fa-skull-crossbones"></i></p>
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arc-btn-mor">
+      <button class="text-uppercase  arcade-card-more-btn common-btn-part" id="arcade-sec-expl-btn">Explore</button>
+    </div>
+  </div>
+
+
+
+  <!-- ---Event section--- -->
+
+  <div class="arcade-section-part" id="event-section">
+    <div class="arcade-title-part">
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img">
+      <p class="text-uppercase arcade-title">event</p>
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img-two">
+    </div>
+  </div>
+
+  <!-- <h2>Upcoming Events</h2>
+      <div class="event-card">
+        <h3>Ultimate Gamer Challenge</h3>
+        <p>Date: March 1, 2024 - March 31, 2024</p>
+        <p>Description: Compete in various gaming tasks and challenges to prove yourself as the ultimate gamer!</p>
+        <a href="#" class="btn">Learn More</a>
+      </div> -->
+
+  <div class="container-fliud">
+    <div class="event-section-part">
+      <div class="row">
+        <div class="col-lg-6 event-part-two-one">
+          <p class="event-join-t">Lets Join Our ESport <span id="event-gm-join-t">Gaming </span>Events</p>
+          <p class="event-dis">Experience the thrill of competitive gaming in our ESport events. Join us for
+            exhilarating matches and exclusive tournaments.</p>
+          <button class="text-uppercase common-btn-part event-btn">Know More</button>
+        </div>
+        <div class="col-lg-6 event-part-two-sec">
+          <img src="Img/event-part/event-part-img.png" alt="event-one" class="event-one-img">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Character-section -->
+
+  <div class="arcade-section-part" id="characters">
+    <div class="arcade-title-part">
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img">
+      <p class="text-uppercase arcade-title" id="char-t">Characters</p>
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img-two">
+    </div>
+  </div>
+
+  <div class="container-fliud char-sec-main">
+
+    <div class="charc-tit">
+      <p class="text-uppercase character-title">Explore iconic gaming characters from various franchises.</p>
+    </div>
+
+    <div class="video-container">
+      <div class="v-c-a">
+        <video id="myVideo" autoplay loop playsinline muted
+          style="#myVideo:hover { .video-controls{ opacity: 1 !important; }} ">
+          <!-- Added muted attribute -->
+          <source src="video/character-part/girl-charc.mp4" type="video/mp4" class="video-part-ca-a">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-bar-part-c">
+        <div class="video-controls">
+          <!-- Add default video controls here -->
+          <button class="play-btn-char" onclick="document.querySelector('video').play()"><i class="fa-solid fa-play"
+              id="fonts-play"></i></button>
+          <button class="pause-btn-char" onclick="document.querySelector('video').pause()"><i class="fa-solid fa-pause"
+              id="fonts-play"></i></button>
+          <button class="svg-butn-part" onclick="toggleMute()">
+            <svg class="vol-sec-svg mute" id="fonts-play" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink"
+              viewBox="0 0 1024 768" enable-background="new 0 0 1024 768" xml:space="preserve">
+              <path
+                d="M578.135,106.298c-11.136-6.299-24.275-6.076-35.245,0.494c-0.501,0.334-0.994,0.675-1.454,1.058L386.939,238.584H265.662
+                      c-6.299,0-11.414,5.123-11.414,11.421v216.649c0,3.063,1.225,5.957,3.334,8.087c2.186,2.103,5.018,3.327,8.08,3.327l120.99-0.056
+                      l154.399,141.871c0.612,0.501,1.226,0.96,1.837,1.336c5.632,3.396,11.859,5.065,18.04,5.065c5.902,0,11.805-1.503,17.205-4.564
+                      c11.414-6.403,18.207-18.138,18.207-31.403V137.756C596.342,124.498,589.549,112.756,578.135,106.298L578.135,106.298z
+                      M573.514,590.317c0,4.914-2.449,9.243-6.569,11.582c-1.782,1.017-6.236,2.909-11.414,0.278L402.46,461.601v-51.962
+                      c0-6.278-5.06-11.415-11.345-11.415c-6.354,0-11.422,5.137-11.422,11.415v45.545l-102.609,0.056v-193.82h102.609v45.601
+                      c0,6.285,5.068,11.415,11.422,11.415c6.285,0,11.345-5.129,11.345-11.415v-51.726l152.902-129.343
+                      c5.233-2.735,9.8-0.787,11.582,0.216c4.12,2.338,6.569,6.681,6.569,11.588V590.317L573.514,590.317z" />
+              <path class="circle_sm" d="M744.895,358.302c0-68.104-45.714-128.849-111.191-147.78c-6.069-1.726-12.361,1.726-14.087,7.795
+                      c-1.782,6.014,1.726,12.361,7.795,14.101c55.734,16.133,94.654,67.916,94.654,125.884c0,58.018-38.92,109.813-94.654,125.905
+                      c-6.069,1.78-9.577,8.06-7.795,14.128c1.447,5.012,5.957,8.24,10.913,8.24c1.058,0,2.115-0.167,3.174-0.432
+                      C699.182,487.214,744.895,426.397,744.895,358.302L744.895,358.302z" />
+              <path class="circle_lg" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"
+                stroke-miterlimit="10" d="M640.838,142.911
+                      c0,0,168.676,15.663,168.676,221.688c0,206.024-170.985,225.704-212.049,225.704c-41.064,0-212.451-26.556-212.451-224.926
+                      S559.15,139.698,596.73,139.698c37.582,0-192.841,430.925-192.841,430.925" />
+            </svg>
+          </button>
+          <input class="vid-car-bar" type="range" min="0" max="100" value="0"
+            onchange="document.querySelector('video').volume = this.value / 100">
+        </div>
+      </div>
+
+    </div>
+    <div class="char-btn-sec">
+      <button class="text-uppercase  character-btn-p">watch more<i class="fa-solid fa-angles-right"
+          id="char-btn-i"></i></button>
+    </div>
+  </div>
+
+
+  <!-- Contact-part -->
+
+  <div class="arcade-section-part" id="contact">
+    <div class="arcade-title-part">
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img">
+      <p class="text-uppercase arcade-title">Contact</p>
+      <img src="Img/arcade-part/logo/logo.png" alt="" id="arcade-img-two">
+    </div>
+  </div>
+
+  <div class="container-fluid footer-section">
+
+    <div class="footer-head">
+      <p class="text-uppercase footer-title">Feel free to contact us if you need any assistance, any help or another
+        question.</p>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 col-12">
+        <form action="contact.html" class="contFrm" method="POST">
+          <input type="text" name="name" placeholder="Your Name" class="inptFld foot-name" required />
+          <input type="email" name="email" placeholder="Email Address" class="inptFld foot-email" required />
+          <input type="text" name="sub" placeholder="Subject" class="inptFld foot-numb" required />
+          <textarea class="inptFld foot-message" rows="" cols="" placeholder="Your Message..." required></textarea>
+          <div class="foot-button ">
+            <input type="submit" name="submit" value="SUBMIT" class="inptBtn footer-btn common-btn-part " />
+          </div>
+        </form>
+      </div>
+      <div class="col-md-6 col-12">
+        <div class="footer-address-section">
+          <i class="fa-solid fa-location-dot" id="foot-icons-part"></i>
+          <p id="add-dis">
+            D.NO-5-87-3A, GUNTUPALLI LAKSHMI NILAYAM NEAR PMG COMPLEX, Main Rd, Lakshmipuram, Guntur, Andhra Pradesh
+            522007, India
+          </p>
+        </div>
+        <div class="footer-mail-section">
+          <a href="mailto:pixelplay@gmail.com"><i class="fa-solid fa-envelope" id="foot-icons-part"></i></a>
+          <a href="mailto:pixelplay@gmail.com" id="mail-dis">pixelplay@gmail.com</a>
+        </div>
+        <div class="footer-number-section">
+          <a href="tel:+91 123-456-7899"><i class="fa-solid fa-phone" id="foot-icons-part"></i></a>
+          <a href="tel:+91 123-456-7899" id="num-dis">+91 123-456-7899</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---Copy right section--- -->
+
+  <div class="copyright-section">
+    <div class="copy-right-text">
+      <p>Copyright © Pixel Portal 2024, All Rights Reserved.</p>
+    </div>
+
+    <div class="copyright-fonts">
+      <a class="font-cont" href="http://www.facebook.com"><i class="fa-brands fa-facebook-f" id="fonts-event"></i></a>
+      <a class="font-cont" href="http://www.twitter.com"><i class="fa-brands fa-twitter" id="fonts-event"></i></a>
+      <a class="font-cont" href="http://www.pinterest.com"><i class="fa-brands fa-pinterest" id="fonts-event"></i></a>
+      <a class="font-cont" href="http://www.instagram.com"><i class="fa-brands fa-instagram " id="fonts-event"></i></a>
+    </div>
+
+  </div>
+
+
+
+  <!-- <h1>Welcome to Your Website</h1>
+  <div id="loggedInUserInfo"></div> -->
+
+  <button onclick="goToTop()" id="goToTopBtn" title="Go to top"><i class="fa-solid fa-chevron-up"
+      id="top-btn-par"></i></button>
+  <div id="star-container"></div>
+  <!-- -------------------------END------------------------- -->
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/character.js"></script>
+  
+  <script src="js/login.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- ----------------------- LIBRARIES-PART ------------------------- -->
+
+  <!--  Custom scripts Bootstrap JavaScript Libraries for this template -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+
+  <!--  Custom scripts slick slider for this template -->
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+  
+  
+  <!--  Custom scripts animation for this template-->
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+  <!-- ============SCRIPT FOR ANIMATION=============== -->
+
+  <!-- <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+  </script> -->
+
+
+  <!-- JavaScript -->
+  
+  <script>
+    $(document).ready(function () {
+      // Initialize slick slider when screen size is 800px
+      function initSlickSlider() {
+        $('.slick-slider-one').slick({
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          autoplay: true,
+          autoplaySpeed: 2000,
+        });
+      }
+
+      // Call the function initially
+      if ($(window).width() <= 800) {
+        initSlickSlider();
+      }
+
+      // Call the function on window resize
+      $(window).resize(function () {
+        if ($(window).width() <= 800) {
+          // Destroy slick slider if it's already initialized
+          if ($('.slick-slider-one').hasClass('slick-initialized')) {
+            $('.slick-slider-one').slick('unslick');
+          }
+          // Initialize slick slider
+          initSlickSlider();
+        }
+      });
+    });
+  </script>
+
+    <script>
+      window.aichatBotConfig = {
+      chatbotId: "6CZNUQBXWXF5JB8",
+      }
+      </script>
+      <script
+      src="https://preprodweb.chatwit.ai/widget.js"
+      id="6CZNUQBXWXF5JB8"
+      defer>
+      </script>
+</body>
+
+</html>
