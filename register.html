@@ -196,11 +196,30 @@
 
     .faction input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 
-    .faction input:checked + span {
-      border-color: var(--accent-2);
-      color: #ffe4a8;
-      background: rgba(243, 213, 153, .08);
+    .faction span svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+    .faction label.alliance span { border-color: rgba(74, 134, 216, .5); color: #cfe0f8; background: rgba(40, 76, 130, .16); }
+    .faction label.horde span { border-color: rgba(184, 84, 79, .5); color: #f5d2cd; background: rgba(120, 36, 34, .16); }
+
+    .faction label.alliance span svg { color: #f0cf8e; }
+    .faction label.horde span svg { color: #f2a49b; }
+
+    .faction label.alliance input:checked + span {
+      border-color: #4a86d8;
+      color: #d3e6ff;
+      background: linear-gradient(180deg, rgba(58, 110, 190, .28), rgba(30, 62, 116, .34));
+      box-shadow: 0 0 16px rgba(74, 134, 216, .28), inset 0 1px 0 rgba(190, 220, 255, .18);
     }
+
+    .faction label.horde input:checked + span {
+      border-color: #b8544f;
+      color: #ffd6d0;
+      background: linear-gradient(180deg, rgba(160, 44, 40, .3), rgba(92, 24, 24, .38));
+      box-shadow: 0 0 16px rgba(184, 84, 79, .3), inset 0 1px 0 rgba(255, 200, 190, .14);
+    }
+
+    .faction label.alliance:hover span { border-color: rgba(74, 134, 216, .7); }
+    .faction label.horde:hover span { border-color: rgba(184, 84, 79, .7); }
 
     .check {
       display: flex;
@@ -332,8 +351,27 @@
         <div class="field">
           <span class="lab">Сторона</span>
           <div class="faction">
-            <label><input type="radio" name="side" value="alliance" checked /><span>◆ Альянс</span></label>
-            <label><input type="radio" name="side" value="horde" /><span>◆ Орда</span></label>
+            <label class="alliance">
+              <input type="radio" name="side" value="alliance" checked />
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 1.8l2.4 2 3.1-.6.6 3.1 2.8 1.4-1.4 2.8 1.4 2.8-2.8 1.4-.6 3.1-3.1-.6-2.4 2-2.4-2-3.1.6-.6-3.1L3.1 14.5 4.5 11.7 3.1 8.9l2.8-1.4.6-3.1 3.1.6z" />
+                  <circle cx="12" cy="11.6" r="3.6" />
+                  <path d="M10.5 10.8h.01M13.5 10.8h.01M12 12.3v1.5" stroke-linecap="round" />
+                </svg>
+                Альянс
+              </span>
+            </label>
+            <label class="horde">
+              <input type="radio" name="side" value="horde" />
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2.2c3 2.4 4.7 5.5 4.7 8.8 0 4.3-2 7.5-4.7 9.6-2.7-2.1-4.7-5.3-4.7-9.6 0-3.3 1.7-6.4 4.7-8.8z" />
+                  <path d="M12 6.4v10.4M9.2 9.4c-.7 1.3-1 2.6-1 3.9 0 2.5 1.1 4.6 2.6 6M14.8 9.4c.7 1.3 1 2.6 1 3.9 0 2.5-1.1 4.6-2.6 6" stroke-linecap="round" />
+                </svg>
+                Орда
+              </span>
+            </label>
           </div>
         </div>
         <div class="field">
