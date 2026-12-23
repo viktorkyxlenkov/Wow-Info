@@ -16,10 +16,10 @@
       --bg-3: #12203a;
       --ink: #f4efe4;
       --muted: #a9b5cb;
-      --accent: #f3d599;
-      --accent-2: #e9c88d;
+      --accent: #8fcbff;
+      --accent-2: #d4ecff;
       --line: rgba(172, 189, 229, .16);
-      --gold: #ffdc91;
+      --gold: #d4ecff;
       --radius: 14px;
       --max: 1200px;
     }
@@ -31,7 +31,7 @@
     body {
       margin: 0;
       background:
-        radial-gradient(1100px 520px at 50% -10%, rgba(243, 213, 153, .10), transparent 65%),
+        radial-gradient(1100px 520px at 50% -10%, rgba(143, 203, 255, .10), transparent 65%),
         radial-gradient(800px 420px at 92% 30%, rgba(172, 189, 229, .07), transparent 65%),
         var(--bg);
       color: var(--ink);
@@ -109,7 +109,7 @@
     .card {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: linear-gradient(160deg, var(--bg-2), rgba(11, 4, 6, .5));
+      background: linear-gradient(160deg, var(--bg-2), rgba(4, 10, 22, .5));
       padding: 24px;
     }
 
@@ -119,7 +119,7 @@
       top: 0;
       z-index: 40;
       background: #080f1ef7;
-      border-bottom: 1px solid rgba(213, 189, 132, .22);
+      border-bottom: 1px solid rgba(143, 203, 255, .22);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
@@ -153,12 +153,12 @@
       font-family: "Cinzel", Georgia, "Times New Roman", serif;
       font-size: 34px;
       letter-spacing: .04em;
-      background: linear-gradient(180deg, #fffaf0 0%, #ffe3ae 34%, #f0c986 62%, #b9853d 100%);
+      background: linear-gradient(180deg, #f5fbff 0%, #c7e7ff 34%, #8fcbff 62%, #3f7fc4 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: #f3d599;
+      color: #8fcbff;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 20px rgba(243, 213, 153, .5)) drop-shadow(0 2px 3px rgba(0, 0, 0, .75));
+      filter: drop-shadow(0 0 20px rgba(143, 203, 255, .5)) drop-shadow(0 2px 3px rgba(0, 0, 0, .75));
     }
 
     .brand .word b { font-weight: 700; }
@@ -213,7 +213,7 @@
     .menu a:hover,
     .menu > li:hover > a,
     .menu > li:hover > button,
-    .menu > li:focus-within > button { color: #ffdaa0; }
+    .menu > li:focus-within > button { color: #d4ecff; }
 
     .menu .caret {
       width: 6px;
@@ -256,7 +256,7 @@
       text-decoration: none;
     }
 
-    .sub a:hover { background: rgba(255, 255, 255, .045); color: #ffdaa0; }
+    .sub a:hover { background: rgba(255, 255, 255, .045); color: #d4ecff; }
 
     .top-actions {
       display: flex;
@@ -277,16 +277,16 @@
       text-transform: none;
     }
 
-    .top-actions .btn:hover { background: #22314b; border-color: #d4ad6d; color: #ffe4a8; }
+    .top-actions .btn:hover { background: #22314b; border-color: #8fcbff; color: #d4ecff; }
 
     .top-actions .btn.primary {
-      border-color: rgba(202, 158, 88, .37);
-      background: rgba(200, 149, 69, .05);
-      color: #ffdc9e;
+      border-color: rgba(143, 203, 255, .37);
+      background: rgba(143, 203, 255, .05);
+      color: #d4ecff;
       font-weight: 600;
     }
 
-    .top-actions .btn.primary:hover { background: #22314b; border-color: #d4ad6d; color: #ffe4a8; }
+    .top-actions .btn.primary:hover { background: #22314b; border-color: #8fcbff; color: #d4ecff; }
 
     .top-actions .btn.reg {
       border-color: #46c98a;
@@ -323,9 +323,100 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 34px;
-      align-items: center;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .hero-slider {
+      position: relative;
+      aspect-ratio: 2 / 1;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0c1627;
+      box-shadow: 0 18px 40px rgba(1, 8, 23, .45);
+    }
+
+    .hero-slider::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(8, 14, 26, 0) 55%, rgba(8, 14, 26, .62) 100%);
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .6s ease;
+    }
+
+    .hero-slide.is-active { opacity: 1; }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      transform: translateY(-50%);
+      border: 1px solid rgba(177, 200, 255, .32);
+      border-radius: 50%;
+      background: rgba(8, 14, 26, .62);
+      color: #e5e9f4;
+      cursor: pointer;
+      transition: .2s;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .slider-btn:hover {
+      background: rgba(20, 31, 53, .9);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slider-btn.prev { left: 12px; }
+    .slider-btn.next { right: 12px; }
+    .slider-btn svg { width: 18px; height: 18px; }
+
+    .slider-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .slider-dots button {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .5);
+      border-radius: 50%;
+      background: rgba(8, 14, 26, .55);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .slider-dots button.is-active {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(143, 203, 255, .6);
+      transform: scale(1.15);
     }
 
     .hero-tags {
@@ -339,29 +430,11 @@
 
     .hero-tags span {
       padding: 5px 12px;
-      border: 1px solid rgba(243, 213, 153, .3);
+      border: 1px solid rgba(143, 203, 255, .3);
       border-radius: 999px;
     }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-
-    .hero-art {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background:
-        radial-gradient(circle at 50% 30%, rgba(243, 213, 153, .22), transparent 60%),
-        linear-gradient(180deg, var(--bg-3), var(--bg));
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: .28em;
-      text-transform: uppercase;
-      padding: 20px;
-    }
 
     .stats {
       display: grid;
@@ -408,7 +481,7 @@
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: linear-gradient(140deg, rgba(243, 213, 153, .22), var(--bg-3));
+      background: linear-gradient(140deg, rgba(143, 203, 255, .22), var(--bg-3));
       display: grid;
       place-items: center;
       color: var(--muted);
@@ -504,7 +577,7 @@
       font-family: Georgia, serif;
       font-size: 18px;
       color: var(--accent);
-      background: rgba(243, 213, 153, .05);
+      background: rgba(143, 203, 255, .05);
     }
 
     .rank-note { color: var(--muted); font-size: 13px; }
@@ -606,7 +679,6 @@
     @media (max-width: 1000px) {
       .hero-grid, .news-grid, .realms, .bonus, .req { grid-template-columns: 1fr; }
       .tiles, .social { grid-template-columns: 1fr 1fr; }
-      .hero-art { aspect-ratio: 16 / 9; }
     }
 
     @media (max-width: 1080px) {
@@ -632,7 +704,7 @@
         margin: 0;
         padding: 8px clamp(16px, 3.5vw, 48px) 16px;
         background: #080f1e;
-        border-bottom: 1px solid rgba(213, 189, 132, .22);
+        border-bottom: 1px solid rgba(143, 203, 255, .22);
       }
       .top.open .menu { display: flex; }
       .menu > li { display: block; height: auto; }
@@ -713,6 +785,12 @@
       section { padding: 48px 0; }
       .hero { padding: 52px 0 40px; }
       .tiles, .social { grid-template-columns: 1fr; }
+      .hero-slider { aspect-ratio: 16 / 9; }
+      .slider-btn { width: 32px; height: 32px; }
+      .slider-btn.prev { left: 8px; }
+      .slider-btn.next { right: 8px; }
+      .slider-btn svg { width: 15px; height: 15px; }
+      .slider-dots { bottom: 8px; }
     }
   </style>
 </head>
@@ -774,7 +852,32 @@
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Игровой сервер · два мира</p>
-        <h1>Два мира.<br /><em>Один аккаунт.</em></h1>
+        <div class="hero-slider" id="heroSlider" role="region" aria-label="Слайдер World of Warcraft">
+          <div class="hero-slide is-active">
+            <img src="Img/slider/slide-1.jpg" alt="Ключевой арт World of Warcraft" width="1600" height="900" />
+          </div>
+          <div class="hero-slide">
+            <img src="Img/slider/slide-2.jpg" alt="Персонажи World of Warcraft" width="1920" height="1080" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="Img/slider/slide-3.jpg" alt="Орда и тролли в World of Warcraft" width="2600" height="1260" loading="lazy" />
+          </div>
+          <div class="hero-slide">
+            <img src="Img/slider/slide-4.jpg" alt="Огненный элементаль в World of Warcraft" width="2600" height="1260" loading="lazy" />
+          </div>
+          <button class="slider-btn prev" type="button" aria-label="Предыдущий слайд">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+          </button>
+          <button class="slider-btn next" type="button" aria-label="Следующий слайд">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+          </button>
+          <div class="slider-dots" role="tablist" aria-label="Слайды">
+            <button type="button" class="is-active" aria-label="Слайд 1" aria-current="true"></button>
+            <button type="button" aria-label="Слайд 2"></button>
+            <button type="button" aria-label="Слайд 3"></button>
+            <button type="button" aria-label="Слайд 4"></button>
+          </div>
+        </div>
         <div class="hero-tags">
           <span>Начните сразу</span>
           <span>Соло и в группе</span>
@@ -794,7 +897,6 @@
           <div class="stat"><b>46</b><span>всего онлайн</span></div>
         </div>
       </div>
-      <div class="hero-art">изображение героя</div>
     </div>
   </section>
 
@@ -1130,6 +1232,67 @@
           btn.setAttribute('aria-label', 'Открыть меню');
         }
       });
+    })();
+
+    (function () {
+      const slider = document.getElementById('heroSlider');
+      if (!slider) return;
+
+      const slides = slider.querySelectorAll('.hero-slide');
+      const dots = slider.querySelectorAll('.slider-dots button');
+      const prev = slider.querySelector('.slider-btn.prev');
+      const next = slider.querySelector('.slider-btn.next');
+      let current = 0;
+      let timer = null;
+
+      const show = (index) => {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === current);
+          if (i === current) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      };
+
+      const stop = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      const start = () => {
+        stop();
+        timer = setInterval(() => show(current + 1), 5000);
+      };
+
+      const move = (index) => {
+        show(index);
+        start();
+      };
+
+      prev.addEventListener('click', () => move(current - 1));
+      next.addEventListener('click', () => move(current + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => move(i)));
+
+      slider.addEventListener('mouseenter', stop);
+      slider.addEventListener('mouseleave', start);
+      slider.addEventListener('focusin', stop);
+      slider.addEventListener('focusout', start);
+
+      let touchX = null;
+      slider.addEventListener('touchstart', (e) => {
+        touchX = e.touches[0].clientX;
+      }, { passive: true });
+      slider.addEventListener('touchend', (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) move(dx < 0 ? current + 1 : current - 1);
+        touchX = null;
+      });
+
+      start();
     })();
   </script>
 
