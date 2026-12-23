@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Правила Firestore для PixelPlay Portal (проект wow-info-2f5ff).
+// Читать может любой посетитель сайта. Писать может сайт с кнопкой Save.
+// Авторизации на сайте нет, поэтому запись открыта. Закройте запись,
+// когда добавите вход для админа.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Текст сайта: заголовки, описание и карточки игр.
+    match /site/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Всё остальное закрыто.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
