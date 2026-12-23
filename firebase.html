@@ -60,6 +60,18 @@
       margin-right: auto;
     }
 
+    .bar .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .bar .brand .tag {
+      font-size: 7.5px;
+      letter-spacing: .2em;
+      color: var(--muted);
+    }
+
     .bar .brand .logo {
       width: 28px;
       height: 28px;
@@ -254,7 +266,10 @@
   <div class="bar">
     <a class="brand" href="index.html" aria-label="Wow-Info, на главную">
       <img class="logo" src="logo.svg" alt="" width="28" height="28" />
-      <span>Wow-Info • Firebase</span>
+      <span class="brand-text">
+        <span>Wow-Info • Firebase</span>
+        <span class="tag">World of Warcraft</span>
+      </span>
     </a>
     <button class="btn" id="editBtn">Edit</button>
     <button class="btn primary" id="saveBtn" disabled>Save</button>
