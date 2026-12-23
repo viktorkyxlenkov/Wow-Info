@@ -8,13 +8,13 @@
   <link rel="icon" type="image/x-icon" href="Img/logo/PixelPlay.png" />
   <style>
     :root {
-      --bg: #05060f;
-      --bg-soft: #0b0f22;
-      --ink: #e8ecff;
-      --muted: #8f9ac9;
-      --cyan: #00e5ff;
-      --magenta: #ff2ec4;
-      --line: rgba(0, 229, 255, .22);
+      --bg: #0b0406;
+      --bg-soft: #1a070a;
+      --ink: #ffe9e9;
+      --muted: #c08f8f;
+      --red: #ff2b2b;
+      --ember: #ff8f8f;
+      --line: rgba(255, 43, 43, .22);
     }
 
     * { box-sizing: border-box; }
@@ -23,8 +23,8 @@
 
     body {
       background:
-        radial-gradient(1200px 600px at 15% -10%, rgba(0, 229, 255, .16), transparent 60%),
-        radial-gradient(900px 500px at 90% 10%, rgba(255, 46, 196, .14), transparent 60%),
+        radial-gradient(1200px 600px at 15% -10%, rgba(255, 43, 43, .16), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(255, 143, 143, .14), transparent 60%),
         var(--bg);
       color: var(--ink);
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -53,7 +53,7 @@
       font-size: 13px;
       letter-spacing: .28em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: var(--red);
       margin-right: auto;
     }
 
@@ -72,11 +72,11 @@
       display: inline-block;
     }
 
-    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn:hover { border-color: var(--red); color: var(--red); }
 
-    .btn.primary { background: var(--cyan); border-color: var(--cyan); color: #04121a; font-weight: 700; }
-    .btn.primary:hover { background: transparent; color: var(--cyan); }
-    .btn.danger { border-color: rgba(255, 46, 196, .6); color: var(--magenta); }
+    .btn.primary { background: var(--red); border-color: var(--red); color: #1a0404; font-weight: 700; }
+    .btn.primary:hover { background: transparent; color: var(--red); }
+    .btn.danger { border-color: rgba(255, 143, 143, .6); color: var(--ember); }
     .btn[disabled] { opacity: .45; cursor: not-allowed; }
 
     /* ---------- notice ---------- */
@@ -85,10 +85,10 @@
       margin: 18px auto 0;
       padding: 12px 24px;
       font-size: 14px;
-      border: 1px solid rgba(255, 46, 196, .45);
+      border: 1px solid rgba(255, 143, 143, .45);
       border-radius: 10px;
-      color: #ffd7f2;
-      background: rgba(255, 46, 196, .08);
+      color: #ffd0d0;
+      background: rgba(255, 143, 143, .08);
       display: none;
     }
 
@@ -101,7 +101,7 @@
       text-transform: uppercase;
       letter-spacing: .34em;
       font-size: 12px;
-      color: var(--magenta);
+      color: var(--ember);
       margin: 0 0 18px;
     }
 
@@ -111,7 +111,7 @@
       line-height: .95;
       text-transform: uppercase;
       letter-spacing: .06em;
-      text-shadow: 0 0 26px rgba(0, 229, 255, .55);
+      text-shadow: 0 0 26px rgba(255, 43, 43, .55);
     }
 
     .sub {
@@ -119,13 +119,13 @@
       font-size: clamp(15px, 1.8vw, 22px);
       text-transform: uppercase;
       letter-spacing: .28em;
-      color: var(--cyan);
+      color: var(--red);
     }
 
     .intro {
       max-width: 780px;
       margin: 28px auto 0;
-      color: #c3caea;
+      color: #efcccc;
       font-size: 17px;
     }
 
@@ -174,10 +174,10 @@
       font-size: 20px;
       text-transform: uppercase;
       letter-spacing: .08em;
-      color: var(--cyan);
+      color: var(--red);
     }
 
-    .card p { margin: 0; color: #b8c1e4; font-size: 15px; }
+    .card p { margin: 0; color: #e8c2c2; font-size: 15px; }
 
     .card .tag {
       display: inline-block;
@@ -185,7 +185,7 @@
       font-size: 11px;
       letter-spacing: .2em;
       text-transform: uppercase;
-      color: var(--magenta);
+      color: var(--ember);
     }
 
     .card .kill {
@@ -193,9 +193,9 @@
       top: 10px;
       right: 10px;
       display: none;
-      border: 1px solid rgba(255, 46, 196, .6);
-      background: rgba(255, 46, 196, .12);
-      color: var(--magenta);
+      border: 1px solid rgba(255, 143, 143, .6);
+      background: rgba(255, 143, 143, .12);
+      color: var(--ember);
       border-radius: 8px;
       width: 30px;
       height: 30px;
@@ -206,14 +206,14 @@
 
     /* ---------- edit mode ---------- */
     body.editing [data-edit] {
-      outline: 1px dashed rgba(0, 229, 255, .55);
+      outline: 1px dashed rgba(255, 43, 43, .55);
       outline-offset: 6px;
       border-radius: 4px;
     }
 
     body.editing [data-edit]:focus {
-      outline: 2px solid var(--cyan);
-      background: rgba(0, 229, 255, .06);
+      outline: 2px solid var(--red);
+      background: rgba(255, 43, 43, .06);
     }
 
     body.editing .card .kill { display: block; }
