@@ -52,31 +52,36 @@
     .bar .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--accent);
       margin-right: auto;
+      text-decoration: none;
     }
 
     .bar .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.2;
+      line-height: 1;
     }
+
+    .bar .brand .word {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      letter-spacing: .04em;
+      background: linear-gradient(180deg, #fff6e0 0%, #f3d599 48%, #c2924a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: var(--accent);
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(243, 213, 153, .3));
+    }
+
+    .bar .brand .word b { font-weight: 700; }
+    .bar .brand .word i { font-style: normal; font-weight: 400; }
 
     .bar .brand .tag {
-      font-size: 7.5px;
-      letter-spacing: .2em;
+      margin-top: 5px;
+      font-size: 8px;
+      letter-spacing: .08em;
       color: var(--muted);
-    }
-
-    .bar .brand .logo {
-      width: 36px;
-      height: 36px;
-      flex: none;
-      filter: drop-shadow(0 0 8px rgba(243, 213, 153, .35));
     }
 
     .btn {
@@ -265,10 +270,9 @@
   <!-- ---------- top bar ---------- -->
   <div class="bar">
     <a class="brand" href="index.html" aria-label="Wow-Info, на главную">
-      <img class="logo" src="Img/logo/wowinfo.png" alt="WoW-Info" width="36" height="36" />
       <span class="brand-text">
-        <span>Wow-Info • Firebase</span>
-        <span class="tag">World of Warcraft</span>
+        <span class="word"><b>WoW</b><i>-Info</i></span>
+        <span class="tag">Новости, гайды и информация World of Warcraft</span>
       </span>
     </a>
     <button class="btn" id="editBtn">Edit</button>
