@@ -142,11 +142,13 @@
     }
 
     .brand .logo {
-      width: 55px;
-      height: 55px;
+      width: 64px;
+      height: 64px;
       flex: none;
-      filter: drop-shadow(0 0 9px rgba(243, 213, 153, .38));
+      filter: drop-shadow(0 0 9px rgba(243, 213, 153, .25));
     }
+
+    .foot-top .brand .logo { width: 46px; height: 46px; }
 
     .brand-text {
       display: flex;
@@ -593,7 +595,8 @@
 
     @media (max-width: 900px) {
       .top-in { min-height: 60px; gap: 12px; }
-      .brand .logo { width: 45px; height: 45px; }
+      .brand .logo { width: 52px; height: 52px; }
+      .foot-top .brand .logo { width: 40px; height: 40px; }
       .brand .word { font-size: 17px; }
       .burger { display: inline-flex; }
       .top-actions { gap: 8px; }
@@ -654,11 +657,7 @@
   <header class="top" id="top">
     <div class="top-in">
       <a class="brand" href="index.html" aria-label="Wow-Info, на главную">
-        <img class="logo" src="logo.svg" alt="" width="55" height="55" />
-        <span class="brand-text">
-          <span class="word">Wow-<b>Info</b></span>
-          <span class="tag">World of Warcraft</span>
-        </span>
+        <img class="logo" src="Img/logo/wowinfo.png" alt="WoW-Info — твой портал в Азерот" width="64" height="64" />
       </a>
       <nav aria-label="Разделы">
         <ul class="menu" id="menu">
@@ -1016,11 +1015,7 @@
     <div class="wrap">
       <div class="foot-top">
         <a class="brand" href="index.html" aria-label="Wow-Info, на главную">
-          <img class="logo" src="logo.svg" alt="" width="34" height="34" />
-          <span class="brand-text">
-            <span class="word">Wow-<b>Info</b></span>
-            <span class="tag">World of Warcraft</span>
-          </span>
+          <img class="logo" src="Img/logo/wowinfo.png" alt="WoW-Info — твой портал в Азерот" width="46" height="46" />
         </a>
         <div class="foot-links">
           <a href="index.html">Главная</a>
