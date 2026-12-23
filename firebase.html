@@ -50,11 +50,21 @@
     }
 
     .bar .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 13px;
-      letter-spacing: .28em;
+      letter-spacing: .22em;
       text-transform: uppercase;
       color: var(--accent);
       margin-right: auto;
+    }
+
+    .bar .brand .logo {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      filter: drop-shadow(0 0 8px rgba(243, 213, 153, .35));
     }
 
     .btn {
@@ -242,7 +252,10 @@
 <body>
   <!-- ---------- top bar ---------- -->
   <div class="bar">
-    <span class="brand">PixelPlay • Firebase</span>
+    <a class="brand" href="index.html" aria-label="Wow-Info, на главную">
+      <img class="logo" src="logo.svg" alt="" width="28" height="28" />
+      <span>Wow-Info • Firebase</span>
+    </a>
     <button class="btn" id="editBtn">Edit</button>
     <button class="btn primary" id="saveBtn" disabled>Save</button>
     <button class="btn" id="cancelBtn" disabled>Cancel</button>

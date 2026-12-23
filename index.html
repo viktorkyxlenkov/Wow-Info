@@ -130,24 +130,26 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
-      font-family: Georgia, serif;
-      font-size: 20px;
-      letter-spacing: .06em;
       white-space: nowrap;
     }
 
-    .brand span {
-      display: inline-grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      border: 1px solid var(--accent);
-      border-radius: 50%;
-      color: var(--accent);
-      font-size: 14px;
+    .brand .logo {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      filter: drop-shadow(0 0 9px rgba(243, 213, 153, .38));
     }
+
+    .brand .word {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      letter-spacing: .04em;
+      color: var(--ink);
+    }
+
+    .brand .word b { font-weight: 400; color: var(--gold); }
 
     .menu {
       display: flex;
@@ -486,7 +488,10 @@
   <!-- ==================== Шапка ==================== -->
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="index.html"><span>W</span>WoW Info</a>
+      <a class="brand" href="index.html" aria-label="Wow-Info, на главную">
+        <img class="logo" src="logo.svg" alt="" width="34" height="34" />
+        <span class="word">Wow-<b>Info</b></span>
+      </a>
       <ul class="menu">
         <li><a href="#news">Новости</a></li>
         <li><a href="#realms">Реалмы</a></li>
@@ -821,7 +826,10 @@
   <footer>
     <div class="wrap">
       <div class="foot-top">
-        <a class="brand" href="index.html"><span>W</span>WoW Info</a>
+        <a class="brand" href="index.html" aria-label="Wow-Info, на главную">
+          <img class="logo" src="logo.svg" alt="" width="34" height="34" />
+          <span class="word">Wow-<b>Info</b></span>
+        </a>
         <div class="foot-links">
           <a href="index.html">Главная</a>
           <a href="firebase.html">Большая версия</a>
