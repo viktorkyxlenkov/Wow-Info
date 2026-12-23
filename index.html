@@ -287,6 +287,22 @@
 
     .top-actions .btn.primary:hover { background: #22314b; border-color: #d4ad6d; color: #ffe4a8; }
 
+    .top-actions .btn.reg {
+      border-color: #46c98a;
+      background: linear-gradient(180deg, #3fbf82, #1f8b56);
+      color: #06170f;
+      font-weight: 700;
+      box-shadow: 0 0 0 0 rgba(70, 201, 138, .35);
+      transition: background .2s, box-shadow .2s, transform .2s;
+    }
+
+    .top-actions .btn.reg:hover {
+      background: linear-gradient(180deg, #55d795, #259567);
+      border-color: #6ee0a8;
+      color: #04120b;
+      box-shadow: 0 0 18px rgba(70, 201, 138, .45);
+    }
+
     .burger {
       display: none;
       align-items: center;
@@ -640,17 +656,29 @@
       .sub a { min-height: 40px; }
     }
 
+    @media (max-width: 1100px) {
+      .top-actions .btn:not(.reg) { display: none; }
+    }
+
     @media (max-width: 640px) {
       .brand .word { font-size: 22px; }
       .brand .tag { font-size: 7px; letter-spacing: .01em; }
-      .top-actions .btn:not(.primary) { display: none; }
     }
 
     @media (max-width: 400px) {
-      .top-in { padding: 0 12px; gap: 8px; }
+      .top-in { padding: 0 12px; gap: 4px; }
       .brand .word { font-size: 19px; }
       .brand .tag { font-size: 6.5px; }
-      .top-actions .btn { padding: 0 10px; font-size: 11px; }
+      .top-actions { gap: 4px; }
+      .top-actions .btn { padding: 0 9px; font-size: 10.5px; letter-spacing: 0; }
+    }
+
+    @media (max-width: 360px) {
+      .top-in { padding: 0 10px; }
+      .brand .tag { display: none; }
+      .brand .word { font-size: 16px; }
+      .top-actions .btn { padding: 0 7px; font-size: 9.5px; }
+      .burger { width: 38px; }
     }
 
     @media (max-width: 720px) {
@@ -701,7 +729,7 @@
       </nav>
       <div class="top-actions">
         <a class="btn" href="firebase.html">Большая версия</a>
-        <a class="btn primary" href="#start">Начать играть</a>
+        <a class="btn reg" href="#start">Зарегистрироваться</a>
         <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
         </button>
