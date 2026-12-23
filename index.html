@@ -325,6 +325,9 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 0;
+      width: 100%;
+      max-width: 1320px;
+      padding: 0 clamp(16px, 3.5vw, 48px);
     }
 
     .hero-slider {
@@ -418,34 +421,6 @@
       box-shadow: 0 0 12px rgba(143, 203, 255, .6);
       transform: scale(1.15);
     }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 22px 0;
-      font-size: 13px;
-      color: var(--gold);
-    }
-
-    .hero-tags span {
-      padding: 5px 12px;
-      border: 1px solid rgba(143, 203, 255, .3);
-      border-radius: 999px;
-    }
-
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 22px;
-    }
-
-    .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-    .stat b { display: block; font-size: 26px; font-family: Georgia, serif; color: var(--accent); }
-    .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
 
     /* ==================== Плитки ==================== */
     .tiles {
@@ -735,10 +710,12 @@
     @media (max-width: 640px) {
       .brand .word { font-size: 22px; }
       .brand .tag { font-size: 7px; letter-spacing: .01em; }
+      .hero-grid { padding: 0 14px; }
     }
 
     @media (max-width: 400px) {
       .top-in { padding: 0 12px; gap: 4px; }
+      .hero-grid { padding: 0 12px; }
       .brand .word { font-size: 19px; }
       .brand .tag { font-size: 6.5px; }
       .top-actions { gap: 4px; }
@@ -747,6 +724,7 @@
 
     @media (max-width: 360px) {
       .top-in { padding: 0 10px; }
+      .hero-grid { padding: 0 10px; }
       .brand .tag { display: none; }
       .brand .word { font-size: 16px; }
       .top-actions .btn { padding: 0 7px; font-size: 9.5px; }
@@ -754,6 +732,7 @@
     }
 
     @media (min-width: 1081px) and (max-width: 1180px) {
+      .top-in { gap: 14px; }
       .top-actions .btn { padding: 0 12px; font-size: 12.5px; }
     }
 
@@ -781,7 +760,6 @@
 
     @media (max-width: 720px) {
       .steps { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: 1fr 1fr; }
       section { padding: 48px 0; }
       .hero { padding: 52px 0 40px; }
       .tiles, .social { grid-template-columns: 1fr; }
@@ -877,24 +855,6 @@
             <button type="button" aria-label="Слайд 3"></button>
             <button type="button" aria-label="Слайд 4"></button>
           </div>
-        </div>
-        <div class="hero-tags">
-          <span>Начните сразу</span>
-          <span>Соло и в группе</span>
-          <span>Ключи и ранги</span>
-        </div>
-        <p class="lead">
-          Короткий текст о проекте: что это за сервер, с чего начать и что
-          отличает его от других. Замените этот абзац на свой текст.
-        </p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#start">Начать играть</a>
-          <a class="btn" href="#realms">Сравнить миры ↓</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><b>12</b><span>в игре · мир 1</span></div>
-          <div class="stat"><b>34</b><span>в игре · мир 2</span></div>
-          <div class="stat"><b>46</b><span>всего онлайн</span></div>
         </div>
       </div>
     </div>
