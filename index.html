@@ -16,10 +16,10 @@
       --bg-3: #12203a;
       --ink: #f4efe4;
       --muted: #a9b5cb;
-      --accent: #8fcbff;
-      --accent-2: #d4ecff;
+      --accent: #f3d599;
+      --accent-2: #e9c88d;
       --line: rgba(172, 189, 229, .16);
-      --gold: #d4ecff;
+      --gold: #ffdc91;
       --radius: 14px;
       --max: 1200px;
     }
@@ -31,7 +31,7 @@
     body {
       margin: 0;
       background:
-        radial-gradient(1100px 520px at 50% -10%, rgba(143, 203, 255, .10), transparent 65%),
+        radial-gradient(1100px 520px at 50% -10%, rgba(243, 213, 153, .10), transparent 65%),
         radial-gradient(800px 420px at 92% 30%, rgba(172, 189, 229, .07), transparent 65%),
         var(--bg);
       color: var(--ink);
@@ -109,7 +109,7 @@
     .card {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: linear-gradient(160deg, var(--bg-2), rgba(4, 10, 22, .5));
+      background: linear-gradient(160deg, var(--bg-2), rgba(11, 4, 6, .5));
       padding: 24px;
     }
 
@@ -119,7 +119,7 @@
       top: 0;
       z-index: 40;
       background: #080f1ef7;
-      border-bottom: 1px solid rgba(143, 203, 255, .22);
+      border-bottom: 1px solid rgba(213, 189, 132, .22);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
@@ -153,12 +153,12 @@
       font-family: "Cinzel", Georgia, "Times New Roman", serif;
       font-size: 34px;
       letter-spacing: .04em;
-      background: linear-gradient(180deg, #f5fbff 0%, #c7e7ff 34%, #8fcbff 62%, #3f7fc4 100%);
+      background: linear-gradient(180deg, #fffaf0 0%, #ffe3ae 34%, #f0c986 62%, #b9853d 100%);
       -webkit-background-clip: text;
       background-clip: text;
-      color: #8fcbff;
+      color: #f3d599;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 20px rgba(143, 203, 255, .5)) drop-shadow(0 2px 3px rgba(0, 0, 0, .75));
+      filter: drop-shadow(0 0 20px rgba(243, 213, 153, .5)) drop-shadow(0 2px 3px rgba(0, 0, 0, .75));
     }
 
     .brand .word b { font-weight: 700; }
@@ -213,7 +213,7 @@
     .menu a:hover,
     .menu > li:hover > a,
     .menu > li:hover > button,
-    .menu > li:focus-within > button { color: #d4ecff; }
+    .menu > li:focus-within > button { color: #ffdaa0; }
 
     .menu .caret {
       width: 6px;
@@ -256,7 +256,7 @@
       text-decoration: none;
     }
 
-    .sub a:hover { background: rgba(255, 255, 255, .045); color: #d4ecff; }
+    .sub a:hover { background: rgba(255, 255, 255, .045); color: #ffdaa0; }
 
     .top-actions {
       display: flex;
@@ -277,16 +277,16 @@
       text-transform: none;
     }
 
-    .top-actions .btn:hover { background: #22314b; border-color: #8fcbff; color: #d4ecff; }
+    .top-actions .btn:hover { background: #22314b; border-color: #d4ad6d; color: #ffe4a8; }
 
     .top-actions .btn.primary {
-      border-color: rgba(143, 203, 255, .37);
-      background: rgba(143, 203, 255, .05);
-      color: #d4ecff;
+      border-color: rgba(202, 158, 88, .37);
+      background: rgba(200, 149, 69, .05);
+      color: #ffdc9e;
       font-weight: 600;
     }
 
-    .top-actions .btn.primary:hover { background: #22314b; border-color: #8fcbff; color: #d4ecff; }
+    .top-actions .btn.primary:hover { background: #22314b; border-color: #d4ad6d; color: #ffe4a8; }
 
     .top-actions .btn.reg {
       border-color: #46c98a;
@@ -418,7 +418,7 @@
     .slider-dots button.is-active {
       border-color: var(--accent);
       background: var(--accent);
-      box-shadow: 0 0 12px rgba(143, 203, 255, .6);
+      box-shadow: 0 0 12px rgba(243, 213, 153, .6);
       transform: scale(1.15);
     }
 
@@ -456,7 +456,7 @@
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: linear-gradient(140deg, rgba(143, 203, 255, .22), var(--bg-3));
+      background: linear-gradient(140deg, rgba(243, 213, 153, .22), var(--bg-3));
       display: grid;
       place-items: center;
       color: var(--muted);
@@ -552,7 +552,7 @@
       font-family: Georgia, serif;
       font-size: 18px;
       color: var(--accent);
-      background: rgba(143, 203, 255, .05);
+      background: rgba(243, 213, 153, .05);
     }
 
     .rank-note { color: var(--muted); font-size: 13px; }
@@ -679,7 +679,7 @@
         margin: 0;
         padding: 8px clamp(16px, 3.5vw, 48px) 16px;
         background: #080f1e;
-        border-bottom: 1px solid rgba(143, 203, 255, .22);
+        border-bottom: 1px solid rgba(213, 189, 132, .22);
       }
       .top.open .menu { display: flex; }
       .menu > li { display: block; height: auto; }
