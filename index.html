@@ -8,15 +8,15 @@
   <style>
     /* ==================== Палитра ==================== */
     :root {
-      --bg: #0b0406;
-      --bg-2: #150708;
-      --bg-3: #1d0b0c;
-      --ink: #ffeceb;
-      --muted: #b98a8a;
-      --red: #ff2b2b;
-      --red-soft: #ff8f8f;
-      --line: rgba(255, 43, 43, .2);
-      --gold: #f2c78a;
+      --bg: #080e1a;
+      --bg-2: #0d1828;
+      --bg-3: #12203a;
+      --ink: #f4efe4;
+      --muted: #a9b5cb;
+      --accent: #f3d599;
+      --accent-2: #e9c88d;
+      --line: rgba(172, 189, 229, .16);
+      --gold: #ffdc91;
       --radius: 14px;
       --max: 1200px;
     }
@@ -28,8 +28,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(1100px 520px at 50% -10%, rgba(255, 43, 43, .16), transparent 65%),
-        radial-gradient(800px 420px at 92% 30%, rgba(255, 143, 143, .08), transparent 65%),
+        radial-gradient(1100px 520px at 50% -10%, rgba(243, 213, 153, .10), transparent 65%),
+        radial-gradient(800px 420px at 92% 30%, rgba(172, 189, 229, .07), transparent 65%),
         var(--bg);
       color: var(--ink);
       font-family: "Segoe UI", Roboto, Tahoma, sans-serif;
@@ -48,7 +48,7 @@
       font-size: 11px;
       letter-spacing: .34em;
       text-transform: uppercase;
-      color: var(--red-soft);
+      color: var(--accent-2);
     }
 
     h1, h2, h3 {
@@ -59,13 +59,13 @@
       letter-spacing: .01em;
     }
 
-    h1 em, h2 em { color: var(--red); font-style: normal; }
+    h1 em, h2 em { color: var(--accent); font-style: normal; }
 
     h1 { font-size: clamp(38px, 6.4vw, 74px); }
     h2 { font-size: clamp(26px, 3.6vw, 42px); }
     h3 { font-size: 20px; }
 
-    .lead { color: #e7c9c9; font-size: 17px; max-width: 62ch; }
+    .lead { color: #ced6e6; font-size: 17px; max-width: 62ch; }
 
     .btn {
       display: inline-flex;
@@ -81,16 +81,16 @@
       transition: .2s;
     }
 
-    .btn:hover { border-color: var(--red); color: var(--red); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
 
     .btn.primary {
-      background: var(--red);
-      border-color: var(--red);
-      color: #1a0404;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #10182a;
       font-weight: 700;
     }
 
-    .btn.primary:hover { background: transparent; color: var(--red); }
+    .btn.primary:hover { background: transparent; color: var(--accent); }
 
     section { padding: 68px 0; border-top: 1px solid var(--line); }
 
@@ -143,9 +143,9 @@
       place-items: center;
       width: 30px;
       height: 30px;
-      border: 1px solid var(--red);
+      border: 1px solid var(--accent);
       border-radius: 50%;
-      color: var(--red);
+      color: var(--accent);
       font-size: 14px;
     }
 
@@ -187,7 +187,7 @@
 
     .hero-tags span {
       padding: 5px 12px;
-      border: 1px solid rgba(242, 199, 138, .3);
+      border: 1px solid rgba(243, 213, 153, .3);
       border-radius: 999px;
     }
 
@@ -199,7 +199,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background:
-        radial-gradient(circle at 50% 30%, rgba(255, 43, 43, .35), transparent 60%),
+        radial-gradient(circle at 50% 30%, rgba(243, 213, 153, .22), transparent 60%),
         linear-gradient(180deg, var(--bg-3), var(--bg));
       display: grid;
       place-items: center;
@@ -219,7 +219,7 @@
     }
 
     .stat { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-    .stat b { display: block; font-size: 26px; font-family: Georgia, serif; color: var(--red); }
+    .stat b { display: block; font-size: 26px; font-family: Georgia, serif; color: var(--accent); }
     .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
 
     /* ==================== Плитки ==================== */
@@ -239,7 +239,7 @@
       transition: .2s;
     }
 
-    .tile:hover { border-color: var(--red); transform: translateY(-2px); }
+    .tile:hover { border-color: var(--accent); transform: translateY(-2px); }
     .tile h3 { font-size: 17px; margin-bottom: 6px; }
     .tile p { margin: 0; color: var(--muted); font-size: 14px; }
 
@@ -256,7 +256,7 @@
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       border: 1px solid var(--line);
-      background: linear-gradient(140deg, rgba(255, 43, 43, .3), var(--bg-3));
+      background: linear-gradient(140deg, rgba(243, 213, 153, .22), var(--bg-3));
       display: grid;
       place-items: center;
       color: var(--muted);
@@ -279,10 +279,10 @@
       font-size: 15px;
     }
 
-    .news-list a:hover { color: var(--red); }
+    .news-list a:hover { color: var(--accent); }
 
     .news-list time {
-      color: var(--red-soft);
+      color: var(--accent-2);
       font-size: 12px;
       letter-spacing: .1em;
       text-transform: uppercase;
@@ -296,7 +296,7 @@
     .realm small { color: var(--muted); }
 
     .realm dl { margin: 18px 0 0; }
-    .realm dt { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--red-soft); margin-top: 14px; }
+    .realm dt { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2); margin-top: 14px; }
     .realm dd { margin: 2px 0 0; font-size: 15px; }
 
     .compare {
@@ -328,10 +328,10 @@
       border-radius: 10px;
       text-decoration: none;
       font-size: 14px;
-      color: #e7c9c9;
+      color: #ced6e6;
     }
 
-    .codex a:hover { border-color: var(--red); color: var(--red); }
+    .codex a:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ==================== Ранги ==================== */
     .ranks {
@@ -351,8 +351,8 @@
       border-radius: 10px;
       font-family: Georgia, serif;
       font-size: 18px;
-      color: var(--red);
-      background: rgba(255, 43, 43, .06);
+      color: var(--accent);
+      background: rgba(243, 213, 153, .05);
     }
 
     .rank-note { color: var(--muted); font-size: 13px; }
@@ -369,11 +369,11 @@
     }
 
     table.ladder thead th { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-    table.ladder td.rank { color: var(--red); font-weight: 700; }
+    table.ladder td.rank { color: var(--accent); font-weight: 700; }
 
     /* ==================== Бонусы ==================== */
     .bonus { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .bonus ul { margin: 14px 0 20px; padding-left: 18px; color: #e7c9c9; font-size: 15px; }
+    .bonus ul { margin: 14px 0 20px; padding-left: 18px; color: #ced6e6; font-size: 15px; }
     .bonus li { margin-bottom: 8px; }
 
     /* ==================== Шаги ==================== */
@@ -383,7 +383,7 @@
     .step .num {
       font-family: Georgia, serif;
       font-size: 40px;
-      color: var(--red);
+      color: var(--accent);
       line-height: 1;
     }
     .step h3 { margin: 8px 0 6px; font-size: 18px; }
@@ -415,7 +415,7 @@
       transition: .2s;
     }
 
-    .social a:hover { border-color: var(--red); }
+    .social a:hover { border-color: var(--accent); }
     .social b { display: block; font-size: 16px; margin-bottom: 4px; }
     .social span { color: var(--muted); font-size: 13px; }
 
@@ -438,7 +438,7 @@
 
     .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
     .foot-links a { text-decoration: none; }
-    .foot-links a:hover { color: var(--red); }
+    .foot-links a:hover { color: var(--accent); }
 
     .online { display: flex; gap: 18px; }
     .online i {
@@ -446,7 +446,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--red);
+      background: var(--accent);
       margin-right: 6px;
     }
 
@@ -759,7 +759,7 @@
         <div class="step">
           <div class="num">1</div>
           <h3>Создайте аккаунт</h3>
-          <p>Один логин для всех миров. <a href="#" style="color: var(--red);">Регистрация</a></p>
+          <p>Один логин для всех миров. <a href="#" style="color: var(--accent);">Регистрация</a></p>
         </div>
         <div class="step">
           <div class="num">2</div>
