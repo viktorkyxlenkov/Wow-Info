@@ -443,8 +443,49 @@
       if (!passOk) return show('Пароль: не меньше 8 знаков.', false), pass.focus();
       if (!rules.checked) return show('Подтвердите правила сервера.', false), rules.focus();
 
-      show('Форма заполнена верно. Отправка данных пока не подключена.', true);
+      submitForm();
     });
+
+    // --- отправка заявки ---
+    // Вставьте сюда свой адрес Formspree (https://formspree.io), иначе отправка не работает.
+    const ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
+    const submitForm = async () => {
+      const btn = form.querySelector('.submit');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Отправляем...';
+      show('Отправляем заявку...', true);
+
+      const side = (form.querySelector('input[name="side"]:checked') || {}).value || '';
+      const data = new FormData();
+      data.append('email', mail.value.trim());
+      data.append('login', name.value.trim());
+      data.append('side', side);
+      data.append('_subject', 'Новая заявка на регистрацию WoW-Info');
+      data.append('_replyto', mail.value.trim());
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          show('Заявка отправлена. Проверьте почту.', true);
+        } else {
+          let t = 'Не удалось отправить. Повторите позже.';
+          try { const j = await res.json(); if (j && j.errors) t = j.errors.map(e => e.message).join(' '); } catch (e) {}
+          show(t, false);
+        }
+      } catch (e) {
+        show('Нет связи с сервером. Проверьте интернет.', false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    };
   </script>
 </body>
 
