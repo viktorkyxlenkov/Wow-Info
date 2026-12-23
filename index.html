@@ -266,7 +266,8 @@
 
     .top-actions .btn {
       min-height: 40px;
-      padding: 0 18px;
+      padding: 0 16px;
+      gap: 8px;
       border-radius: 6px;
       border-color: rgba(177, 200, 255, .32);
       background: rgba(20, 31, 53, .6);
@@ -608,7 +609,7 @@
       .hero-art { aspect-ratio: 16 / 9; }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1080px) {
       .top-in { min-height: 60px; gap: 12px; }
       .brand .word { font-size: 26px; }
       .brand .tag { font-size: 8px; letter-spacing: .04em; }
@@ -656,9 +657,8 @@
       .sub a { min-height: 40px; }
     }
 
-    @media (max-width: 1100px) {
-      .top-actions .btn:not(.reg) { display: none; }
-    }
+    .top-actions .btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .top-actions .short { display: none; }
 
     @media (max-width: 640px) {
       .brand .word { font-size: 22px; }
@@ -679,6 +679,32 @@
       .brand .word { font-size: 16px; }
       .top-actions .btn { padding: 0 7px; font-size: 9.5px; }
       .burger { width: 38px; }
+    }
+
+    @media (min-width: 1081px) and (max-width: 1180px) {
+      .top-actions .btn { padding: 0 12px; font-size: 12.5px; }
+    }
+
+    @media (max-width: 640px) {
+      .top-actions .long { display: none; }
+      .top-actions .short { display: inline; }
+    }
+
+    @media (max-width: 480px) {
+      .brand .word { font-size: 18px; }
+      .top-actions .btn { padding: 0 7px; font-size: 10px; }
+      .top-actions .btn.login { width: 40px; padding: 0; justify-content: center; }
+      .top-actions .btn.login .t { display: none; }
+    }
+
+    @media (max-width: 440px) {
+      .brand .tag { display: none; }
+    }
+
+    @media (max-width: 360px) {
+      .top-actions .btn.reg { width: 38px; padding: 0; justify-content: center; }
+      .top-actions .btn.reg .t { display: none; }
+      .top-actions { gap: 4px; }
     }
 
     @media (max-width: 720px) {
@@ -728,8 +754,14 @@
         </ul>
       </nav>
       <div class="top-actions">
-        <a class="btn" href="firebase.html">Большая версия</a>
-        <a class="btn reg" href="#start">Зарегистрироваться</a>
+        <a class="btn" href="firebase.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><polyline points="10 17 15 12 10 7" /><line x1="15" y1="12" x2="3" y2="12" /></svg>
+          <span class="t">Вход</span>
+        </a>
+        <a class="btn reg" href="#start">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" y1="8" x2="19" y2="14" /><line x1="22" y1="11" x2="16" y2="11" /></svg>
+          <span class="t"><span class="long">Зарегистрироваться</span><span class="short">Регистрация</span></span>
+        </a>
         <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
         </button>
