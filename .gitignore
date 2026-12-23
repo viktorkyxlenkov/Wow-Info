@@ -1,0 +1,42 @@
+# ---------- Keys and secrets ----------
+# Local file with the Firebase keys. Do not commit it.
+Текстовый документ.txt
+*.txt
+.env
+.env.*
+*.key
+*.pem
+firebase-config.json
+
+# ---------- Freebuff Desktop (internal files) ----------
+.freebuff/
+
+# ---------- Windows / macOS junk ----------
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+.DS_Store
+._*
+
+# ---------- Editors ----------
+.vscode/
+.idea/
+*.code-workspace
+*.suo
+*.swp
+*~
+
+# ---------- Logs and temp files ----------
+*.log
+npm-debug.log*
+yarn-error.log*
+*.tmp
+*.bak
+tmp/
+temp/
+
+# ---------- Build output and packages ----------
+node_modules/
+dist/
+build/
+.cache/
