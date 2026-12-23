@@ -355,6 +355,124 @@
     </div>
   </div>
 
+  <!-- ---Big version of the project (middle of the site)--- -->
+
+  <section class="project-big-section" id="big-version">
+    <style>
+      .project-big-section {
+        position: relative;
+        padding: 70px 20px 60px;
+        background:
+          radial-gradient(900px 420px at 12% 0%, rgba(0, 229, 255, .16), transparent 62%),
+          radial-gradient(760px 420px at 92% 12%, rgba(255, 46, 196, .14), transparent 62%),
+          #05060f;
+        border-top: 1px solid rgba(0, 229, 255, .18);
+        border-bottom: 1px solid rgba(0, 229, 255, .18);
+        overflow: hidden;
+      }
+
+      .project-big-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        font-family: "Oxstars-Regular", "Segoe UI", Tahoma, sans-serif;
+      }
+
+      .project-big-eyebrow {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: .34em;
+        text-transform: uppercase;
+        color: #ff2ec4;
+      }
+
+      .project-big-title {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: clamp(30px, 5vw, 62px);
+        line-height: 1;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #e8ecff;
+        text-shadow: 0 0 24px rgba(0, 229, 255, .5);
+      }
+
+      .project-big-text {
+        max-width: 760px;
+        margin: 0 auto 34px;
+        text-align: center;
+        font-size: 16px;
+        line-height: 1.7;
+        color: #b8c1e4;
+      }
+
+      .project-frame {
+        position: relative;
+        border: 1px solid rgba(0, 229, 255, .3);
+        border-radius: 18px;
+        overflow: hidden;
+        background: #05060f;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, .65), 0 0 40px rgba(0, 229, 255, .12);
+      }
+
+      .project-frame iframe {
+        display: block;
+        width: 100%;
+        height: 780px;
+        border: 0;
+      }
+
+      .project-big-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+        margin-top: 30px;
+      }
+
+      .project-big-btn {
+        display: inline-block;
+        padding: 13px 30px;
+        border: 1px solid rgba(0, 229, 255, .45);
+        border-radius: 999px;
+        font-size: 13px;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #e8ecff;
+        transition: .25s;
+      }
+
+      .project-big-btn:hover { color: #04121a; background: #00e5ff; border-color: #00e5ff; }
+
+      .project-big-btn.alt { border-color: rgba(255, 46, 196, .55); color: #ff2ec4; }
+      .project-big-btn.alt:hover { color: #12030d; background: #ff2ec4; border-color: #ff2ec4; }
+
+      @media (max-width: 800px) {
+        .project-big-section { padding: 46px 14px 42px; }
+        .project-frame iframe { height: 560px; }
+      }
+    </style>
+
+    <div class="project-big-inner">
+      <p class="project-big-eyebrow">Big version • Firebase</p>
+      <h2 class="project-big-title">Pixel Play Portal</h2>
+      <p class="project-big-text">
+        The same portal in a large size. All text comes from Firebase. Press Edit on the page,
+        change the text and press Save, and every visitor sees the new version.
+      </p>
+
+      <div class="project-frame">
+        <iframe src="firebase.html" title="Big version of Pixel Play Portal" loading="lazy"></iframe>
+      </div>
+
+      <div class="project-big-actions">
+        <a class="project-big-btn" href="firebase.html">Open big version</a>
+        <a class="project-big-btn alt" href="firebase.html">Edit text</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Character-section -->
 
   <div class="arcade-section-part" id="characters">

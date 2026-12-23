@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PixelPlay Portal — Firebase version</title>
+  <link rel="icon" type="image/x-icon" href="Img/logo/PixelPlay.png" />
+  <style>
+    :root {
+      --bg: #05060f;
+      --bg-soft: #0b0f22;
+      --ink: #e8ecff;
+      --muted: #8f9ac9;
+      --cyan: #00e5ff;
+      --magenta: #ff2ec4;
+      --line: rgba(0, 229, 255, .22);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(1200px 600px at 15% -10%, rgba(0, 229, 255, .16), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(255, 46, 196, .14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- top bar ---------- */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 14px 24px;
+      background: rgba(5, 6, 15, .82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .bar .brand {
+      font-size: 13px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-right: auto;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 13px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .btn.primary { background: var(--cyan); border-color: var(--cyan); color: #04121a; font-weight: 700; }
+    .btn.primary:hover { background: transparent; color: var(--cyan); }
+    .btn.danger { border-color: rgba(255, 46, 196, .6); color: var(--magenta); }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+    /* ---------- notice ---------- */
+    .notice {
+      max-width: 1180px;
+      margin: 18px auto 0;
+      padding: 12px 24px;
+      font-size: 14px;
+      border: 1px solid rgba(255, 46, 196, .45);
+      border-radius: 10px;
+      color: #ffd7f2;
+      background: rgba(255, 46, 196, .08);
+      display: none;
+    }
+
+    .notice.show { display: block; }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 72px 0 40px; text-align: center; }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .34em;
+      font-size: 12px;
+      color: var(--magenta);
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 96px);
+      line-height: .95;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      text-shadow: 0 0 26px rgba(0, 229, 255, .55);
+    }
+
+    .sub {
+      margin: 16px 0 0;
+      font-size: clamp(15px, 1.8vw, 22px);
+      text-transform: uppercase;
+      letter-spacing: .28em;
+      color: var(--cyan);
+    }
+
+    .intro {
+      max-width: 780px;
+      margin: 28px auto 0;
+      color: #c3caea;
+      font-size: 17px;
+    }
+
+    /* ---------- sections ---------- */
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 56px 0 28px;
+    }
+
+    .rule::before, .rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .rule span {
+      text-transform: uppercase;
+      letter-spacing: .3em;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ---------- game cards ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      padding-bottom: 24px;
+    }
+
+    .card {
+      position: relative;
+      padding: 26px 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(160deg, var(--bg-soft), rgba(5, 6, 15, .6));
+      min-height: 190px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--cyan);
+    }
+
+    .card p { margin: 0; color: #b8c1e4; font-size: 15px; }
+
+    .card .tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--magenta);
+    }
+
+    .card .kill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: none;
+      border: 1px solid rgba(255, 46, 196, .6);
+      background: rgba(255, 46, 196, .12);
+      color: var(--magenta);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* ---------- edit mode ---------- */
+    body.editing [data-edit] {
+      outline: 1px dashed rgba(0, 229, 255, .55);
+      outline-offset: 6px;
+      border-radius: 4px;
+    }
+
+    body.editing [data-edit]:focus {
+      outline: 2px solid var(--cyan);
+      background: rgba(0, 229, 255, .06);
+    }
+
+    body.editing .card .kill { display: block; }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+      padding: 26px 0 48px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status { min-height: 22px; font-size: 14px; }
+    .status.ok { color: #6ef2b0; }
+    .status.err { color: #ff8fbf; }
+
+    @media (max-width: 640px) {
+      .bar { padding: 12px 16px; }
+      .bar .brand { width: 100%; }
+      .hero { padding: 48px 0 24px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ---------- top bar ---------- -->
+  <div class="bar">
+    <span class="brand">PixelPlay • Firebase</span>
+    <button class="btn" id="editBtn">Edit</button>
+    <button class="btn primary" id="saveBtn" disabled>Save</button>
+    <button class="btn" id="cancelBtn" disabled>Cancel</button>
+    <a class="btn" href="index.html">Classic site</a>
+  </div>
+
+  <p class="notice" id="notice"></p>
+
+  <main class="wrap">
+    <!-- ---------- hero ---------- -->
+    <section class="hero">
+      <p class="eyebrow" data-edit data-field="eyebrow">Big version of the project</p>
+      <h1 data-edit data-field="title">Pixel Play Portal</h1>
+      <p class="sub" data-edit data-field="subtitle">Gateway to the gaming worlds</p>
+      <p class="intro" data-edit data-field="intro">
+        This page reads its text from the Firebase project. Press Edit, change any text,
+        then press Save. The new text is stored in the cloud and shown to all visitors.
+      </p>
+    </section>
+
+    <!-- ---------- games ---------- -->
+    <div class="rule"><span>Games</span></div>
+    <div class="grid" id="grid"></div>
+    <button class="btn" id="addBtn" style="margin-bottom: 40px;" hidden>+ Add game</button>
+
+    <!-- ---------- footer ---------- -->
+    <footer>
+      <p class="status" id="status"></p>
+      <p>Firebase project: <b>wow-info-2f5ff</b> • collection <b>site</b> • document <b>content</b></p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase configuration (web keys: safe to keep in the browser).
+    const firebaseConfig = {
+      apiKey: "AIzaSyBwiTqDCSkDfjY4rYeJ-HL7AMe03z5o8xU",
+      authDomain: "wow-info-2f5ff.firebaseapp.com",
+      projectId: "wow-info-2f5ff",
+      storageBucket: "wow-info-2f5ff.firebasestorage.app",
+      messagingSenderId: "919438437158",
+      appId: "1:919438437158:web:f96397b69c90e26794afe7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const DOC = doc(db, "site", "content");
+    const LOCAL_KEY = "pixelplay-content-v1";
+
+    // Text used when the cloud has no document yet.
+    const DEFAULT_CONTENT = {
+      eyebrow: "Big version of the project",
+      title: "Pixel Play Portal",
+      subtitle: "Gateway to the gaming worlds",
+      intro: "This page reads its text from the Firebase project. Press Edit, change any text, " +
+        "then press Save. The new text is stored in the cloud and shown to all visitors.",
+      games: [
+        { title: "Red Dead Redemption 2", text: "A 2018 action-adventure game by Rockstar Games. A bounty system governs how law enforcement answers crimes.", tag: "Rockstar" },
+        { title: "Elden Ring", text: "A fantasy action RPG. Rise, Tarnished, and follow grace to become an Elden Lord in the Lands Between.", tag: "FromSoftware" },
+        { title: "NieR: Automata", text: "Androids 2B, 9S and A2 fight to reclaim a machine-driven dystopia.", tag: "PlatinumGames" },
+        { title: "Grand Theft Auto V", text: "A 2013 action-adventure game from Rockstar North, the seventh main entry in the series.", tag: "Rockstar" },
+        { title: "Minecraft", text: "A 2011 sandbox game from Mojang Studios, created by Markus Persson in Java.", tag: "Mojang" },
+        { title: "Dota 2", text: "A 2013 multiplayer online battle arena game by Valve, sequel to Defense of the Ancients.", tag: "Valve" }
+      ]
+    };
+
+    const fields = ["eyebrow", "title", "subtitle", "intro"];
+    const grid = document.getElementById("grid");
+    const statusEl = document.getElementById("status");
+    const noticeEl = document.getElementById("notice");
+    const editBtn = document.getElementById("editBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const addBtn = document.getElementById("addBtn");
+
+    let content = structuredClone(DEFAULT_CONTENT);
+    let backup = null;
+    let editing = false;
+    let localOnly = false;
+
+    function say(text, kind) {
+      statusEl.textContent = text || "";
+      statusEl.className = "status " + (kind || "");
+    }
+
+    function showNotice(text) {
+      noticeEl.textContent = text;
+      noticeEl.classList.add("show");
+    }
+
+    // ---------- render ----------
+    function render() {
+      fields.forEach((name) => {
+        const el = document.querySelector('[data-field="' + name + '"]');
+        if (el) el.textContent = content[name] || "";
+      });
+      renderGames();
+    }
+
+    function renderGames() {
+      grid.innerHTML = "";
+      content.games.forEach((game) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML =
+          '<button class="kill" title="Delete this game">×</button>' +
+          '<h3 data-edit data-card="title"></h3>' +
+          '<p data-edit data-card="text"></p>' +
+          '<span class="tag" data-edit data-card="tag"></span>';
+        card.querySelector('[data-card="title"]').textContent = game.title || "";
+        card.querySelector('[data-card="text"]').textContent = game.text || "";
+        card.querySelector('[data-card="tag"]').textContent = game.tag || "";
+        card.querySelector(".kill").addEventListener("click", () => {
+          card.remove();
+          say("Card removed. Press Save to store the change.");
+        });
+        grid.appendChild(card);
+      });
+      setEditable(editing);
+    }
+
+    function setEditable(on) {
+      document.querySelectorAll("[data-edit]").forEach((el) => {
+        el.contentEditable = on ? "true" : "false";
+        el.spellcheck = false;
+      });
+    }
+
+    // ---------- read from DOM ----------
+    function readDom() {
+      const data = {};
+      fields.forEach((name) => {
+        const el = document.querySelector('[data-field="' + name + '"]');
+        data[name] = el ? el.innerText.trim() : "";
+      });
+      data.games = [...grid.querySelectorAll(".card")].map((card) => ({
+        title: card.querySelector('[data-card="title"]').innerText.trim(),
+        text: card.querySelector('[data-card="text"]').innerText.trim(),
+        tag: card.querySelector('[data-card="tag"]').innerText.trim()
+      }));
+      return data;
+    }
+
+    // ---------- storage ----------
+    function saveLocal(data) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+    }
+
+    function readLocal() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
+      } catch (error) {
+        return null;
+      }
+    }
+
+    async function load() {
+      say("Loading text from Firebase…");
+      try {
+        const snap = await getDoc(DOC);
+        const data = snap.exists() ? snap.data() : null;
+        if (data) {
+          const { updatedAt, ...rest } = data;
+          content = { ...structuredClone(DEFAULT_CONTENT), ...rest };
+          if (!Array.isArray(content.games)) content.games = structuredClone(DEFAULT_CONTENT.games);
+          say("Text loaded from Firebase.", "ok");
+        } else {
+          say("No document in Firebase yet. Press Edit, then Save to create it.");
+        }
+      } catch (error) {
+        localOnly = true;
+        const local = readLocal();
+        if (local) content = { ...structuredClone(DEFAULT_CONTENT), ...local };
+        showNotice(
+          "Firebase did not answer (" + error.code + "). " +
+          "In the Firebase console open Firestore Database, create it, and allow read/write. " +
+          "Until then your changes stay in this browser only."
+        );
+        say("Working offline. Changes go to this browser.", "err");
+      }
+      render();
+    }
+
+    async function save() {
+      const data = readDom();
+      saveBtn.disabled = true;
+      say("Saving…");
+      try {
+        await setDoc(DOC, { ...data, updatedAt: serverTimestamp() }, { merge: true });
+        content = data;
+        editing = false;
+        applyMode();
+        say("Saved to Firebase. All visitors see the new text.", "ok");
+      } catch (error) {
+        localOnly = true;
+        saveLocal(data);
+        content = data;
+        editing = false;
+        applyMode();
+        showNotice("Firebase did not answer (" + error.code + "). The change is saved in this browser only.");
+        say("Saved in this browser only.", "err");
+      }
+    }
+
+    // ---------- mode ----------
+    function applyMode() {
+      document.body.classList.toggle("editing", editing);
+      setEditable(editing);
+      editBtn.disabled = editing;
+      saveBtn.disabled = !editing;
+      cancelBtn.disabled = !editing;
+      addBtn.hidden = !editing;
+      if (editing) say("Edit mode. Click a text and change it.");
+    }
+
+    editBtn.addEventListener("click", () => {
+      editing = true;
+      backup = readDom();
+      applyMode();
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      editing = false;
+      if (backup) content = backup;
+      render();
+      applyMode();
+      say("Changes cancelled.");
+    });
+
+    saveBtn.addEventListener("click", save);
+
+    addBtn.addEventListener("click", () => {
+      content.games.push({ title: "New game", text: "Write a short description here.", tag: "Studio" });
+      const wasEditing = editing;
+      render();
+      editing = wasEditing;
+      applyMode();
+    });
+
+    render();
+    load();
+  </script>
+</body>
+
+</html>
