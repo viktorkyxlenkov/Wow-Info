@@ -173,7 +173,7 @@
 
     input.bad { border-color: #b8544f; box-shadow: 0 0 0 3px rgba(184, 84, 79, .16); }
 
-    .faction { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .faction { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 
     .faction label { cursor: pointer; }
 
@@ -200,6 +200,10 @@
 
     .faction label.alliance span { border-color: rgba(74, 134, 216, .5); color: #cfe0f8; background: rgba(40, 76, 130, .16); }
     .faction label.horde span { border-color: rgba(184, 84, 79, .5); color: #f5d2cd; background: rgba(120, 36, 34, .16); }
+
+    .faction label.neutral span { border-color: rgba(190, 198, 215, .55); color: #eef2f8; background: rgba(110, 120, 145, .18); }
+    .faction label.neutral:hover span { border-color: rgba(245, 248, 255, .9); }
+    .faction label.neutral input:checked + span { border-color: #ffffff; color: #ffffff; background: rgba(160, 170, 195, .32); box-shadow: 0 0 16px rgba(255, 255, 255, .25), inset 0 1px 0 rgba(255, 255, 255, .22); }
 
     .faction label.alliance input:checked + span {
       border-color: #4a86d8;
@@ -301,6 +305,22 @@
     @media (max-width: 400px) {
       .word { font-size: 19px; }
       .btn { padding: 0 9px; font-size: 11px; }
+      .faction { gap: 6px; }
+      .faction span { padding: 8px 4px; font-size: 10px; }
+      .faction span img { width: 16px; height: 16px; }
+    }
+
+    @media (max-width: 360px) {
+      .word { font-size: 17px; }
+      .btn { padding: 0 8px; }
+      .label-txt { display: none; }
+      .faction span { padding: 6px 3px; font-size: 9px; }
+      .faction span img { width: 14px; height: 14px; }
+    }
+
+    @media (max-width: 400px) {
+      .word { font-size: 19px; }
+      .btn { padding: 0 9px; font-size: 11px; }
     }
 
     @media (max-width: 360px) {
@@ -353,6 +373,13 @@
               <span>
                 <img src="Img/ic/alliance_clean.png" alt="" width="22" height="22" />
                 Альянс
+              </span>
+            </label>
+            <label class="neutral">
+              <input type="radio" name="side" value="neutral" />
+              <span>
+                <img src="Img/ic/netral.png" alt="" width="22" height="22" />
+                Нейтральный
               </span>
             </label>
             <label class="horde">
