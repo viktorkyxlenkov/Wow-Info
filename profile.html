@@ -466,9 +466,9 @@
     /* ---------- формы ---------- */
     .profile-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
       gap: 18px;
-      max-width: 920px;
+      max-width: 520px;
       margin: 18px auto 0;
     }
 
@@ -739,53 +739,12 @@
             <div class="field-row"><span>С нами с</span><b id="statDate">—</b></div>
             <div class="field-row"><span>Статус</span><b class="green">Активен</b></div>
             <div class="passport-actions">
-              <a class="btn-edit" href="#edit">Редактировать профиль</a>
-              <span class="spacer"></span>
               <button class="hero-logout" id="logoutBtn" type="button">Выйти</button>
             </div>
           </div>
         </div>
 
         <div class="profile-grid">
-          <section class="card" id="edit">
-            <h2>Редактировать профиль</h2>
-            <p class="hint">Имя для входа и фракцию можно менять в любой момент.</p>
-            <form id="editForm" novalidate>
-              <div class="field">
-                <label class="lab" for="editLogin">Имя для входа</label>
-                <input id="editLogin" name="editLogin" type="text" autocomplete="username" placeholder="Лавиния" minlength="3" maxlength="24" required />
-              </div>
-              <div class="field">
-                <span class="lab">Фракция</span>
-                <div class="faction">
-                  <label class="alliance">
-                    <input type="radio" name="side" value="alliance" />
-                    <span>
-                      <img src="Img/ic/alliance_clean.png" alt="" width="20" height="20" />
-                      Альянс
-                    </span>
-                  </label>
-                  <label class="neutral">
-                    <input type="radio" name="side" value="neutral" />
-                    <span>
-                      <img src="Img/ic/netral.png" alt="" width="20" height="20" />
-                      Нейтральный
-                    </span>
-                  </label>
-                  <label class="horde">
-                    <input type="radio" name="side" value="horde" />
-                    <span>
-                      <img src="Img/ic/horde.png" alt="" width="20" height="20" />
-                      Орда
-                    </span>
-                  </label>
-                </div>
-              </div>
-              <button class="submit" type="submit">Сохранить профиль</button>
-              <p class="msg" id="editMsg" role="status" aria-live="polite"></p>
-            </form>
-          </section>
-
           <section class="card">
             <h2>Сменить пароль</h2>
             <p class="hint">Введите текущий пароль, затем новый — не меньше 8 знаков.</p>
@@ -950,13 +909,9 @@
       statSide.textContent = side ? (SIDE_NAMES[side] || side) : 'Не выбрана';
       statDate.textContent = dateText || '—';
 
-      editLogin.value = login;
-      mark(editLogin, false);
-      const radio = editForm.querySelector('input[name="side"][value="' + side + '"]');
-      if (radio) radio.checked = true;
-      else if (!side) {
-        const fallback = editForm.querySelector('input[name="side"][value="alliance"]');
-        if (fallback) fallback.checked = true;
+      if (editLogin) {
+        editLogin.value = login;
+        mark(editLogin, false);
       }
     };
 
@@ -1011,68 +966,13 @@
         return;
       }
       showView('loading');
-      clear(editMsg);
+      if (editMsg) clear(editMsg);
       clear(passMsg);
       const data = await loadProfile(user);
       if (currentUser && currentUser.uid !== user.uid) return;
       profileData = data;
       renderProfile(user, data);
       showView('profile');
-    });
-
-    editForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      clear(editMsg);
-      mark(editLogin, false);
-
-      const login = editLogin.value.trim();
-      const sideInput = editForm.querySelector('input[name="side"]:checked');
-      const side = sideInput ? sideInput.value : '';
-
-      if (login.length < 3 || login.length > 24) {
-        mark(editLogin, true);
-        show(editMsg, 'Имя для входа: от 3 до 24 знаков.', false);
-        editLogin.focus();
-        return;
-      }
-      if (!side) {
-        show(editMsg, 'Выберите фракцию.', false);
-        return;
-      }
-
-      const btn = editForm.querySelector('.submit');
-      const prev = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Сохраняем...';
-
-      try {
-        await updateProfile(currentUser, { displayName: login });
-        const ref = doc(db, 'users', currentUser.uid);
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          await updateDoc(ref, { login: login, side: side });
-        } else {
-          await setDoc(ref, {
-            email: currentUser.email || '',
-            login: login,
-            side: side,
-            playerId: profileData.playerId,
-            createdAt: serverTimestamp()
-          });
-        }
-        profileData = Object.assign({}, profileData || {}, { login: login, side: side });
-        renderProfile(currentUser, profileData);
-        show(editMsg, 'Профиль сохранён.', true);
-      } catch (err) {
-        const t = err && err.code === 'permission-denied'
-          ? 'Не удалось сохранить изменения. Проверьте данные.'
-          : 'Нет связи с сервером. Проверьте интернет.';
-        show(editMsg, t, false);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prev;
-      }
     });
 
     passForm.addEventListener('submit', async (e) => {
