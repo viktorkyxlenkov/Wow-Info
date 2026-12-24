@@ -413,7 +413,29 @@
 
   <footer>WoW-Info · Новости, гайды и информация World of Warcraft</footer>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, createUserWithEmailAndPassword, updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase configuration (web keys: safe to keep in the browser).
+    const firebaseConfig = {
+      apiKey: "AIzaSyBwiTqDCSkDfjY4rYeJ-HL7AMe03z5o8xU",
+      authDomain: "wow-info-2f5ff.firebaseapp.com",
+      projectId: "wow-info-2f5ff",
+      storageBucket: "wow-info-2f5ff.firebasestorage.app",
+      messagingSenderId: "919438437158",
+      appId: "1:919438437158:web:f96397b69c90e26794afe7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     const form = document.getElementById('reg');
     const msg = document.getElementById('msg');
     const mail = document.getElementById('mail');
@@ -448,41 +470,44 @@
       submitForm();
     });
 
-    // --- отправка заявки ---
-    // Вставьте сюда свой адрес Formspree (https://formspree.io), иначе отправка не работает.
-    const ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+    // --- создание аккаунта в Firebase Authentication ---
+    const AUTH_ERRORS = {
+      'auth/email-already-in-use': 'Эта почта уже зарегистрирована.',
+      'auth/invalid-email': 'Проверьте адрес почты.',
+      'auth/weak-password': 'Пароль слишком простой. Используйте не меньше 8 знаков.',
+      'auth/operation-not-allowed': 'Регистрация по почте сейчас недоступна.',
+      'auth/too-many-requests': 'Слишком много попыток. Попробуйте позже.',
+      'auth/network-request-failed': 'Нет связи с сервером. Проверьте интернет.'
+    };
 
     const submitForm = async () => {
       const btn = form.querySelector('.submit');
       const prev = btn.textContent;
       btn.disabled = true;
-      btn.textContent = 'Отправляем...';
-      show('Отправляем заявку...', true);
+      btn.textContent = 'Создаём аккаунт...';
+      show('Создаём аккаунт...', true);
 
+      const email = mail.value.trim();
+      const login = name.value.trim();
       const side = (form.querySelector('input[name="side"]:checked') || {}).value || '';
-      const data = new FormData();
-      data.append('email', mail.value.trim());
-      data.append('login', name.value.trim());
-      data.append('side', side);
-      data.append('_subject', 'Новая заявка на регистрацию WoW-Info');
-      data.append('_replyto', mail.value.trim());
 
       try {
-        const res = await fetch(ENDPOINT, {
-          method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        });
-        if (res.ok) {
-          form.reset();
-          show('Заявка отправлена. Проверьте почту.', true);
-        } else {
-          let t = 'Не удалось отправить. Повторите позже.';
-          try { const j = await res.json(); if (j && j.errors) t = j.errors.map(e => e.message).join(' '); } catch (e) {}
-          show(t, false);
+        const cred = await createUserWithEmailAndPassword(auth, email, pass.value);
+        await updateProfile(cred.user, { displayName: login });
+        try {
+          await setDoc(doc(db, "users", cred.user.uid), {
+            email: email,
+            login: login,
+            side: side,
+            createdAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.warn('Profile was not saved:', err);
         }
+        form.reset();
+        show('Аккаунт создан. Добро пожаловать в WoW-Info!', true);
       } catch (e) {
-        show('Нет связи с сервером. Проверьте интернет.', false);
+        show((e && AUTH_ERRORS[e.code]) || 'Не удалось создать аккаунт. Повторите позже.', false);
       } finally {
         btn.disabled = false;
         btn.textContent = prev;
