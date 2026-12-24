@@ -2,106 +2,145 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WoW-Info — приватный сервер WoW 3.3.5a</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WoW Prime — приватный сервер WoW 3.3.5a</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080e1a;--bg2:#0d1828;--bg3:#12203a;--text:#f4efe4;--muted:#a9b5cb;--gold:#f3d599;--gold2:#e9c88d;--gold3:#ffdc91}
+:root{--bg:#080e1a;--bg2:#0d1828;--text:#f4efe4;--body:#c3cee2;--muted:#a9b5cb;--muted2:#6f7aa3;--gold:#f3d599;--gold2:#e9c88d;--line:rgba(172,189,229,.15);--line2:rgba(172,189,229,.25)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{color:inherit;text-decoration:none}
-header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2b45;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:12px}
-.logo{font-family:Cinzel,serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--gold),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 12px rgba(243,213,153,.4)}
-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-nav a{color:var(--muted);margin-left:14px;font-size:14px}
-nav a:hover{color:var(--gold)}
-.auth{display:flex;gap:8px;margin-left:12px}
-.auth a{padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600}
-.auth .login{color:var(--gold);border:1px solid var(--gold2)}
-.auth .register{background:var(--gold);color:var(--bg)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.hero{padding:72px 0 48px;text-align:center}
-.hero h1{font-size:52px;margin-bottom:10px}
-.hero .sub{color:var(--muted);font-size:18px;margin-bottom:24px}
-.hero .cta{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{padding:12px 26px;border-radius:8px;font-weight:700;font-size:14px}
-.btn.primary{background:var(--gold);color:var(--bg)}
-.btn.ghost{border:1px solid var(--gold2);color:var(--gold)}
-.stats{display:flex;justify-content:center;gap:48px;padding:24px 0;border-top:1px solid #1f2b45;border-bottom:1px solid #1f2b45;margin:24px 0}
-.stats .n{font-size:28px;font-weight:700;color:var(--gold)}
-.stats .l{font-size:12px;color:var(--muted)}
+body{font-family:'Golos Text',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.nav{position:sticky;top:0;z-index:20;background:#080f1ef5;border-bottom:1px solid #d5bd8438;backdrop-filter:blur(16px);display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 24px;flex-wrap:wrap}
+.nav-logo{height:78px;width:78px;margin:0}
+.nav .nl{font:600 14px 'Golos Text';letter-spacing:.015em;color:#c3cede;padding:0 clamp(6px,1vw,18px);background:none;border:none}
+.nav .nl.is-on,.nav .nl:hover{color:#ffe1a3;box-shadow:inset 0 -2px #dbb26e;border-radius:0}
+.nav-cab{font:600 14px 'Golos Text';color:#ffdc9e;border:1px solid #ca9e585e;background:#c895450c;border-radius:6px;min-height:40px;padding:0 16px}
+.btn-prime,.gold{font:600 14px 'Golos Text';background:linear-gradient(180deg,#ffe4a8,#deb169);color:#251908;border:1px solid #ffe3a2;border-radius:6px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;gap:10px;box-shadow:inset 0 0 0 3px #44200020,0 6px 26px #e0ad5b17}
+.btn-prime:hover,.gold:hover{color:#171108;background:#ffe5ac;box-shadow:0 0 24px #e5ae6255}
+.btn-glass{font:600 14px 'Golos Text';color:#e5e9f4;border:1px solid #b1c8ff52;background:#141f35;border-radius:6px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center}
+.gate{position:relative;overflow:hidden;padding:0;background:#081324;min-height:clamp(546px,41.7vw,820px);display:flex;align-items:center}
+.gate::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050c1ce0,rgba(6,14,30,.59) 33%,transparent 65%),linear-gradient(0deg,#080e1aab,transparent 28%);z-index:1}
+.gate .bg{position:absolute;inset:0;background:url(https://wow-prime.ru/storage/images/news/legion-1124-v2.jpg) center 30%/cover no-repeat;z-index:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.gate .wrap{display:flex;align-items:center;min-height:clamp(546px,41.7vw,820px);padding-block:46px}
+.intro{width:min(510px,47%);text-shadow:0 2px 12px #080f1a}
+.edition{font:600 12px 'Golos Text';letter-spacing:.21em;color:#d9dcec;display:flex;align-items:center;gap:13px}
+.edition i{width:7px;height:7px;transform:rotate(45deg);background:#dcbb7b}
+.intro h1{font:800 clamp(59px,6.1vw,100px)/1.14 Cinzel,Georgia;letter-spacing:-.05em;color:#fbf6e8;margin:15px 0 0}
+.intro h1 span{background:linear-gradient(#fff6d8 22%,#edc786 68%,#af743c);background-clip:text;-webkit-background-clip:text;color:transparent}
+.motto{font:400 clamp(29px,2.4vw,40px)/1.2 Forum,Georgia;color:#eee9dd;margin-top:8px}
+.choices{display:flex;gap:12px;margin:29px 0 16px}
+.choices button{position:relative;display:flex;flex:1;align-items:center;gap:9px;padding:9px 10px;background:#070e20b8;border:1px solid #b7c9f14a;border-radius:8px;color:#e1e4ee;cursor:pointer;text-align:left;font:600 17px 'Golos Text';transition:.25s}
+.choices button:hover{border-color:#e6c99299;color:#ffe1aa}
+.choices img{width:54px;height:54px;border-radius:6px}
+.choices small{display:block;font-size:12px;color:#a8b8cf;margin-top:2px}
+.pitch{font-size:15px;color:var(--body);max-width:460px;margin-top:6px}
+.enter{display:flex;gap:15px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.enter a.gold{padding:0 22px;min-height:48px;font-size:15px}
+
 .section{padding:48px 0}
-.section h2{font-size:30px;margin-bottom:6px}
-.section .lead{color:var(--muted);margin-bottom:20px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--bg2);border:1px solid #1f2b45;border-radius:10px;padding:18px}
-.card h3{font-size:16px;margin-bottom:6px;color:var(--gold)}
-.card p{font-size:13px;color:var(--muted)}
+.section h2{font:600 30px Cinzel;color:var(--gold);margin-bottom:6px}
+.section .lead{color:var(--muted);margin-bottom:20px;font-size:15px}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:29px}
+.features a{background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:8px;display:flex;align-items:center;gap:12px;padding:14px 17px;color:#f5e9d8;transition:border-color .25s,transform .25s}
+.features a:hover{transform:translateY(-3px);border-color:#e6c99299;color:#ffe1aa}
+.features a img{width:53px;height:53px;border-radius:6px}
+.features a strong{font:500 18px 'Golos Text'}
+.features a small{display:block;color:#a8b8cf;font-size:13px;margin-top:4px}
+.features i{font:22px Georgia;color:#ceb07e;margin-left:auto}
 .news-list{display:grid;gap:10px}
-.news-item{background:var(--bg2);border:1px solid #1f2b45;border-radius:8px;padding:14px}
-.news-item .date{font-size:11px;color:var(--gold);margin-bottom:4px}
-.news-item h3{font-size:15px;margin-bottom:4px}
+.news-item{background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:8px;padding:14px}
+.news-item .date{font:500 11px 'Golos Text';color:var(--gold);margin-bottom:4px;letter-spacing:.05em}
+.news-item h3{font:500 16px 'Golos Text';margin-bottom:4px;color:#f5e9d8}
 .news-item p{font-size:13px;color:var(--muted)}
 .realms{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.realm{background:var(--bg2);border:1px solid #1f2b45;border-radius:12px;padding:20px}
-.realm h3{color:var(--gold);margin-bottom:10px}
+.realm{background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:12px;padding:20px}
+.realm h3{font:600 20px Cinzel;color:var(--gold);margin-bottom:10px}
+.realm .count{font:700 24px 'Golos Text';color:var(--gold);margin:8px 0}
 .realm ul{list-style:none;padding:0}
-.realm li{font-size:13px;color:var(--muted);padding:4px 0;border-bottom:1px solid #1f2b45}
+.realm li{font-size:13px;color:var(--muted);padding:4px 0;border-bottom:1px solid var(--line)}
 .realm li:last-child{border-bottom:0}
-.realm .count{font-size:24px;font-weight:700;color:var(--gold);margin:8px 0}
 .codek{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.codek .item{background:var(--bg2);border:1px solid #1f2b45;border-radius:8px;padding:14px;font-size:13px}
-.codek .num{color:var(--gold);font-weight:700;margin-bottom:4px}
+.codek .item{background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:8px;padding:14px;font:500 14px 'Golos Text';color:#f5e9d8}
+.codek .num{color:var(--gold);font:700 14px 'Golos Text';margin-bottom:4px}
 .ranks{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.rank{padding:6px 12px;border:1px solid #1f2b45;border-radius:6px;font-size:12px;color:var(--muted)}
+.rank{padding:6px 12px;border:1px solid var(--line2);border-radius:6px;font:500 12px 'Golos Text';color:var(--muted)}
 .rank b{color:var(--gold)}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:8px 10px;border-bottom:1px solid #1f2b45;text-align:left}
-th{color:var(--gold);font-size:12px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--gold);font:600 12px 'Golos Text'}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.step{background:var(--bg2);border:1px solid #1f2b45;border-radius:10px;padding:18px}
-.step .n{font-size:24px;font-weight:700;color:var(--gold);margin-bottom:6px}
-.step h3{font-size:15px;margin-bottom:4px}
+.step{background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:10px;padding:18px}
+.step .n{font:700 24px 'Golos Text';color:var(--gold);margin-bottom:6px}
+.step h3{font:600 15px 'Golos Text';margin-bottom:4px;color:#f5e9d8}
 .step p{font-size:13px;color:var(--muted)}
 .comm{display:flex;gap:12px;flex-wrap:wrap}
-.comm a{padding:10px 16px;border:1px solid #1f2b45;border-radius:8px;font-size:13px;color:var(--muted)}
+.comm a{padding:10px 16px;border:1px solid var(--line2);border-radius:8px;font:500 13px 'Golos Text';color:var(--muted);background:#141f35}
 .comm a:hover{color:var(--gold);border-color:var(--gold2)}
-footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--muted);font-size:12px;margin-top:32px}
-@media(max-width:900px){.grid4,.codek,.steps{grid-template-columns:1fr 1fr}.realms{grid-template-columns:1fr}.hero h1{font-size:36px}}
-@media(max-width:560px){.grid4,.codek,.steps{grid-template-columns:1fr}.stats{flex-direction:column;gap:12px}}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:12px;margin-top:32px}
+.ribbon{background:#0a1222;border-bottom:1px solid var(--line);padding:10px 0}
+.ribbon .wrap{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font:500 12px 'Golos Text';color:var(--muted)}
+.ribbon .wrap a{color:var(--muted)}
+.ribbon .wrap a:hover{color:var(--gold)}
+@media(max-width:900px){.features{grid-template-columns:1fr 1fr}.realms{grid-template-columns:1fr}.intro{width:62%}.gate .bg{background-position:72% center}}
+@media(max-width:700px){.features,.codek,.steps{grid-template-columns:1fr}.intro{width:100%}.intro h1{font-size:clamp(46px,12.6vw,72px)}.motto{font-size:27px}.choices{flex-direction:column}.gate .bg{background-size:cover;background-position:88% 28%}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header><div class="logo">WoW-Info</div><nav><a href="#news">Новости</a><a href="#realms">Реалмы</a><a href="#ladder">Ладдер</a><a href="#start">Начать</a><div class="auth"><a class="login" href="#">Вход</a><a class="register" href="#">Регистрация</a></div></nav></header>
-<section class="hero wrap"><h1>Два мира. Один аккаунт.</h1><p class="sub">Приватный сервер WoW 3.3.5a: бесконечная прокачка, соло PvE, Mythic+.</p><div class="cta"><a class="btn primary" href="#start">Начать играть</a><a class="btn ghost" href="#realms">Сравнить миры</a></div></section>
-<div class="stats wrap"><div><div class="n">4</div><div class="l">CRAZY FUN в игре</div></div><div><div class="n">23</div><div class="l">HARDMODE в игре</div></div><div><div class="n">27</div><div class="l">Всего онлайн</div></div></div>
+<nav class="nav">
+<img class="nav-logo" src="https://wow-prime.ru/assets/prime-1214a/logo.png" alt="WoW-Info" onerror="this.style.display='none'">
+<a class="nl is-on" href="#">Новости</a>
+<a class="nl" href="#">Рейды</a>
+<a class="nl" href="#">Классы</a>
+<a class="nl" href="#">Серверы</a>
+<a class="nl" href="#">Кадастр</a>
+<a class="nl" href="#">Ладдер</a>
+<a class="nav-cab" href="#">Кабинет</a>
+</nav>
+<section class="gate">
+<div class="bg"></div>
+<div class="wrap">
+<div class="intro">
+<div class="edition"><i></i>ЭПОХА СКВЕРНЫ</div>
+<h1>WoW <span>Prime</span></h1>
+<div class="motto">Два мира. Один аккаунт.</div>
+<div class="choices">
+<button><img src="https://wow-prime.ru/assets/prime-1214a/crazy.png" alt="" onerror="this.style.display='none'">CRAZY FUN<small>комфорт и скорость</small></button>
+<button><img src="https://wow-prime.ru/assets/prime-1214a/hard.png" alt="" onerror="this.style.display='none'">HARDMODE<small>сложность и эксперименты</small></button>
+</div>
+<p class="pitch">Классы и таланты Легиона, охотник на демонов и ключи Mythic+. Начните в героическом T10 и доберитесь до ранга SSS.</p>
+<div class="enter"><span style="color:var(--muted);font-size:13px">4 в игре · 23 в игре</span><a class="gold" href="#">Начать играть</a></div>
+</div>
+</div>
+</section>
+<div class="ribbon"><div class="wrap"><a href="#">Классы Легиона →</a><a href="#">Mythic+ и ранги →</a><a href="#">Земельный кадастр →</a><a href="#">Примерочная →</a><a href="#">Ладдер →</a></div></div>
+
+<section class="section wrap">
+<h2>Хроники WoW-Info</h2>
+<p class="lead">Все новости</p>
+<div class="news-list">
+<div class="news-item"><div class="date">Новости · 23.12.2026</div><h3>HARDMODE: ступени Титана больше не слетают</h3><p>Обновления сервера больше не сбрасывают ступень Титана в начатом походе.</p></div>
+<div class="news-item"><div class="date">Новости · 23.12.2026</div><h3>CRAZY: вышел «Легион» — Расколотые острова открыты</h3><p>Расколотые острова открыты для исследования.</p></div>
+<div class="news-item"><div class="date">Новости · 23.12.2026</div><h3>HARDMODE: старые подземелья снова сильны</h3><p>Баланс подземелий обновлён.</p></div>
+</div>
+</section>
 
 <section class="section wrap">
 <h2>Возможности</h2>
-<div class="grid4">
-<div class="card"><h3>Классы Легиона</h3><p>Специализации, таланты и искусность.</p></div>
-<div class="card"><h3>Mythic+ и ранги</h3><p>Ранги от D до SSS. Рекорд ключа +666.</p></div>
-<div class="card"><h3>Земельный кадастр</h3><p>Фермы, шахты, таверны на торгах.</p></div>
-<div class="card"><h3>Примерочная</h3><p>Доспехи, крылья, ездовые в 3D.</p></div>
+<div class="features">
+<a href="#"><img src="https://wow-prime.ru/assets/prime-1214a/ico-class.png" alt="" onerror="this.style.display='none'"><div><strong>Классы Легиона</strong><small>Специализации, таланты и искусность</small></div><i>›</i></a>
+<a href="#"><img src="https://wow-prime.ru/assets/prime-1214a/ico-mythic.png" alt="" onerror="this.style.display='none'"><div><strong>Mythic+ и ранги</strong><small>Ранги от D до SSS · рекорд +666</small></div><i>›</i></a>
+<a href="#"><img src="https://wow-prime.ru/assets/prime-1214a/ico-cadastre.png" alt="" onerror="this.style.display='none'"><div><strong>Земельный кадастр</strong><small>Фермы, шахты, таверны на торгах</small></div><i>›</i></a>
+<a href="#"><img src="https://wow-prime.ru/assets/prime-1214a/ico-dress.png" alt="" onerror="this.style.display='none'"><div><strong>Примерочная</strong><small>Доспехи, крылья, ездовые в 3D</small></div><i>›</i></a>
 </div>
 </section>
 
-<section class="section wrap" id="news">
-<h2>Хроники WoW-Info</h2>
-<p class="lead">Последние новости сервера.</p>
-<div class="news-list">
-<div class="news-item"><div class="date">23.12.2026 · Новости</div><h3>HARDMODE: ступени Титана больше не слетают</h3><p>Обновления сервера больше не сбрасывают ступень Титана.</p></div>
-<div class="news-item"><div class="date">23.12.2026 · Новости</div><h3>CRAZY: вышел «Легион» — Расколотые острова открыты</h3><p>Новый контент для CRAZY FUN.</p></div>
-<div class="news-item"><div class="date">23.12.2026 · Новости</div><h3>HARDMODE: старые подземелья снова сильны</h3><p>Баланс подземелий обновлён.</p></div>
-</div>
-</section>
-
-<section class="section wrap" id="realms">
+<section class="section wrap">
 <h2>Два мира. Один аккаунт.</h2>
 <p class="lead">Персонажи и прогресс раздельные. Заведите героя на каждом.</p>
 <div class="realms">
-<div class="realm"><h3>CRAZY FUN</h3><div class="count">4 в игре</div><ul><li>Старт: сразу 110 уровень в героическом T10</li><li>Квесты и добыча: облегчённые</li><li>Главная система: Mythic+, ранги D–SSS</li><li>Доход: земельные марки</li><li>В магазине: экипировка и берсерки</li></ul><a class="btn primary" href="#start" style="display:inline-block;margin-top:12px">Играть на CRAZY</a></div>
-<div class="realm"><h3>HARDMODE</h3><div class="count">19 в игре</div><ul><li>Старт: прокачка с 1 уровня</li><li>Квесты и добыча: собственный баланс</li><li>Главная система: 400 перков, до 10 рангов</li><li>Доход: золото</li><li>В магазине: «Облики»</li></ul><a class="btn ghost" href="#start" style="display:inline-block;margin-top:12px">Играть на HARDMODE</a></div>
+<div class="realm"><h3>CRAZY FUN</h3><div class="count">4 в игре</div><ul><li>Старт: сразу 110 уровень в героическом T10</li><li>Квесты и добыча: облегчённые</li><li>Главная система: Mythic+, ранги D–SSS</li><li>Доход: земельные марки</li><li>В магазине: экипировка и берсерки</li></ul><a class="gold" href="#" style="margin-top:12px">Играть на CRAZY</a></div>
+<div class="realm"><h3>HARDMODE</h3><div class="count">19 в игре</div><ul><li>Старт: прокачка с 1 уровня</li><li>Квесты и добыча: собственный баланс</li><li>Главная система: 400 перков, до 10 рангов</li><li>Доход: золото</li><li>В магазине: «Облики»</li></ul><a class="btn-glass" href="#" style="margin-top:12px">Играть на HARDMODE</a></div>
 </div>
 </section>
 
@@ -119,7 +158,7 @@ footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--m
 </div>
 </section>
 
-<section class="section wrap" id="ladder">
+<section class="section wrap">
 <h2>Ранги до SSS</h2>
 <p class="lead">Снаряжение добывается в Mythic+, прогресс закрепляется рангами.</p>
 <div class="ranks"><span class="rank"><b>D</b></span><span class="rank"><b>C</b> Боец</span><span class="rank"><b>B</b> Ветеран</span><span class="rank"><b>A</b> Эксперт</span><span class="rank"><b>S</b> Гроссмейстер</span><span class="rank"><b>SS</b> Грандмастер</span><span class="rank"><b>SSS</b> Легенда</span></div>
@@ -135,20 +174,20 @@ footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--m
 
 <section class="section wrap">
 <h2>Награды за верность</h2>
-<div class="grid4">
-<div class="card"><h3>Голосование · MMOTOP</h3><p>Рулетка за голоса, камни заточки, эмблемы льда.</p></div>
-<div class="card"><h3>Путь покровителя</h3><p>15 уровней наград за сезон, вечный ранг.</p></div>
+<div class="features">
+<a href="#"><img src="https://wow-prime.ru/assets/prime-1214a/ico-vote.png" alt="" onerror="this.style.display='none'"><div><strong>Голосование · MMOTOP</strong><small>Рулетка за голоса, камни заточки, эмблемы</small></div><i>›</i></a>
+<a href="#"><img src="https://wow-prime.ru/assets/prime-1214a/ico-loyalty.png" alt="" onerror="this.style.display='none'"><div><strong>Путь покровителя</strong><small>15 уровней наград за сезон</small></div><i>›</i></a>
 </div>
 </section>
 
-<section class="section wrap" id="start">
+<section class="section wrap">
 <h2>Путь в игру</h2>
 <div class="steps">
 <div class="step"><div class="n">1</div><h3>Создайте аккаунт</h3><p>Один логин для всех миров.</p></div>
 <div class="step"><div class="n">2</div><h3>Установите лаунчер</h3><p>Укажите папку с игрой 3.3.5a.</p></div>
 <div class="step"><div class="n">3</div><h3>Выберите мир</h3><p>После входа выберите реалм.</p></div>
 </div>
-<p style="margin-top:16px"><a class="btn primary" href="#">Лаунчер WoW-Info</a></p>
+<p style="margin-top:16px"><a class="gold" href="#">Лаунчер WoW-Info</a></p>
 </section>
 
 <section class="section wrap">
