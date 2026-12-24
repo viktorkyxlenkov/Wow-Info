@@ -7,17 +7,17 @@
   <title>Профиль — WoW Info</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080e1a;
-      --bg-2: #0d1828;
-      --bg-3: #12203a;
-      --ink: #f4efe4;
-      --muted: #a9b5cb;
-      --accent: #f3d599;
-      --accent-2: #e9c88d;
-      --line: rgba(172, 189, 229, .16);
+      --bg: #10141c;
+      --bg-2: #141a24;
+      --bg-3: #1a1f2b;
+      --ink: #e9edf5;
+      --muted: #929db1;
+      --accent: #e3b25f;
+      --accent-2: #e3b25f;
+      --line: #2b3240;
     }
 
     * { box-sizing: border-box; }
@@ -30,10 +30,8 @@
       display: flex;
       flex-direction: column;
       background:
-        linear-gradient(90deg, rgba(8, 14, 26, .92) 0%, rgba(8, 14, 26, .45) 16%, rgba(8, 14, 26, 0) 34%, rgba(8, 14, 26, 0) 66%, rgba(8, 14, 26, .45) 84%, rgba(8, 14, 26, .92) 100%),
-        radial-gradient(1200px 620px at 12% -8%, rgba(243, 213, 153, .10), transparent 62%),
-        radial-gradient(900px 520px at 92% 6%, rgba(172, 189, 229, .07), transparent 60%),
-        url("Img/register/register-bg.jpg") center / cover no-repeat fixed,
+        radial-gradient(1100px 560px at 50% -12%, rgba(227, 178, 95, .08), transparent 62%),
+        radial-gradient(900px 520px at 92% 6%, rgba(111, 179, 255, .06), transparent 60%),
         var(--bg);
       color: var(--ink);
       font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
@@ -155,25 +153,51 @@
       gap: 12px;
     }
 
-    /* ---------- крупная карточка профиля ---------- */
-    .profile-hero {
+    /* ---------- карточка-паспорт профиля ---------- */
+    .passport {
       position: relative;
-      overflow: hidden;
       display: flex;
+      max-width: 920px;
+      margin: 0 auto;
+      border: 1px solid #3d4658;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1a1f2b;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, .5);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      padding: 5px 10px;
+      border: 2px solid rgba(111, 179, 255, .55);
+      border-radius: 4px;
+      color: rgba(111, 179, 255, .85);
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transform: rotate(6deg);
+      pointer-events: none;
+    }
+
+    .passport-photo {
+      width: 200px;
+      flex: 0 0 auto;
+      padding: 18px 14px 16px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 28px;
-      padding: 34px;
-      border: 1px solid rgba(243, 213, 153, .55);
-      border-radius: 8px;
-      background:
-        radial-gradient(520px 240px at 10% 0%, rgba(243, 213, 153, .16), transparent 65%),
-        radial-gradient(460px 260px at 100% 100%, rgba(74, 134, 216, .12), transparent 65%),
-        linear-gradient(120deg, rgba(18, 34, 58, .97), rgba(9, 18, 33, .97) 55%, rgba(17, 31, 53, .97));
-      box-shadow: 0 0 0 6px rgba(243, 213, 153, .05), 0 0 0 7px rgba(243, 213, 153, .2), 0 24px 55px rgba(0, 0, 0, .55);
+      gap: 8px;
+      background: linear-gradient(180deg, #26334b, #161f31);
+      border-right: 1px solid var(--line);
+      text-align: center;
     }
 
     .avatar {
-      --faction-glow: rgba(243, 213, 153, .3);
+      --faction-glow: rgba(227, 178, 95, .32);
       position: relative;
       width: 96px;
       height: 96px;
@@ -183,55 +207,34 @@
       justify-content: center;
     }
 
-    .avatar.alliance { --faction-glow: rgba(74, 134, 216, .42); }
-    .avatar.horde { --faction-glow: rgba(184, 84, 79, .45); }
-    .avatar.neutral { --faction-glow: rgba(200, 212, 232, .38); }
+    .avatar.alliance { --faction-glow: rgba(74, 134, 216, .45); }
+    .avatar.horde { --faction-glow: rgba(184, 84, 79, .48); }
+    .avatar.neutral { --faction-glow: rgba(200, 212, 232, .4); }
 
-    /* ---------- круглая плашка-медальон аватара ---------- */
     .avatar-plaque {
       position: relative;
       width: 96px;
       height: 96px;
-      border-radius: 50%;
-      border: 3px solid #d9ad63;
+      border-radius: 6px;
+      border: 2px solid #e3b25f;
       background:
-        radial-gradient(circle at 50% 38%, rgba(243, 213, 153, .28), transparent 55%),
-        radial-gradient(circle at 35% 25%, #33201e, #120a0c 70%);
+        radial-gradient(circle at 50% 36%, rgba(243, 213, 153, .2), transparent 58%),
+        radial-gradient(circle at 35% 25%, #22304a, #0c1320 72%);
       box-shadow:
-        0 0 0 3px #1a0f11,
-        0 0 0 5px #8f642c,
-        0 0 0 6px rgba(255, 236, 190, .5),
-        0 0 22px rgba(243, 213, 153, .4),
-        0 14px 24px rgba(0, 0, 0, .7),
-        inset 0 2px 4px rgba(255, 244, 214, .25),
-        inset 0 -6px 12px rgba(0, 0, 0, .7);
+        0 0 0 5px rgba(227, 178, 95, .08),
+        0 12px 24px rgba(0, 0, 0, .55),
+        inset 0 2px 4px rgba(255, 244, 214, .18),
+        inset 0 -6px 12px rgba(0, 0, 0, .65);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--accent);
       font-family: "Cinzel", Georgia, serif;
-      font-size: 40px;
+      font-size: 34px;
       line-height: 1;
       text-transform: uppercase;
-      text-shadow: 0 0 16px rgba(243, 213, 153, .5);
+      text-shadow: 0 0 16px rgba(227, 178, 95, .45);
     }
-
-    .avatar-plaque::before,
-    .avatar-plaque::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      width: 28px;
-      height: 14px;
-      transform: translateY(-50%);
-      background: linear-gradient(90deg, #f7e2b0 0%, #d9ad63 42%, #8a5f28 100%);
-      clip-path: polygon(0 50%, 100% 0, 74% 50%, 100% 100%);
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .65));
-      pointer-events: none;
-    }
-
-    .avatar-plaque::before { left: -30px; }
-    .avatar-plaque::after { right: -30px; transform: translateY(-50%) scaleX(-1); }
 
     .avatar.horde .avatar-plaque {
       background:
@@ -254,172 +257,234 @@
     .avatar-plaque img {
       position: relative;
       z-index: 1;
-      width: 58px;
-      height: 58px;
+      width: 56px;
+      height: 56px;
       object-fit: contain;
       display: block;
       filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .75)) drop-shadow(0 0 8px var(--faction-glow));
     }
 
-    .hero-info { flex: 1; min-width: 0; }
-
     .hero-name {
-      margin: 0;
+      margin: 2px 0 0;
       font-family: "Cinzel", Georgia, serif;
-      font-size: clamp(28px, 4.5vw, 44px);
-      line-height: 1.1;
-      letter-spacing: .04em;
-      background: linear-gradient(180deg, #fffaf0 0%, #ffe3ae 38%, #f0c986 68%, #c2924a 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: .03em;
       color: var(--accent);
-      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 18px rgba(227, 178, 95, .3);
       word-break: break-word;
     }
 
     .hero-email {
-      margin: 8px 0 14px;
-      font-size: 14px;
-      color: var(--muted);
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
       word-break: break-all;
     }
 
     .badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      justify-content: center;
+      gap: 7px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 4px;
       border: 1px solid var(--line);
-      background: rgba(6, 12, 22, .5);
-      font-size: 11px;
-      letter-spacing: .1em;
+      background: rgba(6, 12, 22, .45);
+      font-size: 10.5px;
+      letter-spacing: .06em;
       text-transform: uppercase;
-      color: #d5deee;
+      color: #c7d2e4;
     }
 
-    .badge img { width: 18px; height: 18px; object-fit: contain; }
+    .badge img { width: 16px; height: 16px; object-fit: contain; }
 
-    .badge.alliance { border-color: rgba(74, 134, 216, .55); color: #d3e6ff; }
+    .badge.alliance { border-color: rgba(74, 134, 216, .55); color: #cfe2ff; }
     .badge.horde { border-color: rgba(184, 84, 79, .55); color: #ffd6d0; }
     .badge.neutral { border-color: rgba(190, 198, 215, .55); color: #eef2f8; }
 
     .id-line {
       display: flex;
       align-items: center;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 6px;
+      margin-top: 4px;
     }
 
     .id-label {
-      font-size: 10px;
-      letter-spacing: .18em;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: .12em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .id-value {
-      padding: 5px 9px;
-      border-radius: 6px;
+      padding: 4px 8px;
+      border-radius: 4px;
       border: 1px solid var(--line);
-      background: rgba(6, 12, 22, .55);
+      background: rgba(6, 12, 22, .6);
       color: var(--accent);
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 12px;
-      letter-spacing: .04em;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .05em;
       word-break: break-all;
     }
 
     .copy-btn {
       font: inherit;
-      font-size: 11px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9px;
       letter-spacing: .08em;
       text-transform: uppercase;
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid rgba(233, 200, 141, .45);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(227, 178, 95, .4);
       background: rgba(6, 12, 22, .45);
-      color: var(--accent-2);
+      color: var(--accent);
       cursor: pointer;
       transition: .2s;
     }
 
-    .copy-btn:hover { background: rgba(233, 200, 141, .14); color: #ffe4a8; }
+    .copy-btn:hover { background: rgba(227, 178, 95, .14); color: #ffe4a8; }
 
-    .hero-logout {
-      align-self: flex-start;
-      flex: 0 0 auto;
-      font: inherit;
-      font-size: 12px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 9px 16px;
-      border-radius: 6px;
-      border: 1px solid rgba(233, 200, 141, .5);
-      background: rgba(6, 12, 22, .45);
-      color: var(--accent-2);
-      cursor: pointer;
-      transition: .2s;
+    .passport-body {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 20px 18px;
+      display: flex;
+      flex-direction: column;
     }
 
-    .hero-logout:hover { background: rgba(233, 200, 141, .14); color: #ffe4a8; }
-
-    /* ---------- показатели ---------- */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 18px;
+    .passport-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 96px 10px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .stat {
-      padding: 18px 20px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: linear-gradient(180deg, rgba(16, 29, 51, .9), rgba(10, 19, 34, .9));
-      box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
+    .passport-head b {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 17px;
+      letter-spacing: .05em;
+      color: var(--accent);
     }
 
-    .stat .k {
-      font-size: 10px;
-      letter-spacing: .18em;
+    .passport-head span {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: .14em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    .stat .v {
-      margin-top: 6px;
-      font-size: 18px;
-      color: var(--ink);
+    .field-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 8px;
+      align-items: baseline;
+      padding: 5px 0;
+      border-bottom: 1px dashed #2f3747;
+      font-size: 12px;
     }
 
+    .field-row > span {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field-row > b {
+      color: var(--ink);
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .field-row > b.gold { color: var(--accent); }
+    .field-row > b.blue { color: #6fb3ff; }
+    .field-row > b.green { color: #8fd49a; }
+
+    .passport-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .passport-actions .spacer { flex: 1; }
+
+    .btn-edit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #1d1405;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: filter .2s;
+    }
+
+    .btn-edit:hover { filter: brightness(1.07); }
+
+    .hero-logout {
+      font: inherit;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border-radius: 5px;
+      border: 1px solid rgba(227, 178, 95, .5);
+      background: rgba(6, 12, 22, .45);
+      color: var(--accent);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .hero-logout:hover { background: rgba(227, 178, 95, .14); color: #ffe4a8; }
+    .hero-logout[disabled] { opacity: .55; cursor: not-allowed; }
     /* ---------- формы ---------- */
     .profile-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px;
-      margin-top: 18px;
+      max-width: 920px;
+      margin: 18px auto 0;
     }
 
     .card {
-      padding: 26px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: linear-gradient(180deg, #101d33, #0a1322 75%);
-      box-shadow: 0 0 0 5px rgba(243, 213, 153, .035), 0 18px 38px rgba(0, 0, 0, .35);
+      padding: 18px;
+      border: 1px solid #3d4658;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #1a1f2b, #141a24 75%);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, .35);
+      scroll-margin-top: 20px;
     }
 
     .card h2 {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       font-family: "Cinzel", Georgia, serif;
-      font-size: 18px;
+      font-size: 15px;
       letter-spacing: .06em;
       color: var(--accent);
     }
@@ -535,8 +600,8 @@
       text-transform: uppercase;
       padding: 13px 18px;
       border-radius: 6px;
-      color: #10182a;
-      background: linear-gradient(180deg, #ffe9bb, #e9c88d 55%, #c2924a);
+      color: #1d1405;
+      background: linear-gradient(180deg, #f3d39d, #e3b25f 55%, #b9823a);
       box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
       transition: filter .2s;
       text-decoration: none;
@@ -567,8 +632,15 @@
 
     @media (max-width: 860px) {
       .profile-grid { grid-template-columns: 1fr; }
-      .profile-hero { flex-wrap: wrap; }
-      .hero-logout { order: 3; }
+      .passport { flex-direction: column; }
+      .passport-photo {
+        width: 100%;
+        padding: 24px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .passport-body { padding: 20px 22px 22px; }
+      .stamp { top: 12px; right: 12px; }
     }
 
     @media (max-width: 640px) {
@@ -579,15 +651,15 @@
       .panel { padding: 26px 20px 24px; }
       .panel::before, .panel::after { display: none; }
       h1 { font-size: 20px; }
-      .profile-hero { padding: 24px 20px; gap: 18px; }
-      .avatar { width: 74px; height: 74px; }
-      .avatar-plaque { width: 74px; height: 74px; font-size: 30px; }
-      .avatar-plaque::before,
-      .avatar-plaque::after { width: 18px; height: 10px; }
-      .avatar-plaque::before { left: -18px; }
-      .avatar-plaque::after { right: -18px; }
-      .avatar-plaque img { width: 44px; height: 44px; }
-      .stats { grid-template-columns: 1fr; gap: 10px; }
+      .passport-photo { padding: 26px 16px 20px; gap: 10px; }
+      .avatar { width: 80px; height: 80px; }
+      .avatar-plaque { width: 80px; height: 80px; font-size: 28px; }
+      .avatar-plaque img { width: 48px; height: 48px; }
+      .hero-name { font-size: 20px; }
+      .passport-body { padding: 18px 16px 20px; }
+      .passport-head { padding-right: 92px; }
+      .field-row { grid-template-columns: 96px minmax(0, 1fr); gap: 8px; font-size: 13px; }
+      .passport-actions .spacer { display: none; }
       .card { padding: 20px; }
     }
 
@@ -643,13 +715,13 @@
       </section>
 
       <section id="profile" hidden>
-        <div class="profile-hero">
-          <div class="avatar" id="avatar">
-            <div class="avatar-plaque" id="avatarPlaque">W</div>
-          </div>
-          <div class="hero-info">
+        <div class="passport">
+          <div class="stamp">Активен</div>
+          <div class="passport-photo">
+            <div class="avatar" id="avatar">
+              <div class="avatar-plaque" id="avatarPlaque">W</div>
+            </div>
             <p class="hero-name" id="heroName">Игрок</p>
-            <p class="hero-email" id="heroEmail"></p>
             <div class="badges">
               <span class="badge" id="badgeSide">Фракция не выбрана</span>
               <span class="badge" id="badgeDate">Дата регистрации не указана</span>
@@ -660,26 +732,22 @@
               <button class="copy-btn" id="copyId" type="button">Копировать</button>
             </div>
           </div>
-          <button class="hero-logout" id="logoutBtn" type="button">Выйти</button>
-        </div>
-
-        <div class="stats">
-          <div class="stat">
-            <div class="k">Фракция</div>
-            <div class="v" id="statSide">Не выбрана</div>
-          </div>
-          <div class="stat">
-            <div class="k">В игре с</div>
-            <div class="v" id="statDate">—</div>
-          </div>
-          <div class="stat">
-            <div class="k">Статус</div>
-            <div class="v">Активен</div>
+          <div class="passport-body">
+            <div class="passport-head"><b>Профиль игрока</b><span>WoW-Info</span></div>
+            <div class="field-row"><span>Почта</span><b class="hero-email" id="heroEmail"></b></div>
+            <div class="field-row"><span>Фракция</span><b class="gold" id="statSide">Не выбрана</b></div>
+            <div class="field-row"><span>С нами с</span><b id="statDate">—</b></div>
+            <div class="field-row"><span>Статус</span><b class="green">Активен</b></div>
+            <div class="passport-actions">
+              <a class="btn-edit" href="#edit">Редактировать профиль</a>
+              <span class="spacer"></span>
+              <button class="hero-logout" id="logoutBtn" type="button">Выйти</button>
+            </div>
           </div>
         </div>
 
         <div class="profile-grid">
-          <section class="card">
+          <section class="card" id="edit">
             <h2>Редактировать профиль</h2>
             <p class="hint">Имя для входа и фракцию можно менять в любой момент.</p>
             <form id="editForm" novalidate>
@@ -878,7 +946,7 @@
       }
       badgeSide.appendChild(document.createTextNode(side ? (SIDE_NAMES[side] || side) : 'Фракция не выбрана'));
 
-      badgeDate.textContent = dateText ? 'В игре с ' + dateText : 'Дата регистрации не указана';
+      badgeDate.textContent = dateText || 'Дата регистрации не указана';
       statSide.textContent = side ? (SIDE_NAMES[side] || side) : 'Не выбрана';
       statDate.textContent = dateText || '—';
 
