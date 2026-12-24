@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WoW-Info — Классы</title>
+<style>
+:root{--bg:#080e1a;--bg2:#0d1828;--text:#f4efe4;--muted:#a9b5cb;--gold:#f3d599;--gold2:#e9c88d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2b45;position:sticky;top:0;z-index:10}
+.logo{font-family:Cinzel,serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--gold),#ffdc91);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{color:var(--muted);margin-left:14px;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.auth{display:flex;gap:8px;margin-left:12px}
+.auth a{padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none}
+.auth .login{color:var(--gold);border:1px solid var(--gold2)}
+.auth .register{background:var(--gold);color:var(--bg)}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 24px}
+h1{font-size:30px;margin-bottom:16px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.card{background:var(--bg2);border:1px solid #1f2b45;border-radius:10px;padding:16px}
+.card h3{font-size:16px;margin-bottom:6px;color:var(--gold)}
+.card p{font-size:13px;color:var(--muted)}
+.card .tag{font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.section{margin-top:28px}
+.section h2{font-size:20px;margin-bottom:12px;color:var(--gold)}
+.list li{font-size:14px;color:var(--muted);margin-bottom:6px}
+footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="logo">WoW-Info</div><nav><a href="index.html">Новости</a><a>Рейды</a><a>Классы</a><a>Серверы</a><div class="auth"><a class="login" href="#">Вход</a><a class="register" href="#">Регистрация</a></div></nav></header>
+<main class="wrap">
+<h1>Классы</h1>
+<div class="grid">
+<div class="card"><div class="tag">Таланты</div><h3>Маг</h3><p>Аркан, огонь, лёд.</p></div>
+<div class="card"><div class="tag">Таланты</div><h3>Воин</h3><p>Оружие, неистовство, защита.</p></div>
+<div class="card"><div class="tag">Таланты</div><h3>Жрец</h3><p>Послушание, святость, тьма.</p></div>
+</div>
+<section class="section">
+<h2>Гайды</h2>
+<ul class="list">
+<li>Маг: ротация и статы для рейда</li>
+<li>Воин: танк или ДД — как выбрать</li>
+<li>Жрец: хил в мифик+</li>
+</ul>
+</section>
+</main>
+<footer>© 2026 WoW-Info · Не связан с Blizzard Entertainment</footer>
+</body>
+</html>
