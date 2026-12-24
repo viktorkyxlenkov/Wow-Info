@@ -407,7 +407,7 @@
           if (snap.exists()) {
             const data = snap.data();
             if (data.login) accountName.textContent = 'Вы вошли как ' + data.login;
-            if (data.side) accountSide.textContent = 'Сторона: ' + (SIDE_NAMES[data.side] || data.side);
+            if (data.side) accountSide.textContent = 'Фракция: ' + (SIDE_NAMES[data.side] || data.side);
           }
         } catch (e) {}
       } else {

@@ -580,7 +580,7 @@
             <p class="hero-name" id="heroName">Игрок</p>
             <p class="hero-email" id="heroEmail"></p>
             <div class="badges">
-              <span class="badge" id="badgeSide">Сторона не выбрана</span>
+              <span class="badge" id="badgeSide">Фракция не выбрана</span>
               <span class="badge" id="badgeDate">Дата регистрации не указана</span>
             </div>
             <div class="id-line">
@@ -594,7 +594,7 @@
 
         <div class="stats">
           <div class="stat">
-            <div class="k">Сторона</div>
+            <div class="k">Фракция</div>
             <div class="v" id="statSide">Не выбрана</div>
           </div>
           <div class="stat">
@@ -610,14 +610,14 @@
         <div class="profile-grid">
           <section class="card">
             <h2>Редактировать профиль</h2>
-            <p class="hint">Имя для входа и сторону можно менять в любой момент.</p>
+            <p class="hint">Имя для входа и фракцию можно менять в любой момент.</p>
             <form id="editForm" novalidate>
               <div class="field">
                 <label class="lab" for="editLogin">Имя для входа</label>
                 <input id="editLogin" name="editLogin" type="text" autocomplete="username" placeholder="Лавиния" minlength="3" maxlength="24" required />
               </div>
               <div class="field">
-                <span class="lab">Сторона</span>
+                <span class="lab">Фракция</span>
                 <div class="faction">
                   <label class="alliance">
                     <input type="radio" name="side" value="alliance" />
@@ -801,7 +801,7 @@
         img.alt = '';
         badgeSide.appendChild(img);
       }
-      badgeSide.appendChild(document.createTextNode(side ? (SIDE_NAMES[side] || side) : 'Сторона не выбрана'));
+      badgeSide.appendChild(document.createTextNode(side ? (SIDE_NAMES[side] || side) : 'Фракция не выбрана'));
 
       badgeDate.textContent = dateText ? 'В игре с ' + dateText : 'Дата регистрации не указана';
       statSide.textContent = side ? (SIDE_NAMES[side] || side) : 'Не выбрана';
@@ -894,7 +894,7 @@
         return;
       }
       if (!side) {
-        show(editMsg, 'Выберите сторону.', false);
+        show(editMsg, 'Выберите фракцию.', false);
         return;
       }
 
