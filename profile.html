@@ -247,6 +247,49 @@
     .badge.horde { border-color: rgba(184, 84, 79, .55); color: #ffd6d0; }
     .badge.neutral { border-color: rgba(190, 198, 215, .55); color: #eef2f8; }
 
+    .id-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .id-label {
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .id-value {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(6, 12, 22, .55);
+      color: var(--accent);
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12px;
+      letter-spacing: .04em;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(233, 200, 141, .45);
+      background: rgba(6, 12, 22, .45);
+      color: var(--accent-2);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .copy-btn:hover { background: rgba(233, 200, 141, .14); color: #ffe4a8; }
+
     .hero-logout {
       align-self: flex-start;
       flex: 0 0 auto;
@@ -540,6 +583,11 @@
               <span class="badge" id="badgeSide">Сторона не выбрана</span>
               <span class="badge" id="badgeDate">Дата регистрации не указана</span>
             </div>
+            <div class="id-line">
+              <span class="id-label">ID игрока</span>
+              <code class="id-value" id="playerId">—</code>
+              <button class="copy-btn" id="copyId" type="button">Копировать</button>
+            </div>
           </div>
           <button class="hero-logout" id="logoutBtn" type="button">Выйти</button>
         </div>
@@ -633,7 +681,7 @@
       updatePassword, reauthenticateWithCredential, EmailAuthProvider
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, updateDoc, setDoc, serverTimestamp
+      getFirestore, doc, getDoc, updateDoc, setDoc, runTransaction, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // Firebase configuration (web keys: safe to keep in the browser).
@@ -684,6 +732,8 @@
     const badgeDate = $('badgeDate');
     const statSide = $('statSide');
     const statDate = $('statDate');
+    const playerId = $('playerId');
+    const copyId = $('copyId');
     const logoutBtn = $('logoutBtn');
 
     const editForm = $('editForm');
@@ -731,6 +781,7 @@
       heroName.textContent = login;
       heroEmail.textContent = user.email || '';
       heroName.title = login;
+      playerId.textContent = data.playerId ? '#' + data.playerId : '—';
 
       if (side && SIDE_ICONS[side]) {
         avatar.innerHTML = '';
@@ -777,6 +828,35 @@
         const snap = await getDoc(doc(db, 'users', user.uid));
         if (snap.exists()) data = Object.assign(data, snap.data());
       } catch (e) {}
+
+      if (!data.playerId) {
+        try {
+          const assigned = await runTransaction(db, async (tx) => {
+            const userRef = doc(db, 'users', user.uid);
+            const counterRef = doc(db, 'counters', 'players');
+            const userSnap = await tx.get(userRef);
+            if (userSnap.exists() && userSnap.data().playerId) return userSnap.data().playerId;
+            const counterSnap = await tx.get(counterRef);
+            const nextId = counterSnap.exists() ? (counterSnap.data().value || 100000) + 1 : 100001;
+            if (counterSnap.exists()) tx.update(counterRef, { value: nextId });
+            else tx.set(counterRef, { value: nextId });
+            if (userSnap.exists()) {
+              tx.update(userRef, { playerId: nextId });
+            } else {
+              const login = user.displayName || (user.email ? user.email.split('@')[0] : 'Игрок');
+              tx.set(userRef, {
+                email: user.email || '',
+                login: login,
+                side: 'alliance',
+                playerId: nextId,
+                createdAt: serverTimestamp()
+              });
+            }
+            return nextId;
+          });
+          data.playerId = assigned;
+        } catch (e) {}
+      }
       return data;
     };
 
@@ -834,6 +914,7 @@
             email: currentUser.email || '',
             login: login,
             side: side,
+            playerId: profileData.playerId,
             createdAt: serverTimestamp()
           });
         }
@@ -903,10 +984,22 @@
       logoutBtn.disabled = true;
       try {
         await signOut(auth);
+        playerId.textContent = '—';
         clear(guestMsg);
       } catch (e) {
         logoutBtn.disabled = false;
       }
+    });
+
+    copyId.addEventListener('click', async () => {
+      if (!currentUser || !profileData || !profileData.playerId) return;
+      try {
+        await navigator.clipboard.writeText('#' + profileData.playerId);
+        copyId.textContent = 'Скопировано';
+      } catch (e) {
+        copyId.textContent = 'Не удалось';
+      }
+      setTimeout(() => { copyId.textContent = 'Копировать'; }, 1600);
     });
   </script>
 </body>

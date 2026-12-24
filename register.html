@@ -419,7 +419,7 @@
       getAuth, createUserWithEmailAndPassword, updateProfile
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, serverTimestamp
+      getFirestore, doc, runTransaction, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // Firebase configuration (web keys: safe to keep in the browser).
@@ -494,18 +494,31 @@
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass.value);
         await updateProfile(cred.user, { displayName: login });
+        let playerId = 0;
         try {
-          await setDoc(doc(db, "users", cred.user.uid), {
-            email: email,
-            login: login,
-            side: side,
-            createdAt: serverTimestamp()
+          playerId = await runTransaction(db, async (tx) => {
+            const counterRef = doc(db, 'counters', 'players');
+            const userRef = doc(db, 'users', cred.user.uid);
+            const counterSnap = await tx.get(counterRef);
+            const nextId = counterSnap.exists() ? (counterSnap.data().value || 100000) + 1 : 100001;
+            if (counterSnap.exists()) tx.update(counterRef, { value: nextId });
+            else tx.set(counterRef, { value: nextId });
+            tx.set(userRef, {
+              email: email,
+              login: login,
+              side: side,
+              playerId: nextId,
+              createdAt: serverTimestamp()
+            });
+            return nextId;
           });
         } catch (err) {
           console.warn('Profile was not saved:', err);
         }
         form.reset();
-        show('Аккаунт создан. Добро пожаловать в WoW-Info!', true);
+        show(playerId
+          ? 'Аккаунт создан. Ваш ID: #' + playerId + '. Добро пожаловать в WoW-Info!'
+          : 'Аккаунт создан. Добро пожаловать в WoW-Info!', true);
       } catch (e) {
         show((e && AUTH_ERRORS[e.code]) || 'Не удалось создать аккаунт. Повторите позже.', false);
       } finally {

@@ -19,21 +19,45 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow create: if request.auth != null
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['email', 'login', 'side', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['email', 'login', 'side', 'playerId', 'createdAt'])
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 254
         && request.resource.data.login is string
         && request.resource.data.login.size() >= 3
         && request.resource.data.login.size() <= 24
         && request.resource.data.side in ['alliance', 'neutral', 'horde']
+        && request.resource.data.playerId is int
+        && request.resource.data.playerId >= 100001
         && request.resource.data.createdAt == request.time;
       allow update: if request.auth != null
         && request.auth.uid == userId
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['login', 'side'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['login', 'side', 'playerId'])
         && request.resource.data.login is string
         && request.resource.data.login.size() >= 3
         && request.resource.data.login.size() <= 24
-        && request.resource.data.side in ['alliance', 'neutral', 'horde'];
+        && request.resource.data.side in ['alliance', 'neutral', 'horde']
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['playerId'])
+          || (
+            !resource.data.keys().hasAny(['playerId'])
+            && request.resource.data.playerId is int
+            && request.resource.data.playerId >= 100001
+          )
+        );
+      allow delete: if false;
+    }
+
+    // Счётчик коротких ID игроков: выдаёт следующий номер по очереди.
+    match /counters/players {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['value'])
+        && request.resource.data.value is int
+        && request.resource.data.value == 100001;
+      allow update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['value'])
+        && request.resource.data.value is int
+        && request.resource.data.value == resource.data.value + 1;
       allow delete: if false;
     }
 
