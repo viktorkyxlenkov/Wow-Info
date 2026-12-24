@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WoW-Info — Новости Азерота</title>
+<style>
+:root{--bg:#080e1a;--bg2:#0d1828;--bg3:#12203a;--text:#f4efe4;--muted:#a9b5cb;--gold:#f3d599;--gold2:#e9c88d;--gold3:#ffdc91}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2b45;position:sticky;top:0;z-index:10}
+.logo{font-family:Cinzel,serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--gold),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 12px rgba(243,213,153,.4)}
+nav a{color:var(--muted);margin-left:18px;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{position:relative;height:420px;background:linear-gradient(135deg,var(--bg3),var(--bg));display:flex;align-items:flex-end;padding:48px 24px;border-bottom:2px solid var(--gold2);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(243,213,153,.12),transparent 60%)}
+.hero .content{position:relative;max-width:640px}
+.hero h1{font-size:40px;margin-bottom:10px}
+.hero p{color:var(--muted);margin-bottom:18px}
+.hero .btn{display:inline-block;padding:10px 22px;background:var(--gold);color:var(--bg);border-radius:6px;font-weight:700;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--bg2);border:1px solid #1f2b45;border-radius:10px;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .thumb{height:150px;background:linear-gradient(135deg,var(--bg3),var(--bg))}
+.card .body{padding:14px}
+.card .tag{font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:4px;letter-spacing:.5px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{height:320px}.hero h1{font-size:28px}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="logo">WoW-Info</div><nav><a>Новости</a><a>Рейды</a><a>Классы</a><a>Серверы</a></nav></header>
+<section class="hero"><div class="content"><h1>Патч 11.2: Падение Цитадели</h1><p>Новый рейд, 3 подземелья и переработка талантов. Всё, что нужно знать перед стартом сезона.</p><a class="btn" href="#">Читать обзор</a></div></section>
+<main class="wrap"><div class="grid">
+<article class="card"><div class="thumb"></div><div class="body"><div class="tag">Патч</div><h3>Изменения классов в 11.2</h3><p>Баффы и нерфы всех 13 классов, новые таланты.</p></div></article>
+<article class="card"><div class="thumb"></div><div class="body"><div class="tag">PvP</div><h3>Арена 3v3: новый сезон</h3><p>Рейтинги, награды, карты сезона.</p></div></article>
+<article class="card"><div class="thumb"></div><div class="body"><div class="tag">Экономика</div><h3>Курс жетона WoW</h3><p>Токен вырос на 12% за неделю.</p></div></article>
+<article class="card"><div class="thumb"></div><div class="body"><div class="tag">Рейды</div><h3>Тактика на нового босса</h3><p>Фазы, позиционирование, состав.</p></div></article>
+<article class="card"><div class="thumb"></div><div class="body"><div class="tag">Сообщество</div><h3>Топ гильдий недели</h3><p>Рейтинг прогресса по серверам.</p></div></article>
+<article class="card"><div class="thumb"></div><div class="body"><div class="tag">События</div><h3>Тёмная луна: расписание</h3><p>Когда и где найти ярмарку.</p></div></article>
+</div></main>
+<footer>WoW-Info · Новости Азерота</footer>
+</body>
+</html>
