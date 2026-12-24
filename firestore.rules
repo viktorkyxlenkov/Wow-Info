@@ -27,7 +27,7 @@ service cloud.firestore {
         && request.resource.data.login.size() <= 24
         && request.resource.data.side in ['alliance', 'neutral', 'horde']
         && request.resource.data.playerId is int
-        && request.resource.data.playerId >= 100001
+        && request.resource.data.playerId >= 1
         && request.resource.data.createdAt == request.time;
       allow update: if request.auth != null
         && request.auth.uid == userId
@@ -41,7 +41,7 @@ service cloud.firestore {
           || (
             !resource.data.keys().hasAny(['playerId'])
             && request.resource.data.playerId is int
-            && request.resource.data.playerId >= 100001
+            && request.resource.data.playerId >= 1
           )
         );
       allow delete: if false;
@@ -53,7 +53,7 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['value'])
         && request.resource.data.value is int
-        && request.resource.data.value == 100001;
+        && request.resource.data.value == 1;
       allow update: if request.auth != null
         && request.resource.data.keys().hasOnly(['value'])
         && request.resource.data.value is int

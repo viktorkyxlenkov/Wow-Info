@@ -760,6 +760,8 @@
 
     const mark = (el, bad) => el.classList.toggle('bad', bad);
 
+    const formatPlayerId = (id) => '#' + String(id).padStart(3, '0');
+
     const showView = (view) => {
       loading.hidden = view !== 'loading';
       guest.hidden = view !== 'guest';
@@ -781,7 +783,7 @@
       heroName.textContent = login;
       heroEmail.textContent = user.email || '';
       heroName.title = login;
-      playerId.textContent = data.playerId ? '#' + data.playerId : '—';
+      playerId.textContent = data.playerId ? formatPlayerId(data.playerId) : '—';
 
       if (side && SIDE_ICONS[side]) {
         avatar.innerHTML = '';
@@ -837,7 +839,7 @@
             const userSnap = await tx.get(userRef);
             if (userSnap.exists() && userSnap.data().playerId) return userSnap.data().playerId;
             const counterSnap = await tx.get(counterRef);
-            const nextId = counterSnap.exists() ? (counterSnap.data().value || 100000) + 1 : 100001;
+            const nextId = counterSnap.exists() ? (counterSnap.data().value || 0) + 1 : 1;
             if (counterSnap.exists()) tx.update(counterRef, { value: nextId });
             else tx.set(counterRef, { value: nextId });
             if (userSnap.exists()) {
@@ -994,7 +996,7 @@
     copyId.addEventListener('click', async () => {
       if (!currentUser || !profileData || !profileData.playerId) return;
       try {
-        await navigator.clipboard.writeText('#' + profileData.playerId);
+        await navigator.clipboard.writeText(formatPlayerId(profileData.playerId));
         copyId.textContent = 'Скопировано';
       } catch (e) {
         copyId.textContent = 'Не удалось';

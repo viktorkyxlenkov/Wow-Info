@@ -500,7 +500,7 @@
             const counterRef = doc(db, 'counters', 'players');
             const userRef = doc(db, 'users', cred.user.uid);
             const counterSnap = await tx.get(counterRef);
-            const nextId = counterSnap.exists() ? (counterSnap.data().value || 100000) + 1 : 100001;
+            const nextId = counterSnap.exists() ? (counterSnap.data().value || 0) + 1 : 1;
             if (counterSnap.exists()) tx.update(counterRef, { value: nextId });
             else tx.set(counterRef, { value: nextId });
             tx.set(userRef, {
@@ -517,7 +517,7 @@
         }
         form.reset();
         show(playerId
-          ? 'Аккаунт создан. Ваш ID: #' + playerId + '. Добро пожаловать в WoW-Info!'
+          ? 'Аккаунт создан. Ваш ID: #' + String(playerId).padStart(3, '0') + '. Добро пожаловать в WoW-Info!'
           : 'Аккаунт создан. Добро пожаловать в WoW-Info!', true);
       } catch (e) {
         show((e && AUTH_ERRORS[e.code]) || 'Не удалось создать аккаунт. Повторите позже.', false);
