@@ -6,109 +6,252 @@
 <title>Новости сервера — WoW-Info</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080e1a;--bg2:#0d1828;--text:#f4efe4;--body:#c3cee2;--muted:#a9b5cb;--muted2:#6f7aa3;--gold:#f3d599;--gold2:#e9c88d;--line:rgba(172,189,229,.15);--line2:rgba(172,189,229,.25)}
+:root{--bg:#080e1a;--bg2:#0d1828;--text:#f4efe4;--body:#c3cee2;--muted:#a9b5cb;--muted2:#6f7aa3;--gold:#f3d599;--gold2:#e9c88d;--gold3:#ffdc91;--line:rgba(172,189,229,.15);--line2:rgba(172,189,229,.25);--line3:rgba(172,189,229,.35);--serif:'Forum',Georgia,serif;--display:'Cinzel',Georgia,serif;--sans:'Golos Text',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Golos Text',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .nav{position:sticky;top:0;z-index:20;background:#080f1ef5;border-bottom:1px solid #d5bd8438;backdrop-filter:blur(16px)}
 .pv-bar{display:flex;align-items:center;gap:18px;width:100%;max-width:1180px;margin:0 auto;padding:10px 24px;flex-wrap:wrap}
-.pv-brand{display:flex;align-items:center;gap:8px;font:800 22px Cinzel;color:#fbf6e8}
+.pv-brand{display:flex;align-items:center;gap:8px;font:800 22px var(--display);color:#fbf6e8}
 .pv-brand img{height:60px;width:auto}
 .pv-links{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
-.pv-links a{font:600 14px 'Golos Text';color:#c3cede;padding:8px 12px;border-radius:6px}
+.pv-links a{font:600 14px var(--sans);color:#c3cede;padding:8px 12px;border-radius:6px}
 .pv-links a:hover{color:#ffe1a3;background:#141f35}
-.pv-user{font:600 13px 'Golos Text';color:#ffdc9e;border:1px solid #ca9e585e;background:#c895450c;border-radius:6px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.hero{padding:56px 0 24px}
-.hero h1{font:800 clamp(36px,5vw,64px) Cinzel;color:#fbf6e8;margin-bottom:8px}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero .lead{color:var(--muted);max-width:640px;font-size:16px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 12px}
-.filter{font:600 13px 'Golos Text';padding:8px 16px;border:1px solid var(--line2);border-radius:20px;background:#141f35;color:#c3cede;cursor:pointer;transition:.2s}
-.filter:hover{color:#ffe1a3;border-color:var(--gold2)}
-.filter.active{background:linear-gradient(180deg,#ffe4a8,#deb169);color:#251908;border-color:#ffe3a2}
-.featured{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:12px;overflow:hidden;margin-bottom:24px}
-.featured .thumb{min-height:260px;background:linear-gradient(135deg,#1f3a6a,#080e1a)}
-.featured .body{padding:24px;display:flex;flex-direction:column;justify-content:center}
-.featured .tag{font:500 11px 'Golos Text';color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
-.featured h2{font:600 22px Cinzel;color:#f5e9d8;margin-bottom:8px}
-.featured p{color:var(--muted);font-size:14px;margin-bottom:14px}
-.featured .meta{font:500 12px 'Golos Text';color:var(--muted2);margin-bottom:12px}
-.btn{display:inline-flex;align-items:center;gap:6px;font:600 13px 'Golos Text';padding:10px 18px;border-radius:6px;background:linear-gradient(180deg,#ffe4a8,#deb169);color:#251908}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0 24px}
-.card{background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-3px);border-color:#e6c99299}
-.card .date{font:500 11px 'Golos Text';color:var(--gold);letter-spacing:.05em}
-.card .tag{font:500 10px 'Golos Text';color:var(--muted2);text-transform:uppercase}
-.card h3{font:600 16px 'Golos Text';color:#f5e9d8;line-height:1.3}
-.card p{font-size:13px;color:var(--muted);flex:1}
-.card .more{font:600 12px 'Golos Text';color:var(--gold);margin-top:6px}
-.archive{display:inline-flex;align-items:center;gap:6px;font:600 13px 'Golos Text';color:var(--muted);padding:10px 16px;border:1px solid var(--line2);border-radius:6px;margin:8px 0 32px}
-.archive:hover{color:var(--gold);border-color:var(--gold2)}
-.promo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 40px}
-.promo .box{background:linear-gradient(112deg,#152139,#0e1728);border:1px solid #aebfe326;border-radius:10px;padding:20px}
-.promo h3{font:600 18px Cinzel;color:var(--gold);margin-bottom:6px}
-.promo p{color:var(--muted);font-size:13px;margin-bottom:12px}
-.promo a{font:600 13px 'Golos Text';color:var(--gold)}
-footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:900px){.featured{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.promo{grid-template-columns:1fr}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.pv-links a[aria-current]{color:#ffe1a3;box-shadow:inset 0 -2px #dbb26e}
+.pv-tools{display:flex;gap:8px}
+.pv-user{font:600 13px var(--sans);color:#ffdc9e;border:1px solid #ca9e585e;background:#c895450c;border-radius:6px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px}
+.pv-drop{position:relative}
+.pv-drop button{font:600 14px var(--sans);color:#c3cede;background:none;border:none;padding:8px 12px;cursor:pointer}
+.pv-drop button:hover{color:#ffe1a3}
+
+/* page header */
+.ph{position:relative;overflow:hidden;min-height:clamp(320px,34vw,460px);display:flex;align-items:flex-end;padding:calc(76px + 48px) 0 48px;background:#070b1e}
+.ph-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a2a4a,#080e1a)}
+.ph::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,20,.86) 0,rgba(6,9,20,.55) 38%,rgba(6,9,20,.05) 70%),linear-gradient(180deg,rgba(6,9,20,.6) 0,rgba(6,9,20,0) 26%,rgba(6,9,20,0) 55%,rgba(6,9,20,.8) 85%,var(--bg) 100%);pointer-events:none}
+.ph-inner{position:relative;z-index:2;display:flex;flex-direction:column;gap:14px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.crumbs a{color:var(--body)}
+.crumbs a:hover{color:#fff}
+.crumbs span[aria-hidden]{color:var(--gold);opacity:.7}
+.eyebrow{display:inline-flex;align-items:center;gap:.75em;padding:.55em 1em .55em .85em;border-radius:999px;background:#141f35;border:1px solid var(--line2);font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.eyebrow i{width:.6em;height:.6em;transform:rotate(45deg);background:var(--gold)}
+.ph-title{font:800 clamp(40px,5vw,72px) var(--display);line-height:.98;letter-spacing:.02em;text-transform:uppercase;color:#fbf6e8;text-shadow:0 4px 30px rgba(6,9,20,.8);text-wrap:balance}
+.ph-title em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2) 60%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(243,213,153,.45))}
+.ph-lead{max-width:600px;font-size:17px;line-height:1.7;color:#d3dbf5;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+
+/* toolbar */
+.section{padding:40px 0}
+.page-first{padding-top:40px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.btn-glass{font:600 13px var(--sans);color:#e5e9f4;border:1px solid var(--line2);background:#141f35;border-radius:6px;padding:8px 16px;min-height:36px;display:inline-flex;align-items:center;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn-glass:hover{color:#ffe1a3;border-color:var(--gold2)}
+.btn-glass.is-on{background:linear-gradient(180deg,#ffe4a8,#deb169);color:#251908;border-color:#ffe3a2}
+.search{position:relative;display:flex;align-items:center;width:min(320px,100%)}
+.search .ico{position:absolute;left:14px;color:var(--muted);pointer-events:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.search input{width:100%;height:44px;padding:0 14px 0 42px;border-radius:12px;font:inherit;font-size:15px;color:var(--text);background:#141f35;border:1px solid var(--line2);outline:0;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(243,213,153,.15)}
+.search input::placeholder{color:var(--muted2)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+[data-filter-item][hidden]{display:none!important}
+
+/* news feature */
+.news-feature{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;overflow:hidden;margin-bottom:22px;text-decoration:none;color:inherit;background:linear-gradient(112deg,#152139,#0e1728);border:1px solid var(--line);border-radius:12px}
+.news-feature .nf-cover{position:relative;min-height:340px;background:#0a1222}
+.news-feature .nf-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .8s}
+.news-feature:hover .nf-cover img{transform:scale(1.04)}
+.nf-body{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:34px}
+.news-meta{font:500 12px var(--sans);color:var(--muted)}
+.news-meta b{color:var(--gold);font-weight:600}
+.nf-title{font:600 clamp(26px,2.6vw,36px) var(--serif);line-height:1.1;color:#fbf6e8;text-wrap:balance}
+.nf-lead{font-size:16px;line-height:1.7;color:var(--body)}
+.link-more{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+.link-more svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.link-more:hover{color:#fff}
+
+/* grid cards */
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ncard{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;background:linear-gradient(112deg,#152139,#0e1728);border:1px solid var(--line);border-radius:10px;transition:border-color .25s,transform .25s}
+.ncard:hover{transform:translateY(-3px);border-color:var(--gold2)}
+.ncard-cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a1222}
+.ncard-cover .art-img,.ncard-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .8s}
+.ncard:hover .ncard-cover img{transform:scale(1.05)}
+.ncard-cover .date-chip{position:absolute;left:14px;bottom:14px;width:62px;height:62px;background:rgba(8,12,30,.78);backdrop-filter:blur(8px);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.date-chip .num{font:700 24px var(--sans);color:var(--gold)}
+.date-chip small{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ncard-body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px}
+.realm-lbl{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.c-v-soft{color:#d2c0ff}
+.c-e{color:#ffb48a}
+.c-neutral{color:var(--body)}
+.ncard-title{font:600 20px var(--serif);line-height:1.2;color:#fbf6e8;transition:color .2s}
+.ncard:hover .ncard-title{color:var(--gold)}
+.ncard-lead{font-size:14px;line-height:1.6;color:var(--muted)}
+.more-row{display:flex;justify-content:center;margin-top:30px}
+.btn-glass.archive{min-height:44px;padding:0 22px;font:600 14px var(--sans);text-transform:none;letter-spacing:0}
+
+/* community */
+.community{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;padding:34px;border-radius:16px;background:linear-gradient(112deg,#152139,#0e1728);border:1px solid var(--line);margin:24px 0 40px;position:relative;overflow:hidden}
+.community-copy{flex:1 1 300px;display:flex;flex-direction:column;gap:12px}
+.community-copy h2{font:600 24px var(--display);color:var(--gold)}
+.community-copy p{font-size:15px;line-height:1.6;color:var(--muted)}
+.socials{flex:2 1 520px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.social{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:#141f35;border:1px solid var(--line2);text-decoration:none;color:inherit;transition:border-color .2s,background .2s}
+.social:hover{border-color:var(--gold2)}
+.social>span:last-child{display:flex;flex-direction:column}
+.social b{font-weight:600;font-size:15px;color:#fbf6e8}
+.social small{font-size:13px;color:var(--muted2)}
+.social-ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:12px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(180deg,#ffe4a8,#deb169);color:#251908}
+
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:12px;margin-top:32px}
+
+@media(max-width:900px){
+ .ph{min-height:0;padding:calc(76px + 32px) 0 32px}
+ .ph-title{font-size:40px}
+ .ph-lead{font-size:15px}
+ .news-feature{grid-template-columns:1fr}
+ .news-feature .nf-cover{min-height:200px}
+ .nf-body{padding:20px}
+ .ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .community{flex-direction:column;align-items:stretch;gap:14px;padding:20px}
+ .socials{flex:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .social small{display:none}
+}
+@media(max-width:560px){
+ .ngrid{grid-template-columns:1fr}
+ .socials{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="pv-bar">
-<a class="pv-brand" href="index.html"><img src="Img/logo/wowinfo.svg" alt="WoW-Info"></a>
-<div class="pv-links"><a href="news.html">Новости</a><a href="#realms">Реалмы</a><a href="ladder.html">Ладдер</a><a href="shop.html">Магазин</a><a href="forum.html">Сообщество</a></div>
-<a class="pv-user" href="cabinet.html">Кабинет</a>
-</div></nav>
-<main class="wrap">
-<section class="hero">
-<h1>Хроники <em>Prime</em></h1>
-<p class="lead">Обновления и исправления, новые системы, ивенты и анонсы обоих миров — в порядке выхода.</p>
+<header class="nav" data-nav="">
+<div class="pv-bar">
+<a class="pv-brand" href="index.html" aria-label="WoW-Info"><img src="Img/logo/wowinfo.svg" alt="WoW-Info"></a>
+<nav class="pv-links" aria-label="Разделы">
+<a href="news.html" aria-current="page">Новости</a>
+<div class="pv-drop"><button aria-expanded="false" type="button">Мир<span></span></button></div>
+<a href="ladder.html">Ладдер</a>
+<a href="shop.html">Магазин</a>
+<div class="pv-drop"><button aria-expanded="false" type="button">Сообщество<span></span></button></div>
+</nav>
+<div class="pv-tools"><a class="pv-user" href="cabinet.html">Кабинет</a></div>
+</div>
+</header>
+
+<main id="main">
+<section class="ph">
+<div class="ph-bg"></div>
+<div class="wrap ph-inner">
+<nav class="crumbs" aria-label="Навигация"><a href="index.html">Главная</a><span aria-hidden="true">›</span><span>Новости</span></nav>
+<p class="eyebrow">Новости</p>
+<h1 class="ph-title">Хроники <em>Prime</em></h1>
+<p class="ph-lead">Обновления и исправления, новые системы, ивенты и анонсы обоих миров — в порядке выхода.</p>
+</div>
 </section>
-<div class="filters">
-<button class="filter active" data-f="all">Все</button>
-<button class="filter" data-f="crazy">CRAZY FUN</button>
-<button class="filter" data-f="hard">HARDMODE</button>
-<button class="filter" data-f="fix">Исправления</button>
+
+<section class="section page-first">
+<div class="wrap">
+<div class="toolbar">
+<div class="filters" role="group" aria-label="Фильтр по разделу">
+<button class="btn-glass btn-xs is-on" type="button" data-filter="all" aria-pressed="true">Все</button>
+<button class="btn-glass" type="button" data-filter="crazy" aria-pressed="false">CRAZY FUN</button>
+<button class="btn-glass" type="button" data-filter="hardmode" aria-pressed="false">HARDMODE</button>
+<button class="btn-glass" type="button" data-filter="fixes" aria-pressed="false">Исправления</button>
 </div>
-<article class="featured" data-tag="all">
-<div class="thumb"></div>
-<div class="body">
-<div class="tag">Оба реалма · 27.09.2026</div>
-<h2>Голоса Азерота — полная русская озвучка квестов</h2>
-<div class="meta">Квесты заговорили по-русски</div>
-<p>Больше 26 000 реплик для 8 000+ квестов на обоих мирах. Каждый NPC говорит своим голосом — по расе, полу и характеру.</p>
-<a class="btn" href="article.html">Читать →</a>
+<label class="search"><svg class="ico" width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="search" id="news-search" placeholder="Поиск по новостям" aria-label="Поиск по новостям"></label>
 </div>
-</article>
-<div class="grid">
-<a class="card" href="article.html" data-tag="crazy"><div class="date">28 сен · CRAZY</div><div class="tag">Обновления и исправления</div><h3>28 сентября</h3><p>Свежий список правок и улучшений на CRAZY FUN.</p><div class="more">Читать →</div></a>
-<a class="card" href="article.html" data-tag="crazy"><div class="date">26 сен · CRAZY</div><div class="tag">Новый контент</div><h3>Око Азшары, коллекция спутников</h3><p>Новый контент для охотников за редкостями.</p><div class="more">Читать →</div></a>
-<a class="card" href="article.html" data-tag="fix"><div class="date">25 сен · Исправления</div><div class="tag">Механики</div><h3>Питомцы, Наксрамас, Захват Азерота</h3><p>Исправления механик, наград и баланса.</p><div class="more">Читать →</div></a>
-<a class="card" href="article.html" data-tag="hard"><div class="date">24 сен · HARDMODE</div><div class="tag">Обучение</div><h3>«Путь Прайма»: обучение новичков</h3><p>22 задания, которые проведут по основам мира.</p><div class="more">Читать →</div></a>
-<a class="card" href="article.html" data-tag="crazy"><div class="date">24 сен · CRAZY</div><div class="tag">Ранги</div><h3>Ранги SS и SSS, Ранг-шоп</h3><p>Два новых ранга, магазин наград и валюта Mythic+.</p><div class="more">Читать →</div></a>
-<a class="card" href="shop.html" data-tag="all"><div class="date">— скоро · Оба реалма</div><div class="tag">Магазин</div><h3>Новый магазин и Примерочная</h3><p>Ездовые, питомцы, крылья и эффекты до покупки.</p><div class="more">Открыть →</div></a>
+
+<a class="news-feature" href="article.html" data-filter-item data-tags="crazy hardmode">
+<div class="nf-cover"><img src="https://wow-prime.ru/assets/img/news/95-golosa-azerota.webp" width="900" height="600" alt="Голоса Азерота — полная русская озвучка квестов" onerror="this.style.display='none'"></div>
+<div class="nf-body">
+<span class="news-meta"><b>Оба реалма</b> · 27.09.2026</span>
+<span class="nf-title">Квесты заговорили по-русски: полная озвучка заданий</span>
+<span class="nf-lead">Больше 26 000 реплик для 8 000+ квестов на обоих мирах. Каждый NPC говорит своим голосом — по расе, полу и характеру. Достаточно обновить клиент через лаунчер.</span>
+<span class="link-more">Читать<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
 </div>
-<a class="archive" href="news.html">Архив новостей →</a>
-<div class="promo">
-<div class="box"><h3>Новости первыми</h3><p>Анонсы обновлений выходят в Telegram и Discord раньше, чем на сайте.</p><a href="https://t.me/+SkL6bNzA0opkODEy">Telegram →</a> &nbsp; <a href="https://discord.gg/Yq4yYGZ4k5">Discord →</a></div>
-<div class="box"><h3>PRIME</h3><p>Приватный сервер WoW 3.3.5a. Играть бесплатно.</p><a href="start.html">Начать играть →</a></div>
+</a>
+
+<div class="ngrid">
+<a class="ncard" href="article.html?id=96" data-filter-item data-tags="crazy fixes">
+<div class="ncard-cover"><span class="date-chip"><span class="num">28</span><small>сен</small></span></div>
+<div class="ncard-body"><span class="realm-lbl c-v-soft">CRAZY</span><span class="ncard-title">Обновления и исправления 28 сентября</span><span class="ncard-lead">Свежий список правок и улучшений на CRAZY FUN.</span></div>
+</a>
+<a class="ncard" href="article.html?id=94" data-filter-item data-tags="crazy">
+<div class="ncard-cover"><span class="date-chip"><span class="num">26</span><small>сен</small></span></div>
+<div class="ncard-body"><span class="realm-lbl c-v-soft">CRAZY</span><span class="ncard-title">Око Азшары, коллекция спутников и «Сердце Пантеона»</span><span class="ncard-lead">Новый контент для охотников за редкостями и коллекционеров.</span></div>
+</a>
+<a class="ncard" href="article.html?id=93" data-filter-item data-tags="crazy hardmode fixes">
+<div class="ncard-cover"><span class="date-chip"><span class="num">25</span><small>сен</small></span></div>
+<div class="ncard-body"><span class="realm-lbl c-neutral">Исправления</span><span class="ncard-title">Питомцы, Наксрамас, Захват Азерота и Extrime-оружие</span><span class="ncard-lead">Исправления механик, наград и баланса.</span></div>
+</a>
+<a class="ncard" href="article.html?id=90" data-filter-item data-tags="hardmode">
+<div class="ncard-cover"><span class="date-chip"><span class="num">24</span><small>сен</small></span></div>
+<div class="ncard-body"><span class="realm-lbl c-e">HARDMODE</span><span class="ncard-title">«Путь Прайма»: обучение новичков на HARDMODE</span><span class="ncard-lead">22 задания, которые проведут по основам мира и систем сервера.</span></div>
+</a>
+<a class="ncard" href="article.html?id=92" data-filter-item data-tags="crazy">
+<div class="ncard-cover"><span class="date-chip"><span class="num">24</span><small>сен</small></span></div>
+<div class="ncard-body"><span class="realm-lbl c-v-soft">CRAZY</span><span class="ncard-title">Ранги SS и SSS, Ранг-шоп и Эмблема Мифика</span><span class="ncard-lead">Два новых ранга, магазин наград и новая валюта Mythic+.</span></div>
+</a>
+<a class="ncard" href="shop.html" data-filter-item data-tags="crazy hardmode">
+<div class="ncard-cover"><span class="date-chip"><span class="num">—</span><small>скоро</small></span></div>
+<div class="ncard-body"><span class="realm-lbl c-neutral">Оба реалма</span><span class="ncard-title">Новый магазин и Примерочная</span><span class="ncard-lead">Ездовые, питомцы, крылья и эффекты — прямо на своём персонаже, до покупки.</span></div>
+</a>
 </div>
+
+<p class="empty" hidden>По этому запросу новостей нет. Попробуйте другой раздел или слово.</p>
+
+<div class="more-row"><a class="btn-glass archive" href="news.html">Архив новостей</a></div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<div class="community">
+<div class="community-copy"><h2>Новости <em style="font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent">первыми</em></h2><p>Анонсы обновлений выходят в Telegram и Discord раньше, чем на сайте.</p></div>
+<div class="socials">
+<a class="social" href="https://t.me/+SkL6bNzA0opkODEy"><span class="social-ico">TG</span><span><b>Telegram</b><small>анонсы и обновления</small></span></a>
+<a class="social" href="https://discord.gg/Yq4yYGZ4k5"><span class="social-ico">DS</span><span><b>Discord</b><small>игроки и команда</small></span></a>
+</div>
+</div>
+</div>
+</section>
 </main>
+
 <footer>© 2026 WoW-Info · Не связан с Blizzard Entertainment</footer>
+
 <script>
-document.querySelectorAll('.filter').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  const f=btn.dataset.f;
-  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.card,.featured').forEach(c=>{
-   const show=f==='all'||c.dataset.tag===f||c.dataset.tag==='all';
-   c.style.display=show?'':'none';
-  });
+(function(){
+ const filters=document.querySelectorAll('[data-filter]');
+ const items=document.querySelectorAll('[data-filter-item]');
+ const empty=document.querySelector('.empty');
+ const search=document.getElementById('news-search');
+ function apply(){
+   const active=document.querySelector('.btn-glass.is-on');
+   const f=active?active.dataset.filter:'all';
+   const q=(search.value||'').toLowerCase().trim();
+   let shown=0;
+   items.forEach(el=>{
+     const tags=(el.dataset.tags||'').split(/\s+/);
+     const okF=f==='all'||tags.indexOf(f)!==-1;
+     const text=(el.textContent||'').toLowerCase();
+     const okQ=!q||text.indexOf(q)!==-1;
+     const show=okF&&okQ;
+     el.hidden=!show;
+     if(show)shown++;
+   });
+   if(empty)empty.hidden=shown!==0;
+ }
+ filters.forEach(btn=>{
+   btn.addEventListener('click',()=>{
+     filters.forEach(b=>{b.classList.remove('is-on');b.setAttribute('aria-pressed','false');});
+     btn.classList.add('is-on');btn.setAttribute('aria-pressed','true');
+     apply();
+   });
  });
-});
+ if(search)search.addEventListener('input',apply);
+})();
 </script>
 </body>
 </html>
