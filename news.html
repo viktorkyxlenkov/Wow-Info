@@ -4,20 +4,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Новости — WoW Info</title>
+  <title>Новости — WoW JP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="logo.svg" />
   <style>
     :root {
-      --page: #0c1018;
-      --line-blue: #3f4e68;
-      --line-gold: #806331;
-      --title-gold: #ffcf70;
-      --link-gold: #ffe4a8;
-      --text: #b9c6d9;
-      --muted: #7e90aa;
-      --green: #7fd08a;
+      --bg: #1b1917;
+      --bg-deep: #141210;
+      --panel: #2e2a24;
+      --panel-2: #26221d;
+      --border: #463f35;
+      --border-soft: #3a342b;
+      --text: #ece6da;
+      --muted: #a39b8c;
+      --accent: #e0b56c;
+      --accent-2: #9db8e8;
+      --accent-ink: #221708;
+      --chip: #3a342b;
+      --fh: "Cinzel", Georgia, serif;
+      --fm: "JetBrains Mono", ui-monospace, Consolas, monospace;
     }
 
     * { box-sizing: border-box; }
@@ -26,707 +33,1119 @@
 
     body {
       margin: 0;
-      background:
-        radial-gradient(900px 520px at 50% -10%, rgba(243, 213, 153, .10), transparent 65%),
-        #050505;
-      color: var(--text);
-      font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    a { color: inherit; }
-
-    img { max-width: 100%; display: block; }
-
-    :focus-visible { outline: 2px solid #ffd98c; outline-offset: 2px; }
-
-    .page {
-      width: 100%;
-      max-width: 1000px;
       min-height: 100vh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      background: var(--page);
-      border-left: 1px solid #3b3424;
-      border-right: 1px solid #3b3424;
-      box-shadow: 0 0 60px rgba(0, 0, 0, .65);
+      background:
+        radial-gradient(1000px 420px at 50% -10%, rgba(224, 181, 108, .08), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Manrope", "Segoe UI", Tahoma, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
     }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; max-width: 100%; }
+
+    button { font: inherit; color: inherit; cursor: pointer; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
     /* ---------- Шапка ---------- */
     .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 62px;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      font-family: var(--fh);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .logo-link em { font-style: normal; color: var(--text); }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), #8a6426);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fh);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+
+    .main-nav {
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 14px 20px;
-      background: linear-gradient(180deg, #1d2638 0%, #0c111b 100%);
-      border-bottom: 1px solid #6b5328;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
-    .logo-link { flex: 0 0 auto; display: block; }
-
-    .logo-img {
-      width: 66px;
-      height: 66px;
-      object-fit: contain;
-      border-radius: 6px;
-      box-shadow: 0 0 14px rgba(243, 213, 153, .25);
+    .main-nav a {
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color .15s ease, border-color .15s ease;
     }
 
-    .site-title {
-      margin: 0;
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: .02em;
-      background: linear-gradient(180deg, #fff4c9 0%, #ffd06a 45%, #b8711e 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 2px #000);
+    .main-nav a:hover { color: var(--text); }
+
+    .main-nav a.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
-    .site-subtitle {
-      margin-top: 5px;
-      font-size: 11px;
-      letter-spacing: .1em;
-      color: #93a1b9;
-    }
-
-    .header-banner {
+    .header-actions {
       margin-left: auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      min-width: 280px;
-      height: 58px;
-      padding: 0 20px;
-      border: 1px solid #6b5328;
-      border-radius: 3px;
-      background: linear-gradient(90deg, #2a1b10, #4a2f16 50%, #2a1b10);
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 15px;
-      letter-spacing: .06em;
-      color: #ffd98c;
-      text-align: center;
-      text-shadow: 0 1px 2px #000;
-      line-height: 1.25;
+      gap: 10px;
     }
 
-    .header-banner span {
-      font-family: Tahoma, "Segoe UI", sans-serif;
-      font-size: 9.5px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #b9a37e;
-    }
-
-    /* ---------- Золотая навигация ---------- */
-    .site-nav {
-      display: flex;
-      align-items: stretch;
-      min-height: 38px;
-      background: linear-gradient(180deg, #3c2c15 0%, #1f160a 50%, #2d200f 100%);
-      border-bottom: 1px solid var(--line-gold);
-      overflow-x: auto;
-      scrollbar-width: thin;
-      scrollbar-color: #6b5328 #1a1208;
-    }
-
-    .site-nav::-webkit-scrollbar { height: 5px; }
-    .site-nav::-webkit-scrollbar-thumb { background: #6b5328; }
-    .site-nav::-webkit-scrollbar-track { background: #1a1208; }
-
-    .site-nav a {
+    .search-box {
       display: flex;
       align-items: center;
-      padding: 0 18px;
-      border-right: 1px solid #57431f;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--link-gold);
-      text-decoration: none;
-      text-shadow: 0 1px 1px #000;
-      white-space: nowrap;
-      transition: background .2s, color .2s;
+      gap: 6px;
+      width: 190px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, .28);
     }
 
-    .site-nav a:hover {
-      background: linear-gradient(180deg, #5a411b, #2f210d);
-      color: #fff6d6;
-    }
-
-    .site-nav a.is-active {
-      background: linear-gradient(180deg, #6f4f20, #3d2a10);
-      color: #fff6d6;
-    }
-
-    .site-nav .nav-account { margin-left: auto; }
-    .site-nav .nav-register { border-right: 0; color: #ffe9bb; }
-
-    /* ---------- Каркас в три колонки ---------- */
-    .layout {
+    .search-box input {
       flex: 1;
-      display: grid;
-      grid-template-columns: 190px minmax(0, 1fr) 200px;
-      gap: 14px;
-      padding: 16px 16px 0;
-      align-items: start;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 12.5px;
+      outline: none;
     }
 
-    /* ---------- Боковые блоки ---------- */
-    .box {
-      margin-bottom: 14px;
-      border: 1px solid var(--line-blue);
-      border-radius: 3px;
-      background: #101827;
-      overflow: hidden;
-    }
+    .search-box input::placeholder { color: var(--muted); }
 
-    .box-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      background: linear-gradient(180deg, #2c3d59, #1a263a);
-      border-bottom: 1px solid #4d617f;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      color: #ffd98c;
-    }
+    .search-box span { color: var(--muted); font-size: 15px; line-height: 1; }
 
-    .box-title span {
-      font-size: 9.5px;
-      font-weight: 400;
-      letter-spacing: 0;
-      text-transform: none;
-      color: #9fb0c8;
-    }
-
-    .box-body { padding: 10px; }
-
-    .side-menu a {
-      display: block;
-      padding: 6px 0;
-      border-bottom: 1px dotted #2e3d55;
-      font-size: 12px;
-      color: #c8d6ea;
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    .side-menu a::before { content: "› "; color: #d9ad63; }
-    .side-menu a:last-child { border-bottom: 0; }
-    .side-menu a:hover { color: var(--title-gold); }
-
-    .server {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 0;
-      border-bottom: 1px dotted #2e3d55;
-      font-size: 11.5px;
-      color: #b6c4d8;
-    }
-
-    .server:last-child { border-bottom: 0; }
-
-    .server b {
+    .btn-login {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 400;
-      color: var(--green);
+      justify-content: center;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background .15s ease;
     }
 
-    .server b::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 6px rgba(127, 208, 138, .8);
-    }
+    .btn-login:hover { background: #ecc684; }
 
-    .forum-list { margin: 0; padding: 0; list-style: none; }
-
-    .forum-list li {
-      padding: 7px 0;
-      border-bottom: 1px dotted #2e3d55;
-    }
-
-    .forum-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-
-    .forum-list a {
-      display: block;
-      font-size: 11.5px;
-      line-height: 1.35;
-      color: #d4e0f0;
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    .forum-list a:hover { color: var(--title-gold); }
-
-    .forum-list span {
-      display: block;
-      margin-top: 2px;
-      font-size: 9.5px;
-      color: var(--muted);
-    }
-
-    /* ---------- Опрос ---------- */
-    .poll-question {
-      margin: 0 0 8px;
-      font-size: 11.5px;
-      color: #d4e0f0;
-    }
-
-    .poll-option {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 3px 0;
-      font-size: 11.5px;
-      color: #c2d1e6;
-      cursor: pointer;
-    }
-
-    .poll-option input { accent-color: #ffcf70; margin: 0; }
-
-    .poll-vote {
-      width: 100%;
-      margin-top: 8px;
-      padding: 5px 10px;
-      border: 1px solid var(--line-gold);
-      border-radius: 2px;
-      background: linear-gradient(180deg, #4d3616, #2a1c0b);
-      color: var(--link-gold);
-      font: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: filter .2s, opacity .2s;
-    }
-
-    .poll-vote:hover:not(:disabled) { filter: brightness(1.18); }
-    .poll-vote:disabled { opacity: .65; cursor: default; }
-
-    .poll-result {
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px dotted #2e3d55;
-      font-size: 10.5px;
-      color: #c2d1e6;
-    }
-
-    .poll-result[hidden] { display: none; }
-
-    .poll-result .row { margin-bottom: 6px; }
-    .poll-result .row:last-child { margin-bottom: 0; }
-
-    .poll-result .bar {
-      height: 5px;
-      margin-top: 3px;
-      background: #23324a;
-      border: 1px solid #3f5270;
-    }
-
-    .poll-result .bar i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, #8a5a22, #ffd06a);
-    }
-
-    .side-ad {
-      display: flex;
-      flex-direction: column;
+    .nav-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--panel);
       align-items: center;
       justify-content: center;
-      height: 92px;
-      border: 1px dashed var(--line-gold);
-      border-radius: 3px;
-      background: radial-gradient(circle at 50% 40%, #35240f, #120c06);
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 14px;
-      color: #e6c17a;
-      text-align: center;
-      text-decoration: none;
-      transition: border-color .2s, filter .2s;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .side-ad:hover { border-color: #ffd98c; filter: brightness(1.12); }
-
-    .side-ad span {
-      margin-top: 4px;
-      font-family: Tahoma, "Segoe UI", sans-serif;
-      font-size: 9px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #9b8a6c;
+    .nav-toggle i {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
     }
 
-    /* ---------- Лента новостей ---------- */
-    .news {
-      margin-bottom: 14px;
-      padding: 14px 16px 16px;
-      border: 1px solid var(--line-blue);
-      border-radius: 3px;
-      background: #0e1624;
-      scroll-margin-top: 12px;
+    /* ---------- Баннер-слайдер ---------- */
+    .hero { padding: 16px 0 0; }
+
+    .hero-slider {
+      position: relative;
+      height: 300px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #5a4c36;
+      background: #0c0a08;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, .4);
     }
 
-    .news-meta {
-      margin-bottom: 3px;
-      font-size: 10.5px;
-      color: var(--muted);
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .5s ease, visibility .5s ease;
     }
 
-    .news h2 {
-      margin: 0 0 10px;
-      font-size: 21px;
-      line-height: 1.25;
-      font-weight: 700;
-      color: var(--title-gold);
-    }
+    .hero-slide.is-active { opacity: 1; visibility: visible; }
 
-    .news h2 a { text-decoration: none; }
-    .news h2 a:hover { text-decoration: underline; text-decoration-color: #806331; }
-
-    .news-pic {
-      float: left;
-      width: 196px;
-      height: 124px;
-      margin: 3px 14px 8px 0;
-      border: 2px solid #4a5d7c;
-      border-radius: 2px;
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
     }
 
-    .news p {
-      margin: 0 0 8px;
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 9, 6, .95) 0%, rgba(12, 9, 6, .72) 45%, rgba(12, 9, 6, .08) 82%);
+    }
+
+    .hero-content {
+      position: absolute;
+      left: 68px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(560px, 58%);
+    }
+
+    .hero-kick {
+      margin-bottom: 10px;
+      font-family: var(--fm);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero-content h1 {
+      margin: 0 0 12px;
+      font-family: var(--fh);
+      font-size: 34px;
+      line-height: 1.14;
+      font-weight: 800;
+      color: #fff8ea;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .6);
+    }
+
+    .hero-content p {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #c9cfd9;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 20px;
+      border-radius: 5px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    .hero-btn:hover { background: #ecc684; transform: translateY(-1px); }
+
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(224, 181, 108, .45);
+      border-radius: 50%;
+      background: rgba(12, 9, 6, .6);
+      color: var(--accent);
+      font-size: 18px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s ease;
+    }
+
+    .hero-arrow:hover { background: rgba(224, 181, 108, .22); }
+
+    .hero-arrow.prev { left: 14px; }
+    .hero-arrow.next { right: 14px; }
+
+    .hero-dots {
+      position: absolute;
+      right: 22px;
+      bottom: 16px;
+      z-index: 3;
+      display: flex;
+      gap: 6px;
+    }
+
+    .hero-dot {
+      width: 20px;
+      height: 4px;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, .35);
+      transition: width .25s ease, background .25s ease;
+    }
+
+    .hero-dot.is-active { width: 34px; background: var(--accent); }
+
+    /* ---------- Сетка портала ---------- */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr) 240px;
+      gap: 20px;
+      align-items: start;
+      padding: 20px 0 48px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 11px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--fh);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .panel-title span {
+      font-family: var(--fm);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+
+    /* Категории */
+    .cats { list-style: none; margin: 0; padding: 0; }
+
+    .cats li + li { border-top: 1px solid var(--border-soft); }
+
+    .cats a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      border-radius: 4px;
+      transition: color .15s ease, background .15s ease;
+    }
+
+    .cats a:hover { color: var(--accent); background: rgba(224, 181, 108, .06); }
+
+    .cats .ic {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      border-radius: 5px;
+      background: var(--chip);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .cats .cnt {
+      margin-left: auto;
+      font-family: var(--fm);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    /* Форум в сайдбаре */
+    .forum-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .forum-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .forum-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .forum-avatar {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--chip);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .forum-user {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-2);
+      line-height: 1.25;
+    }
+
+    .forum-topic {
+      display: block;
+      margin-top: 2px;
       font-size: 12.5px;
-      line-height: 1.55;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      transition: color .15s ease;
+    }
+
+    .forum-topic:hover { color: var(--accent); }
+
+    /* Центральная лента */
+    .feed { min-width: 0; }
+
+    .post {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .post-cover {
+      position: relative;
+      height: 250px;
+      margin-bottom: 14px;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .post-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+    .post-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(12, 9, 6, .82);
+      border: 1px solid var(--border);
+      font-family: var(--fm);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .post h2 {
+      margin: 0 0 8px;
+      font-family: var(--fh);
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 700;
       color: var(--text);
     }
 
-    .news-more {
-      display: inline-block;
-      clear: both;
-      margin-top: 2px;
-      padding: 5px 12px;
-      border: 1px solid var(--line-gold);
-      border-radius: 2px;
-      background: linear-gradient(180deg, #4d3616, #2a1c0b);
-      color: var(--link-gold);
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: filter .2s, color .2s;
+    .post h2 a:hover { color: var(--accent); }
+
+    .post p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
     }
 
-    .news-more:hover { filter: brightness(1.18); color: #fff6d6; }
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      font-family: var(--fm);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
 
-    .news-extra { display: none; clear: both; padding-top: 8px; }
-    .news-extra.is-open { display: block; }
-    .news-extra p:last-child { margin-bottom: 0; }
+    .post-date { color: var(--accent-2); font-weight: 600; }
+
+    .post-like {
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--chip);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .post-stats { margin-left: auto; }
+
+    /* Компактная карточка */
+    .post-compact {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .post-compact .post-thumb {
+      width: 200px;
+      height: 132px;
+      flex: 0 0 auto;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .post-compact .post-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .post-compact .post-body { flex: 1; min-width: 0; }
+
+    .post-compact h3 {
+      margin: 0 0 7px;
+      font-family: var(--fh);
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .post-compact h3 a:hover { color: var(--accent); }
+
+    .post-compact p { margin-bottom: 10px; font-size: 13px; }
+
+    .post-compact .post-meta { margin-top: 0; }
+
+    /* Пагинация */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px 0 8px;
+    }
+
+    .pagination a,
+    .pagination span {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--fm);
+      font-size: 12px;
+      color: var(--muted);
+      transition: border-color .15s ease, color .15s ease;
+    }
+
+    .pagination a:hover { border-color: var(--accent); color: var(--accent); }
+
+    .pagination .is-current {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    /* Правый сайдбар */
+    .news-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .news-item {
+      display: flex;
+      gap: 9px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .news-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    .news-num {
+      flex: 0 0 auto;
+      font-family: var(--fm);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 1px;
+    }
+
+    .news-item a {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      transition: color .15s ease;
+    }
+
+    .news-item a:hover { color: var(--accent); }
+
+    .news-item time {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--fm);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .tags a {
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: var(--chip);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color .15s ease, background .15s ease;
+    }
+
+    .tags a:hover { color: var(--accent); background: #463e32; }
 
     /* ---------- Подвал ---------- */
     .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-deep);
+      padding: 24px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px 16px;
-      margin: 4px 16px 0;
-      padding: 10px 0 12px;
-      border-top: 1px solid var(--line-blue);
-      font-size: 10.5px;
-      color: #6f819c;
+      gap: 14px;
     }
 
-    /* ---------- Адаптивность ---------- */
-    @media (max-width: 900px) {
-      .layout {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ---------- Адаптив ---------- */
+    @media (max-width: 1080px) {
+      .portal-grid { grid-template-columns: 220px minmax(0, 1fr); }
+
+      .sidebar-right {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
       }
 
-      .layout > main { grid-column: 1 / -1; order: 1; }
-      .layout > .side-left { order: 2; }
-      .layout > .side-right { order: 3; }
+      .sidebar-right .panel { margin-bottom: 0; }
     }
 
-    @media (max-width: 720px) {
-      .site-header { padding: 12px 14px; gap: 12px; }
-      .logo-img { width: 54px; height: 54px; }
-      .site-title { font-size: 29px; }
-      .site-subtitle { font-size: 10px; letter-spacing: .05em; }
-      .header-banner { display: none; }
-      .site-nav a { padding: 0 14px; font-size: 11.5px; min-height: 36px; }
-      .news h2 { font-size: 19px; }
-    }
+    @media (max-width: 860px) {
+      .header-inner { flex-wrap: wrap; height: auto; min-height: 62px; padding: 10px 0; }
 
-    @media (max-width: 620px) {
-      .page { border-left: 0; border-right: 0; }
-      .layout { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 0; gap: 0; }
-      .layout > main { order: 0; }
-      .layout > .side-left { order: 1; }
-      .layout > .side-right { order: 2; }
-      .layout > aside { display: grid; grid-template-columns: minmax(0, 1fr); }
-      .news-pic {
-        float: none;
+      .nav-toggle { display: flex; margin-left: auto; }
+
+      .header-actions { margin-left: auto; }
+
+      .search-box { width: 170px; }
+
+      .main-nav {
+        display: none;
+        order: 4;
         width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 10;
-        margin: 0 0 10px;
+        gap: 8px 16px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        color: var(--text);
       }
-      .site-footer { margin: 4px 12px 0; }
+
+      .main-nav.is-open { display: flex; }
+
+      .hero-slider { height: 280px; }
+
+      .hero-content { left: 22px; width: 78%; }
+
+      .hero-content h1 { font-size: 26px; }
+
+      .hero-arrow { display: none; }
     }
 
-    @media (max-width: 420px) {
-      .site-title { font-size: 25px; }
-      .news { padding: 12px; }
-      .news h2 { font-size: 18px; }
+    @media (max-width: 700px) {
+      .wrap { padding: 0 14px; }
+
+      .portal-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+      .sidebar-left { order: 2; }
+
+      .feed { order: 1; }
+
+      .sidebar-right { order: 3; grid-template-columns: minmax(0, 1fr); }
+
+      .hero-slider { height: 320px; }
+
+      .hero-content { left: 18px; right: 18px; width: auto; }
+
+      .hero-content h1 { font-size: 22px; }
+
+      .hero-content p { font-size: 13px; }
+
+      .post-cover { height: 190px; }
+
+      .post h2 { font-size: 19px; }
+
+      .post-compact { flex-direction: column; }
+
+      .post-compact .post-thumb { width: 100%; height: 170px; }
+
+      .post-stats { margin-left: 0; }
+
+      .search-box { display: none; }
+
+      .sidebar-left { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
+
+      .sidebar-left .panel { margin-bottom: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .sidebar-left { grid-template-columns: minmax(0, 1fr); }
+
+      .logo-link { font-size: 19px; }
+
+      .hero-slider { height: 360px; }
+
+      .hero-content { top: auto; bottom: 42px; transform: none; }
+
+      .hero-dots { left: 18px; right: auto; bottom: 16px; }
     }
   </style>
 </head>
 
 <body>
-  <div class="page">
-
-    <!-- ==================== Шапка ==================== -->
-    <header class="site-header">
-      <a class="logo-link" href="news.html" aria-label="WoW-Info — на главную страницу новостей">
-        <img class="logo-img" src="Img/logo/wowinfo.png" alt="Логотип WoW-Info" width="66" height="66" />
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo-link" href="news.html" aria-label="WoW JP — на главную">
+        <span class="logo-mark">W</span>WoW<em>JP</em>
       </a>
-      <div>
-        <h1 class="site-title">WOW-INFO</h1>
-        <div class="site-subtitle">Новости · Гайды · База знаний · Сообщество</div>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a class="is-active" href="news.html">Главная</a>
+        <a href="#forum">Форум</a>
+        <a href="#feed">Классы</a>
+        <a href="#feed">Статьи</a>
+        <a href="#feed">Аддоны</a>
+        <a href="#feed">Видео</a>
+        <a href="#feed">Картинки</a>
+        <a href="#latest">Полезное</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" placeholder="Поиск по порталу" aria-label="Поиск по порталу" />
+        </label>
+        <a class="btn-login" href="login.html">Вход</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+          <i></i><i></i><i></i>
+        </button>
       </div>
-      <div class="header-banner">
-        Лучший портал об Азероте
-        <span>с 2008 года</span>
-      </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- ==================== Навигация ==================== -->
-    <nav class="site-nav" aria-label="Разделы сайта">
-      <a class="is-active" href="news.html" aria-current="page">Главная</a>
-      <a href="#news">Новости</a>
-      <a href="#guides">Гайды</a>
-      <a href="#raids">Рейды</a>
-      <a href="#pvp">PvP</a>
-      <a href="#forum">Форум</a>
-      <a href="#screens">Скриншоты</a>
-      <a href="#files">Загрузки</a>
-      <a class="nav-account" id="accountLink" href="login.html">Вход</a>
-      <a class="nav-register" href="register.html">Регистрация</a>
-    </nav>
+  <main>
+    <section class="hero" aria-label="Главные материалы">
+      <div class="wrap">
+        <div class="hero-slider" id="heroSlider">
+          <article class="hero-slide is-active">
+            <img src="Img/slider/slide-1.jpg" alt="Тени над Азеротом — новое дополнение" />
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <div class="hero-kick">World of Warcraft · обновление 12.0</div>
+              <h1>Тени над Азеротом: что известно о новом дополнении</h1>
+              <p>Новый континент, переработанные классы и первые рейды сезона — собрали всё главное в одном материале.</p>
+              <a class="hero-btn" href="#feed">Читать далее →</a>
+            </div>
+          </article>
 
-    <!-- ==================== Три колонки ==================== -->
-    <div class="layout">
+          <article class="hero-slide">
+            <img src="Img/slider/slide-2.jpg" alt="Гайды по прокачке" />
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <div class="hero-kick">Гайды · прокачка 1–120</div>
+              <h1>Полугайд по прокачке: самое интересное на 110–120</h1>
+              <p>Уже давно вышел патч 8.3, а играть всё ещё хочется. Разбираем, как, где и почему качаться быстрее.</p>
+              <a class="hero-btn" href="#feed">Смотреть гайд →</a>
+            </div>
+          </article>
 
-      <!-- Левый сайдбар -->
-      <aside class="side-left" aria-label="Разделы и серверы">
-        <section class="box">
-          <div class="box-title">Разделы</div>
-          <div class="box-body side-menu">
-            <a href="#news">Новости</a>
-            <a href="#guides">Свежие патчи</a>
-            <a href="#guides">Гайды по классам</a>
-            <a href="#raids">Рейды и подземелья</a>
-            <a href="#pvp">PvP и арены</a>
-            <a href="#files">Профессии</a>
-            <a href="#screens">Скриншоты</a>
+          <article class="hero-slide">
+            <img src="Img/slider/slide-3.jpg" alt="Рейды и подземелья" />
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <div class="hero-kick">Рейды · сезон 2026</div>
+              <h1>Тактика на первого босса «Чертогов Доблести»</h1>
+              <p>Фазы, механики и позиционирование для всего рейда — коротко и по делу, без лишней воды.</p>
+              <a class="hero-btn" href="#feed">Читать разбор →</a>
+            </div>
+          </article>
+
+          <article class="hero-slide">
+            <img src="Img/slider/slide-4.jpg" alt="Сезон арены и PvP" />
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <div class="hero-kick">PvP · итоги сезона</div>
+              <h1>Сезон арены 2026: лучшие сборки и неожиданные фавориты</h1>
+              <p>Какие классы вышли в топ, чем удивляют новички и что изменится после следующего балансного патча.</p>
+              <a class="hero-btn" href="#feed">Смотреть итоги →</a>
+            </div>
+          </article>
+
+          <button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Предыдущий слайд">‹</button>
+          <button class="hero-arrow next" id="heroNext" type="button" aria-label="Следующий слайд">›</button>
+
+          <div class="hero-dots" role="tablist" aria-label="Слайды">
+            <button class="hero-dot is-active" type="button" aria-label="Слайд 1" aria-current="true"></button>
+            <button class="hero-dot" type="button" aria-label="Слайд 2"></button>
+            <button class="hero-dot" type="button" aria-label="Слайд 3"></button>
+            <button class="hero-dot" type="button" aria-label="Слайд 4"></button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap portal-grid">
+      <!-- Левый сайдбар -->
+      <aside class="sidebar-left">
+        <section class="panel">
+          <h2 class="panel-title">Категории</h2>
+          <ul class="cats">
+            <li><a href="#feed"><span class="ic">◆</span>Legion<span class="cnt">142</span></a></li>
+            <li><a href="#feed"><span class="ic">✦</span>Аддоны<span class="cnt">96</span></a></li>
+            <li><a href="#feed"><span class="ic">★</span>Игровые события<span class="cnt">58</span></a></li>
+            <li><a href="#feed"><span class="ic">◈</span>Заработок в WoW<span class="cnt">74</span></a></li>
+            <li><a href="#feed"><span class="ic">✚</span>Новичкам<span class="cnt">63</span></a></li>
+            <li><a href="#feed"><span class="ic">⚙</span>Макросы<span class="cnt">41</span></a></li>
+            <li><a href="#feed"><span class="ic">✉</span>Лор<span class="cnt">37</span></a></li>
+          </ul>
         </section>
 
-        <section class="box">
-          <div class="box-title">Серверы</div>
-          <div class="box-body" style="padding-top: 6px; padding-bottom: 6px;">
-            <div class="server">Nordanaar <b>онлайн</b></div>
-            <div class="server">Stormforge <b>онлайн</b></div>
-            <div class="server">Frostwolf <b>онлайн</b></div>
-            <div class="server">Durotar <b>онлайн</b></div>
+        <section class="panel" id="forum">
+          <h2 class="panel-title">Что на форуме? <span>онлайн</span></h2>
+          <div class="forum-list">
+            <div class="forum-item">
+              <span class="forum-avatar">I</span>
+              <div>
+                <span class="forum-user">INFERNOS</span>
+                <a class="forum-topic" href="#forum">олдскулл го то тема, кто ещё тут?</a>
+              </div>
+            </div>
+            <div class="forum-item">
+              <span class="forum-avatar">M</span>
+              <div>
+                <span class="forum-user">MantiCore</span>
+                <a class="forum-topic" href="#forum">Blizzlike Server Public Version 47</a>
+              </div>
+            </div>
+            <div class="forum-item">
+              <span class="forum-avatar">m</span>
+              <div>
+                <span class="forum-user">mUTAGEN</span>
+                <a class="forum-topic" href="#forum">Чистое ядро x64 TrinityCore</a>
+              </div>
+            </div>
+            <div class="forum-item">
+              <span class="forum-avatar">S</span>
+              <div>
+                <span class="forum-user">Snuket</span>
+                <a class="forum-topic" href="#forum">WOW-VALTERIS Forever ОБТ</a>
+              </div>
+            </div>
+            <div class="forum-item">
+              <span class="forum-avatar">M</span>
+              <div>
+                <span class="forum-user">MurderCore</span>
+                <a class="forum-topic" href="#forum">Чистая классовая сборка 3.3.5a</a>
+              </div>
+            </div>
           </div>
         </section>
       </aside>
 
       <!-- Центральная лента -->
-      <main id="news">
-        <article class="news" id="article-1">
-          <div class="news-meta">24 декабря 2026, 10:42 · Новости</div>
-          <h2><a href="#article-1">Новая глава Азерота: что известно о дополнении</a></h2>
-          <img class="news-pic" src="Img/slider/slide-2.jpg" alt="Персонажи World of Warcraft на фоне нового континента" width="196" height="124" />
-          <p>Разработчики представили новый континент, обновлённые классы и первые подземелья будущего сезона. Путешественники уже готовятся к экспедиции за туманные берега.</p>
-          <p>По словам очевидцев, в глубине лесов видны огни неизвестных построек, а на камнях встречаются знаки, похожие на письмена титанов. Исследователи собирают отряды.</p>
-          <div class="news-extra" id="article-extra-1">
-            <p>Кузнецы Штормграда получили первые образцы необычной руды — из неё можно выковать доспехи, не уступающие легендарным. Картографы тем временем сверяют старые карты с новыми наблюдениями.</p>
-            <p>Первые подземелья сезона откроются вместе со стартом обновления. Разработчики обещают подробнее рассказать о наградах и механиках на ближайшей трансляции.</p>
+      <section class="feed" id="feed">
+        <article class="post">
+          <div class="post-cover">
+            <img src="Img/slider/slide-2.jpg" alt="Прокачка персонажа в World of Warcraft" />
+            <span class="post-tag">World of Warcraft</span>
           </div>
-          <a class="news-more" href="#article-1" data-toggle="article-extra-1" aria-expanded="false" aria-controls="article-extra-1">Читать далее »</a>
-        </article>
-
-        <article class="news" id="raids">
-          <div class="news-meta">23 декабря 2026, 18:20 · Рейды</div>
-          <h2><a href="#raids">Тактика на первого босса «Чертогов Доблести»</a></h2>
-          <img class="news-pic" src="Img/slider/slide-4.jpg" alt="Огненный элементаль в рейде World of Warcraft" width="196" height="124" loading="lazy" />
-          <p>Разбираем фазы боя, механики и позиционирование для всего рейда. В материале — схемы расстановки и советы для танков, лекарей и бойцов ближнего боя.</p>
-          <p>Отдельное внимание уделили переходным фазам, где чаще всего гибнут отряды. Следуйте меткам и не стесняйтесь использовать защитные способности заранее.</p>
-          <div class="news-extra" id="article-extra-2">
-            <p>На первой фазе босс чередует удар по площади с огненными лужами. Танкам стоит разворачивать его от рейда, а лекарям — держать группу в зоне видимости.</p>
-            <p>Во второй фазе появляются адды: их нужно быстро переключать и не давать им дойти до целителей. Хорошо работает разделение рейда на две группы по меткам.</p>
+          <h2><a href="#feed">Полугайд по прокачке 1–120: самое интересное на 110–120</a></h2>
+          <p>Уже давно вышел патч 8.3, а играть всё ещё хочется. Разбираем, как, где и почему качаться быстрее, какие задания не пропустить и на что потратить бафф опыта.</p>
+          <div class="post-meta">
+            <span class="post-date">08.06.2020</span>
+            <span class="post-like">♥ 26</span>
+            <span class="post-stats">👁 12 958 · 💬 7</span>
           </div>
-          <a class="news-more" href="#raids" data-toggle="article-extra-2" aria-expanded="false" aria-controls="article-extra-2">Читать далее »</a>
         </article>
 
-        <article class="news" id="guides">
-          <div class="news-meta">22 декабря 2026, 14:05 · Гайды</div>
-          <h2><a href="#guides">Первый день в обновлении: маршрут для новичка</a></h2>
-          <p>Куда бежать, что собирать и какие задания не пропустить в первую очередь. Короткий маршрут поможет освоиться в новых землях и не потерять время.</p>
+        <article class="post post-compact">
+          <div class="post-thumb">
+            <img src="Img/register/register-bg.jpg" alt="Рейд в World of Warcraft" />
+          </div>
+          <div class="post-body">
+            <h3><a href="#feed">Гильдия Blue Shoe первой одолела героического Фиракка</a></h3>
+            <p>Героический рейд был зачищен всего за несколько часов после открытия. Разбираем состав и ключевые моменты боя.</p>
+            <div class="post-meta">
+              <span class="post-date">16.11.2023</span>
+              <span class="post-like">♥ 0</span>
+              <span class="post-stats">👁 3 849 · 💬 0</span>
+            </div>
+          </div>
         </article>
 
-        <article class="news" id="pvp">
-          <div class="news-meta">21 декабря 2026, 12:40 · PvP</div>
-          <h2><a href="#pvp">Итоги сезона арены: лучшие связки классов</a></h2>
-          <p>Кто доминировал на аренах и какие сборки стоит попробовать в новом сезоне. Собрали статистику популярных составов и короткие советы по игре против них.</p>
+        <article class="post post-compact">
+          <div class="post-thumb">
+            <img src="Img/slider/slide-3.jpg" alt="Рейд «Чертоги Доблести»" />
+          </div>
+          <div class="post-body">
+            <h3><a href="#feed">Тактика на первого босса «Чертогов Доблести»</a></h3>
+            <p>Фазы, механики и позиционирование для всего рейда — коротко и по делу, чтобы не терять траи на пустяках.</p>
+            <div class="post-meta">
+              <span class="post-date">24.12.2026</span>
+              <span class="post-like">♥ 18</span>
+              <span class="post-stats">👁 4 210 · 💬 3</span>
+            </div>
+          </div>
         </article>
-      </main>
+
+        <article class="post post-compact">
+          <div class="post-thumb">
+            <img src="Img/slider/slide-4.jpg" alt="Сезон арены" />
+          </div>
+          <div class="post-body">
+            <h3><a href="#feed">Первый день в обновлении: маршрут новичка</a></h3>
+            <p>Куда бежать, что собирать и какие задания не пропустить в первую неделю нового сезона.</p>
+            <div class="post-meta">
+              <span class="post-date">23.12.2026</span>
+              <span class="post-like">♥ 11</span>
+              <span class="post-stats">👁 3 120 · 💬 2</span>
+            </div>
+          </div>
+        </article>
+
+        <nav class="pagination" aria-label="Страницы ленты">
+          <span class="is-current" aria-current="page">1</span>
+          <a href="#feed">2</a>
+          <a href="#feed">3</a>
+          <a href="#feed">4</a>
+          <span>…</span>
+          <a href="#feed">12</a>
+        </nav>
+      </section>
 
       <!-- Правый сайдбар -->
-      <aside class="side-right" aria-label="Форум, опрос и реклама">
-        <section class="box" id="forum">
-          <div class="box-title">Форум <span>8 412 тем</span></div>
-          <div class="box-body" style="padding-top: 4px; padding-bottom: 6px;">
-            <ul class="forum-list">
-              <li><a href="#forum">Обсуждение нового сезона<span>42 ответа · 5 минут назад</span></a></li>
-              <li><a href="#forum">Помогите выбрать класс<span>18 ответов · 12 минут назад</span></a></li>
-              <li><a href="#forum">Скриншоты из рейдов<span>27 ответов · 1 час назад</span></a></li>
-              <li><a href="#forum">Гильдия ищет целителей<span>9 ответов · 2 часа назад</span></a></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="box" id="poll">
-          <div class="box-title">Опрос</div>
-          <div class="box-body">
-            <form id="pollForm">
-              <p class="poll-question">Ваша фракция?</p>
-              <label class="poll-option"><input type="radio" name="faction" value="alliance" /> Альянс</label>
-              <label class="poll-option"><input type="radio" name="faction" value="horde" /> Орда</label>
-              <label class="poll-option"><input type="radio" name="faction" value="both" /> Обе</label>
-              <button class="poll-vote" type="submit">Голосовать</button>
-            </form>
-            <div class="poll-result" id="pollResult" hidden>
-              <div class="row">Альянс — 46%<div class="bar"><i style="width: 46%"></i></div></div>
-              <div class="row">Орда — 38%<div class="bar"><i style="width: 38%"></i></div></div>
-              <div class="row">Обе — 16%<div class="bar"><i style="width: 16%"></i></div></div>
+      <aside class="sidebar-right" id="latest">
+        <section class="panel">
+          <h2 class="panel-title">Последние новости</h2>
+          <div class="news-list">
+            <div class="news-item">
+              <span class="news-num">01</span>
+              <div>
+                <a href="#feed">Blue Shoe победили эпохального Кривокорня</a>
+                <time datetime="2026-11-16">16.11.2026</time>
+              </div>
+            </div>
+            <div class="news-item">
+              <span class="news-num">02</span>
+              <div>
+                <a href="#feed">Непобедимый в Diablo IV: новый сезон</a>
+                <time datetime="2026-10-23">23.10.2026</time>
+              </div>
+            </div>
+            <div class="news-item">
+              <span class="news-num">03</span>
+              <div>
+                <a href="#feed">Камень возвращения в обновлении 10.2</a>
+                <time datetime="2026-10-23">23.10.2026</time>
+              </div>
+            </div>
+            <div class="news-item">
+              <span class="news-num">04</span>
+              <div>
+                <a href="#feed">Microsoft завершила сделку с Activision Blizzard</a>
+                <time datetime="2026-01-18">18.01.2026</time>
+              </div>
+            </div>
+            <div class="news-item">
+              <span class="news-num">05</span>
+              <div>
+                <a href="#feed">Зимний фестиваль: награды и сроки</a>
+                <time datetime="2026-12-24">24.12.2026</time>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="box" id="screens">
-          <div class="box-title">Скриншоты</div>
-          <div class="box-body" style="padding: 8px;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-              <a href="Img/slider/slide-1.jpg" target="_blank" rel="noopener"><img src="Img/slider/slide-1.jpg" alt="Ключевой арт World of Warcraft" style="width: 100%; height: 54px; object-fit: cover; border: 1px solid #36465f; border-radius: 2px;" loading="lazy" /></a>
-              <a href="Img/slider/slide-3.jpg" target="_blank" rel="noopener"><img src="Img/slider/slide-3.jpg" alt="Орда и тролли" style="width: 100%; height: 54px; object-fit: cover; border: 1px solid #36465f; border-radius: 2px;" loading="lazy" /></a>
-            </div>
+        <section class="panel">
+          <h2 class="panel-title">Теги</h2>
+          <div class="tags">
+            <a href="#feed">WoW</a>
+            <a href="#feed">Аддоны</a>
+            <a href="#feed">PvP</a>
+            <a href="#feed">Рейды</a>
+            <a href="#feed">Лор</a>
+            <a href="#feed">Классы</a>
+            <a href="#feed">События</a>
           </div>
         </section>
-
-        <section class="box" id="files">
-          <div class="box-title">Загрузки</div>
-          <div class="box-body" style="padding-top: 4px;">
-            <div class="side-menu">
-              <a href="#files">Аддон для рейдов</a>
-              <a href="#files">Карта новых земель</a>
-              <a href="#files">Сборка интерфейса</a>
-            </div>
-          </div>
-        </section>
-
-        <a class="side-ad" href="#files">Реклама<span>Ваш баннер здесь</span></a>
       </aside>
     </div>
+  </main>
 
-    <!-- ==================== Подвал ==================== -->
-    <footer class="site-footer">
-      <span>© 2008–2026 WoW-Info · Сообщество игроков</span>
-      <span>Работает на чистом HTML и CSS</span>
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 WoW JP · фан-портал о World of Warcraft</div>
+      <nav class="footer-links" aria-label="Ссылки в подвале">
+        <a href="index.html">На главную сайта</a>
+        <a href="news.html">Новости</a>
+        <a href="login.html">Вход</a>
+        <a href="register.html">Регистрация</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
-    // Раскрытие полного текста новостей
-    document.querySelectorAll('[data-toggle]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = document.getElementById(link.dataset.toggle);
-        if (!target) return;
-        const open = target.classList.toggle('is-open');
-        link.setAttribute('aria-expanded', open ? 'true' : 'false');
-        link.textContent = open ? 'Свернуть «' : 'Читать далее »';
-      });
-    });
-
-    // Опрос
     (function () {
-      const form = document.getElementById('pollForm');
-      const result = document.getElementById('pollResult');
-      if (!form || !result) return;
+      const navToggle = document.getElementById("navToggle");
+      const mainNav = document.getElementById("mainNav");
 
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const chosen = form.querySelector('input[name="faction"]:checked');
-        if (!chosen) return;
-        result.hidden = false;
-        form.querySelector('.poll-vote').disabled = true;
-        form.querySelectorAll('input[name="faction"]').forEach((input) => {
-          input.disabled = true;
+      if (navToggle && mainNav) {
+        navToggle.addEventListener("click", function () {
+          const isOpen = mainNav.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+
+      const slider = document.getElementById("heroSlider");
+      if (!slider) return;
+
+      const slides = Array.prototype.slice.call(slider.querySelectorAll(".hero-slide"));
+      const dots = Array.prototype.slice.call(slider.querySelectorAll(".hero-dot"));
+      const prev = document.getElementById("heroPrev");
+      const next = document.getElementById("heroNext");
+      let current = 0;
+      let timer = null;
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle("is-active", i === current);
+        });
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle("is-active", i === current);
+          if (i === current) {
+            dot.setAttribute("aria-current", "true");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      function startAuto() {
+        stopAuto();
+        timer = window.setInterval(function () {
+          showSlide(current + 1);
+        }, 6000);
+      }
+
+      function stopAuto() {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () {
+          showSlide(i);
+          startAuto();
         });
       });
-    })();
-  </script>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+      if (prev) {
+        prev.addEventListener("click", function () {
+          showSlide(current - 1);
+          startAuto();
+        });
+      }
 
-    // Firebase configuration (web keys: safe to keep in the browser).
-    const firebaseConfig = {
-      apiKey: "AIzaSyBwiTqDCSkDfjY4rYeJ-HL7AMe03z5o8xU",
-      authDomain: "wow-info-2f5ff.firebaseapp.com",
-      projectId: "wow-info-2f5ff",
-      storageBucket: "wow-info-2f5ff.firebasestorage.app",
-      messagingSenderId: "919438437158",
-      appId: "1:919438437158:web:f96397b69c90e26794afe7"
-    };
+      if (next) {
+        next.addEventListener("click", function () {
+          showSlide(current + 1);
+          startAuto();
+        });
+      }
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const link = document.getElementById('accountLink');
+      slider.addEventListener("mouseenter", stopAuto);
+      slider.addEventListener("mouseleave", startAuto);
 
-    if (link) {
-      onAuthStateChanged(auth, (user) => {
-        if (user) {
-          link.href = 'profile.html';
-          link.textContent = 'Профиль';
-          link.title = 'Вы вошли как ' + (user.displayName || user.email);
-        } else {
-          link.href = 'login.html';
-          link.textContent = 'Вход';
-          link.removeAttribute('title');
-        }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowLeft") showSlide(current - 1);
+        if (event.key === "ArrowRight") showSlide(current + 1);
       });
-    }
+
+      showSlide(0);
+      startAuto();
+    })();
   </script>
 </body>
 
