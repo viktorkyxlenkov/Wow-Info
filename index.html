@@ -8,10 +8,17 @@
 :root{--bg:#080e1a;--bg2:#0d1828;--bg3:#12203a;--text:#f4efe4;--muted:#a9b5cb;--gold:#f3d599;--gold2:#e9c88d;--gold3:#ffdc91}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2b45;position:sticky;top:0;z-index:10}
+header{background:linear-gradient(180deg,var(--bg2),var(--bg));padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f2b45;position:sticky;top:0;z-index:10;gap:16px}
 .logo{font-family:Cinzel,serif;font-size:22px;font-weight:700;background:linear-gradient(90deg,var(--gold),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 12px rgba(243,213,153,.4)}
-nav a{color:var(--muted);margin-left:18px;text-decoration:none;font-size:14px}
+nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);margin-left:14px;text-decoration:none;font-size:14px}
 nav a:hover{color:var(--gold)}
+.auth{display:flex;gap:8px;margin-left:12px}
+.auth a{padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .2s}
+.auth .login{color:var(--gold);border:1px solid var(--gold2)}
+.auth .login:hover{background:rgba(243,213,153,.1)}
+.auth .register{background:var(--gold);color:var(--bg)}
+.auth .register:hover{opacity:.9}
 .hero{position:relative;height:420px;background:linear-gradient(135deg,var(--bg3),var(--bg));display:flex;align-items:flex-end;padding:48px 24px;border-bottom:2px solid var(--gold2);overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(243,213,153,.12),transparent 60%)}
 .hero .content{position:relative;max-width:640px}
@@ -33,7 +40,7 @@ footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--m
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header><div class="logo">WoW-Info</div><nav><a>Новости</a><a>Рейды</a><a>Классы</a><a>Серверы</a></nav></header>
+<header><div class="logo">WoW-Info</div><nav><a>Новости</a><a>Рейды</a><a>Классы</a><a>Серверы</a><div class="auth"><a class="login" href="#">Вход</a><a class="register" href="#">Регистрация</a></div></nav></header>
 <section class="hero"><div class="content"><h1>Патч 11.2: Падение Цитадели</h1><p>Новый рейд, 3 подземелья и переработка талантов. Всё, что нужно знать перед стартом сезона.</p><a class="btn" href="#">Читать обзор</a></div></section>
 <main class="wrap"><div class="grid">
 <article class="card"><div class="thumb"></div><div class="body"><div class="tag">Патч</div><h3>Изменения классов в 11.2</h3><p>Баффы и нерфы всех 13 классов, новые таланты.</p></div></article>
