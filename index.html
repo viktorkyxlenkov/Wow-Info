@@ -38,6 +38,8 @@ nav a:hover{color:var(--gold)}
 .card .tag{font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:4px;letter-spacing:.5px}
 .card h3{font-size:16px;margin-bottom:6px}
 .card p{font-size:13px;color:var(--muted)}
+.card .by{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:var(--muted)}
+.card .av{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#ffdc91);flex-shrink:0}
 footer{border-top:1px solid #1f2b45;padding:28px 24px;color:var(--muted);font-size:12px}
 footer .links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
 footer .links a{color:var(--muted);text-decoration:none}
@@ -61,16 +63,16 @@ footer .disc{text-align:center;font-size:11px;opacity:.7}
 <button class="filter" data-filter="events">События</button>
 </div>
 <main class="wrap"><div class="grid">
-<a class="card" href="news.html" data-tag="patch"><div class="thumb"></div><div class="body"><div class="tag">Патч</div><h3>Изменения классов в 11.2</h3><p>Баффы и нерфы всех 13 классов, новые таланты.</p></div></a>
-<a class="card" href="news.html" data-tag="pvp"><div class="thumb"></div><div class="body"><div class="tag">PvP</div><h3>Арена 3v3: новый сезон</h3><p>Рейтинги, награды, карты сезона.</p></div></a>
-<a class="card" href="news.html" data-tag="economy"><div class="thumb"></div><div class="body"><div class="tag">Экономика</div><h3>Курс жетона WoW</h3><p>Токен вырос на 12% за неделю.</p></div></a>
-<a class="card" href="news.html" data-tag="raids"><div class="thumb"></div><div class="body"><div class="tag">Рейды</div><h3>Тактика на нового босса</h3><p>Фазы, позиционирование, состав.</p></div></a>
-<a class="card" href="news.html" data-tag="other"><div class="thumb"></div><div class="body"><div class="tag">Сообщество</div><h3>Топ гильдий недели</h3><p>Рейтинг прогресса по серверам.</p></div></a>
-<a class="card" href="news.html" data-tag="events"><div class="thumb"></div><div class="body"><div class="tag">События</div><h3>Тёмная луна: расписание</h3><p>Когда и где найти ярмарку.</p></div></a>
-<a class="card" href="news.html" data-tag="other"><div class="thumb"></div><div class="body"><div class="tag">Классы</div><h3>Маги: новый талант</h3><p>Переработка дерева талантов.</p></div></a>
-<a class="card" href="news.html" data-tag="raids"><div class="thumb"></div><div class="body"><div class="tag">Рейды</div><h3>Прогресс гильдий</h3><p>Топ-10 сервера за неделю.</p></div></a>
-<a class="card" href="news.html" data-tag="pvp"><div class="thumb"></div><div class="body"><div class="tag">PvP</div><h3>Рейтинг арены</h3><p>Лучшие команды сезона.</p></div></a>
-<a class="card" href="news.html" data-tag="other"><div class="thumb"></div><div class="body"><div class="tag">Торговля</div><h3>Аукцион: цены</h3><p>Что выгодно продавать.</p></div></a>
+<a class="card" href="news.html" data-tag="patch"><div class="thumb"></div><div class="body"><div class="tag">Патч</div><h3>Изменения классов в 11.2</h3><p>Баффы и нерфы всех 13 классов, новые таланты.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="pvp"><div class="thumb"></div><div class="body"><div class="tag">PvP</div><h3>Арена 3v3: новый сезон</h3><p>Рейтинги, награды, карты сезона.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="economy"><div class="thumb"></div><div class="body"><div class="tag">Экономика</div><h3>Курс жетона WoW</h3><p>Токен вырос на 12% за неделю.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="raids"><div class="thumb"></div><div class="body"><div class="tag">Рейды</div><h3>Тактика на нового босса</h3><p>Фазы, позиционирование, состав.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="other"><div class="thumb"></div><div class="body"><div class="tag">Сообщество</div><h3>Топ гильдий недели</h3><p>Рейтинг прогресса по серверам.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="events"><div class="thumb"></div><div class="body"><div class="tag">События</div><h3>Тёмная луна: расписание</h3><p>Когда и где найти ярмарку.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="other"><div class="thumb"></div><div class="body"><div class="tag">Классы</div><h3>Маги: новый талант</h3><p>Переработка дерева талантов.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="raids"><div class="thumb"></div><div class="body"><div class="tag">Рейды</div><h3>Прогресс гильдий</h3><p>Топ-10 сервера за неделю.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="pvp"><div class="thumb"></div><div class="body"><div class="tag">PvP</div><h3>Рейтинг арены</h3><p>Лучшие команды сезона.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
+<a class="card" href="news.html" data-tag="other"><div class="thumb"></div><div class="body"><div class="tag">Торговля</div><h3>Аукцион: цены</h3><p>Что выгодно продавать.</p><div class="by"><span class="av"></span>Редакция</div></div></a>
 </div></main>
 <footer>
 <div class="links"><a>Новости</a><a>Рейды</a><a href="classes.html">Классы</a><a>Серверы</a><a>О проекте</a></div>
