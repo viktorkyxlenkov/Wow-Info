@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Варианты профиля — WoW Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#080e1a; --bg2:#0d1828; --bg3:#12203a; --text:#f4efe4; --muted:#a9b5cb; --gold:#f3d599; --gold2:#e9c88d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--text); background:radial-gradient(1200px 600px at 50% -10%, #1a2a4a 0%, #080e1a 60%); min-height:100vh; }
+    .wrap { max-width:1180px; margin:0 auto; padding:28px 18px 40px; }
+    h1 { font-family:Cinzel,serif; font-size:26px; margin:0 0 6px; background:linear-gradient(180deg,#fff3d6,#e9c88d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:20px; }
+    .section { margin-bottom:26px; }
+    .section h2 { font-size:13px; color:var(--gold); letter-spacing:.08em; text-transform:uppercase; margin:0 0 10px; }
+    .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .card { background:linear-gradient(180deg,#12203a,#0d1828); border:1px solid rgba(243,213,153,.18); border-radius:10px; padding:10px; }
+
+    /* V1 horizontal mini */
+    .v1 { display:flex; gap:10px; align-items:center; width:260px; }
+    .v1 .av { width:40px;height:40px;border-radius:6px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-weight:700;color:#fff;border:2px solid #C79C6E; }
+    .v1 .nm { font-weight:600;font-size:13px; }
+    .v1 .mt { font-size:11px;color:var(--muted); }
+    .v1 .il { color:var(--gold);font-weight:600; }
+
+    /* V2 pill */
+    .v2 { display:inline-flex; gap:8px; align-items:center; padding:6px 12px; border-radius:999px; background:rgba(18,32,58,.8); border:1px solid rgba(243,213,153,.25); }
+    .v2 .av { width:28px;height:28px;border-radius:50%;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px; }
+    .v2 .nm { font-weight:600;font-size:12px; }
+    .v2 .mt { font-size:10px;color:var(--muted); }
+
+    /* V3 vertical badge */
+    .v3 { width:120px; text-align:center; padding:12px 8px; }
+    .v3 .av { width:48px;height:48px;margin:0 auto 6px;border-radius:8px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-weight:700;color:#fff;font-size:18px;border:2px solid #F58CBA; }
+    .v3 .nm { font-weight:600;font-size:12px; }
+    .v3 .mt { font-size:10px;color:var(--muted); }
+
+    /* V4 stat strip */
+    .v4 { width:280px; }
+    .v4 .top { display:flex;justify-content:space-between;align-items:center;margin-bottom:6px; }
+    .v4 .nm { font-weight:600;font-size:13px; }
+    .v4 .il { color:var(--gold);font-weight:600;font-size:12px; }
+    .v4 .bar { height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden; }
+    .v4 .bar>span { display:block;height:100%;background:linear-gradient(90deg,#e9c88d,#f3d599); }
+    .v4 .meta { font-size:10px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between; }
+
+    /* V5 compact row with faction */
+    .v5 { display:flex; gap:8px; align-items:center; width:240px; padding:8px; }
+    .v5 .av { width:32px;height:32px;border-radius:4px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px; }
+    .v5 .nm { font-weight:600;font-size:12px; }
+    .v5 .mt { font-size:10px;color:var(--muted); }
+    .v5 .fac { margin-left:auto; }
+    .v5 .fac img { width:16px;height:16px; }
+
+    /* V6 card with crown */
+    .v6 { width:150px; position:relative; padding-top:18px; }
+    .v6 .crown { position:absolute;top:4px;left:50%;transform:translateX(-50%);font-size:14px; }
+    .v6 .av { width:44px;height:44px;margin:0 auto 4px;border-radius:6px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-weight:700;color:#fff;font-size:16px;border:2px solid #FF7D0A; }
+    .v6 .nm { font-weight:600;font-size:12px;text-align:center; }
+    .v6 .mt { font-size:10px;color:var(--muted);text-align:center; }
+
+    /* V7 inline tag */
+    .v7 { display:inline-flex; gap:6px; align-items:center; padding:4px 8px; border-radius:6px; background:rgba(13,24,40,.9); border:1px solid rgba(255,255,255,.1); font-size:11px; }
+    .v7 .nm { font-weight:600; }
+    .v7 .cls { color:#69CCF0; }
+    .v7 .il { color:var(--gold); }
+
+    /* V8 square compact */
+    .v8 { width:90px; height:90px; display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px; }
+    .v8 .av { width:36px;height:36px;border-radius:6px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px; }
+    .v8 .nm { font-weight:600;font-size:11px; }
+    .v8 .mt { font-size:9px;color:var(--muted); }
+
+    /* V9 list row */
+    .v9 { display:flex; gap:8px; align-items:center; width:300px; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .v9 .rank { color:var(--gold);font-weight:700;font-size:12px;width:20px; }
+    .v9 .av { width:28px;height:28px;border-radius:4px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:11px; }
+    .v9 .nm { font-weight:600;font-size:12px;flex:1; }
+    .v9 .il { color:var(--gold);font-size:11px; }
+
+    /* V10 wide banner */
+    .v10 { width:320px; display:flex; gap:10px; align-items:center; padding:8px 12px; background:linear-gradient(90deg,rgba(18,32,58,.9),rgba(13,24,40,.9)); border-left:3px solid #ABD473; }
+    .v10 .av { width:36px;height:36px;border-radius:4px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px; }
+    .v10 .nm { font-weight:600;font-size:13px; }
+    .v10 .mt { font-size:10px;color:var(--muted); }
+    .v10 .il { margin-left:auto;color:var(--gold);font-weight:600;font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Варианты компактного профиля</h1>
+    <div class="sub">10 вариантов в стиле World of Warcraft — выберите подходящий</div>
+
+    <div class="section"><h2>Вариант 1 — горизонтальная мини-карточка</h2><div class="row">
+      <div class="card v1"><div class="av">А</div><div><div class="nm">Аларик</div><div class="mt">Разбойник · ур. 66</div><div class="mt"><span class="il">469 ilvl</span> · Гордунни</div></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 2 — пилюля</h2><div class="row">
+      <div class="card v2"><div class="av">В</div><div><div class="nm">Валькира</div><div class="mt">Воин · 78 · 445 ilvl</div></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 3 — вертикальный бейдж</h2><div class="row">
+      <div class="card v3"><div class="av">Г</div><div class="nm">Громмаш</div><div class="mt">Рыцарь смерти · 68</div><div class="mt">453 ilvl</div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 4 — полоска прогресса</h2><div class="row">
+      <div class="card v4"><div class="top"><span class="nm">Сильвана</span><span class="il">470 ilvl</span></div><div class="bar"><span style="width:78%"></span></div><div class="meta"><span>Монах · ур. 65</span><span>78% XP</span></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 5 — с фракцией</h2><div class="row">
+      <div class="card v5"><div class="av">Т</div><div><div class="nm">Тралл</div><div class="mt">Монах · 72</div></div><div class="fac"><img src="Img/ic/horde.png" alt=""></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 6 — с короной</h2><div class="row">
+      <div class="card v6"><div class="crown">👑</div><div class="av">Д</div><div class="nm">Джайна</div><div class="mt">Маг · 66 · 440 ilvl</div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 7 — инлайн-тег</h2><div class="row">
+      <div class="card v7"><span class="nm">Иллидан</span><span class="cls">Охотник на демонов</span><span>· 75</span><span class="il">447 ilvl</span></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 8 — квадратный</h2><div class="row">
+      <div class="card v8"><div class="av">Т</div><div class="nm">Тиранда</div><div class="mt">63 · 455 ilvl</div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 9 — строка рейтинга</h2><div class="row">
+      <div class="card v9"><span class="rank">#1</span><div class="av">А</div><span class="nm">Андуин</span><span class="il">459 ilvl</span></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 10 — баннер</h2><div class="row">
+      <div class="card v10"><div class="av">В</div><div><div class="nm">Волджин</div><div class="mt">Чернокнижник · 63</div></div><div class="il">440 ilvl</div></div>
+    </div></div>
+  </div>
+</body>
+</html>
