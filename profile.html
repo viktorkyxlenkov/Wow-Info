@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Профиль — WoW Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080e1a;
+      --bg-2: #0d1828;
+      --bg-3: #12203a;
+      --ink: #f4efe4;
+      --muted: #a9b5cb;
+      --accent: #f3d599;
+      --accent-2: #e9c88d;
+      --line: rgba(172, 189, 229, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(90deg, rgba(8, 14, 26, .92) 0%, rgba(8, 14, 26, .45) 16%, rgba(8, 14, 26, 0) 34%, rgba(8, 14, 26, 0) 66%, rgba(8, 14, 26, .45) 84%, rgba(8, 14, 26, .92) 100%),
+        radial-gradient(1200px 620px at 12% -8%, rgba(243, 213, 153, .10), transparent 62%),
+        radial-gradient(900px 520px at 92% 6%, rgba(172, 189, 229, .07), transparent 60%),
+        url("Img/register/register-bg.jpg") center / cover no-repeat fixed,
+        var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+    }
+
+    a { color: inherit; }
+
+    /* ---------- шапка ---------- */
+    .top {
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 16, 29, .85);
+    }
+
+    .top-in {
+      max-width: 1200px;
+      min-height: 64px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      margin-right: auto;
+    }
+
+    .word {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 26px;
+      letter-spacing: .04em;
+      background: linear-gradient(180deg, #fffaf0 0%, #ffe3ae 34%, #f0c986 62%, #b9853d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: var(--accent);
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(243, 213, 153, .5)) drop-shadow(0 2px 3px rgba(0, 0, 0, .75));
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(177, 200, 255, .32);
+      background: rgba(20, 31, 53, .6);
+      color: #e5e9f4;
+      font-size: 13px;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .btn:hover { background: #22314b; border-color: #d4ad6d; color: #ffe4a8; }
+    .btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+    /* ---------- основная область ---------- */
+    main {
+      flex: 1;
+      padding: 44px 20px 64px;
+    }
+
+    .shell {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    .panel {
+      width: min(470px, 100%);
+      margin: 0 auto;
+      padding: 34px 32px 30px;
+      border: 1px solid rgba(243, 213, 153, .55);
+      border-radius: 4px;
+      background: linear-gradient(180deg, #101d33, #0a1322 70%);
+      box-shadow: 0 0 0 6px rgba(243, 213, 153, .05), 0 0 0 7px rgba(243, 213, 153, .22), 0 24px 50px rgba(0, 0, 0, .55);
+      position: relative;
+      text-align: center;
+    }
+
+    .panel::before,
+    .panel::after {
+      content: "✦";
+      position: absolute;
+      top: -9px;
+      color: var(--accent-2);
+      font-size: 14px;
+      opacity: .8;
+    }
+
+    .panel::before { left: -8px; }
+    .panel::after { right: -8px; }
+
+    h1 {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      margin: 0 0 4px;
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(243, 213, 153, .35);
+    }
+
+    .sub { font-size: 12px; color: var(--muted); margin: 0 0 22px; }
+
+    .divider {
+      height: 1px;
+      margin: 0 0 22px;
+      background: linear-gradient(90deg, transparent, rgba(243, 213, 153, .5), transparent);
+    }
+
+    .guest-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ---------- крупная карточка профиля ---------- */
+    .profile-hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 34px;
+      border: 1px solid rgba(243, 213, 153, .55);
+      border-radius: 8px;
+      background:
+        radial-gradient(520px 240px at 10% 0%, rgba(243, 213, 153, .16), transparent 65%),
+        radial-gradient(460px 260px at 100% 100%, rgba(74, 134, 216, .12), transparent 65%),
+        linear-gradient(120deg, rgba(18, 34, 58, .97), rgba(9, 18, 33, .97) 55%, rgba(17, 31, 53, .97));
+      box-shadow: 0 0 0 6px rgba(243, 213, 153, .05), 0 0 0 7px rgba(243, 213, 153, .2), 0 24px 55px rgba(0, 0, 0, .55);
+    }
+
+    .avatar {
+      width: 116px;
+      height: 116px;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 2px solid rgba(243, 213, 153, .65);
+      background: radial-gradient(circle at 35% 25%, #223a61, #0a1426 72%);
+      box-shadow: 0 0 28px rgba(243, 213, 153, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+      color: var(--accent);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 50px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .avatar img {
+      width: 72%;
+      height: 72%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-info { flex: 1; min-width: 0; }
+
+    .hero-name {
+      margin: 0;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.1;
+      letter-spacing: .04em;
+      background: linear-gradient(180deg, #fffaf0 0%, #ffe3ae 38%, #f0c986 68%, #c2924a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: var(--accent);
+      -webkit-text-fill-color: transparent;
+      word-break: break-word;
+    }
+
+    .hero-email {
+      margin: 8px 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(6, 12, 22, .5);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #d5deee;
+    }
+
+    .badge img { width: 18px; height: 18px; object-fit: contain; }
+
+    .badge.alliance { border-color: rgba(74, 134, 216, .55); color: #d3e6ff; }
+    .badge.horde { border-color: rgba(184, 84, 79, .55); color: #ffd6d0; }
+    .badge.neutral { border-color: rgba(190, 198, 215, .55); color: #eef2f8; }
+
+    .hero-logout {
+      align-self: flex-start;
+      flex: 0 0 auto;
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 9px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(233, 200, 141, .5);
+      background: rgba(6, 12, 22, .45);
+      color: var(--accent-2);
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .hero-logout:hover { background: rgba(233, 200, 141, .14); color: #ffe4a8; }
+
+    /* ---------- показатели ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(16, 29, 51, .9), rgba(10, 19, 34, .9));
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
+    }
+
+    .stat .k {
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stat .v {
+      margin-top: 6px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    /* ---------- формы ---------- */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #101d33, #0a1322 75%);
+      box-shadow: 0 0 0 5px rgba(243, 213, 153, .035), 0 18px 38px rgba(0, 0, 0, .35);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 18px;
+      letter-spacing: .06em;
+      color: var(--accent);
+    }
+
+    .hint {
+      margin: 0 0 18px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .field + .field { margin-top: 14px; }
+
+    .lab {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(172, 189, 229, .22);
+      background: rgba(6, 12, 22, .85);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input::placeholder { color: #6b7891; }
+
+    input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(243, 213, 153, .12); }
+
+    input.bad { border-color: #b8544f; box-shadow: 0 0 0 3px rgba(184, 84, 79, .16); }
+
+    .faction {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .faction label { cursor: pointer; }
+
+    .faction input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .faction span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 10px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      color: #ccd5e5;
+      transition: .2s;
+    }
+
+    .faction input:focus-visible + span { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+    .faction span img { width: 20px; height: 20px; object-fit: contain; flex: 0 0 auto; display: block; }
+
+    .faction label.alliance span { border-color: rgba(74, 134, 216, .5); color: #cfe0f8; background: rgba(40, 76, 130, .16); }
+    .faction label.horde span { border-color: rgba(184, 84, 79, .5); color: #f5d2cd; background: rgba(120, 36, 34, .16); }
+    .faction label.neutral span { border-color: rgba(190, 198, 215, .55); color: #eef2f8; background: rgba(110, 120, 145, .18); }
+
+    .faction label.alliance input:checked + span {
+      border-color: #4a86d8;
+      color: #d3e6ff;
+      background: linear-gradient(180deg, rgba(58, 110, 190, .28), rgba(30, 62, 116, .34));
+      box-shadow: 0 0 16px rgba(74, 134, 216, .28), inset 0 1px 0 rgba(190, 220, 255, .18);
+    }
+
+    .faction label.horde input:checked + span {
+      border-color: #b8544f;
+      color: #ffd6d0;
+      background: linear-gradient(180deg, rgba(160, 44, 40, .3), rgba(92, 24, 24, .38));
+      box-shadow: 0 0 16px rgba(184, 84, 79, .3), inset 0 1px 0 rgba(255, 200, 190, .14);
+    }
+
+    .faction label.neutral input:checked + span {
+      border-color: #ffffff;
+      color: #ffffff;
+      background: rgba(160, 170, 195, .32);
+      box-shadow: 0 0 16px rgba(255, 255, 255, .25), inset 0 1px 0 rgba(255, 255, 255, .22);
+    }
+
+    .faction label.alliance:hover span { border-color: rgba(74, 134, 216, .7); }
+    .faction label.horde:hover span { border-color: rgba(184, 84, 79, .7); }
+    .faction label.neutral:hover span { border-color: rgba(245, 248, 255, .9); }
+
+    .submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 18px;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 13px 18px;
+      border-radius: 6px;
+      color: #10182a;
+      background: linear-gradient(180deg, #ffe9bb, #e9c88d 55%, #c2924a);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
+      transition: filter .2s;
+      text-decoration: none;
+    }
+
+    .submit:hover { filter: brightness(1.07); }
+    .submit[disabled] { opacity: .55; cursor: not-allowed; filter: none; }
+
+    .msg {
+      display: none;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .msg.show { display: block; }
+    .msg.err { color: #e79b96; }
+    .msg.ok { color: #8fd6ab; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .profile-grid { grid-template-columns: 1fr; }
+      .profile-hero { flex-wrap: wrap; }
+      .hero-logout { order: 3; }
+    }
+
+    @media (max-width: 640px) {
+      .top-in { min-height: 58px; padding: 0 14px; gap: 8px; }
+      .word { font-size: 21px; }
+      .btn { min-height: 36px; padding: 0 10px; font-size: 12px; }
+      main { padding: 28px 14px 44px; }
+      .panel { padding: 26px 20px 24px; }
+      .panel::before, .panel::after { display: none; }
+      h1 { font-size: 20px; }
+      .profile-hero { padding: 24px 20px; gap: 18px; }
+      .avatar { width: 84px; height: 84px; font-size: 36px; }
+      .stats { grid-template-columns: 1fr; gap: 10px; }
+      .card { padding: 20px; }
+    }
+
+    @media (max-width: 420px) {
+      .word { font-size: 19px; }
+      .btn { padding: 0 9px; font-size: 11px; }
+      .faction { gap: 6px; }
+      .faction span { padding: 8px 4px; font-size: 10px; }
+      .faction span img { width: 16px; height: 16px; }
+    }
+
+    @media (max-width: 360px) {
+      .word { font-size: 17px; }
+      .btn { padding: 0 8px; }
+      .label-txt { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="index.html" aria-label="WoW-Info — на главную"><span class="word">WoW-Info</span></a>
+      <a class="btn" href="index.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><polyline points="12 19 5 12 12 5" /></svg>
+        <span class="label-txt">На главную</span>
+      </a>
+      <a class="btn" href="register.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><line x1="19" y1="8" x2="19" y2="14" /><line x1="22" y1="11" x2="16" y2="11" /></svg>
+        <span class="label-txt">Регистрация</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell">
+      <section class="panel" id="loading">
+        <h1>Профиль</h1>
+        <p class="sub">Загружаем данные аккаунта...</p>
+        <div class="divider"></div>
+        <p class="hint" style="margin: 0;">Подождите немного.</p>
+      </section>
+
+      <section class="panel" id="guest" hidden>
+        <h1>Вы не вошли</h1>
+        <p class="sub">Войдите в аккаунт, чтобы открыть профиль</p>
+        <div class="divider"></div>
+        <div class="guest-actions">
+          <a class="btn" href="login.html">Войти</a>
+          <a class="btn" href="register.html">Зарегистрироваться</a>
+        </div>
+        <p class="msg" id="guestMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="profile" hidden>
+        <div class="profile-hero">
+          <div class="avatar" id="avatar">W</div>
+          <div class="hero-info">
+            <p class="hero-name" id="heroName">Игрок</p>
+            <p class="hero-email" id="heroEmail"></p>
+            <div class="badges">
+              <span class="badge" id="badgeSide">Сторона не выбрана</span>
+              <span class="badge" id="badgeDate">Дата регистрации не указана</span>
+            </div>
+          </div>
+          <button class="hero-logout" id="logoutBtn" type="button">Выйти</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="k">Сторона</div>
+            <div class="v" id="statSide">Не выбрана</div>
+          </div>
+          <div class="stat">
+            <div class="k">В игре с</div>
+            <div class="v" id="statDate">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">Статус</div>
+            <div class="v">Активен</div>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <section class="card">
+            <h2>Редактировать профиль</h2>
+            <p class="hint">Имя для входа и сторону можно менять в любой момент.</p>
+            <form id="editForm" novalidate>
+              <div class="field">
+                <label class="lab" for="editLogin">Имя для входа</label>
+                <input id="editLogin" name="editLogin" type="text" autocomplete="username" placeholder="Лавиния" minlength="3" maxlength="24" required />
+              </div>
+              <div class="field">
+                <span class="lab">Сторона</span>
+                <div class="faction">
+                  <label class="alliance">
+                    <input type="radio" name="side" value="alliance" />
+                    <span>
+                      <img src="Img/ic/alliance_clean.png" alt="" width="20" height="20" />
+                      Альянс
+                    </span>
+                  </label>
+                  <label class="neutral">
+                    <input type="radio" name="side" value="neutral" />
+                    <span>
+                      <img src="Img/ic/netral.png" alt="" width="20" height="20" />
+                      Нейтральный
+                    </span>
+                  </label>
+                  <label class="horde">
+                    <input type="radio" name="side" value="horde" />
+                    <span>
+                      <img src="Img/ic/horde.png" alt="" width="20" height="20" />
+                      Орда
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <button class="submit" type="submit">Сохранить профиль</button>
+              <p class="msg" id="editMsg" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2>Сменить пароль</h2>
+            <p class="hint">Введите текущий пароль, затем новый — не меньше 8 знаков.</p>
+            <form id="passForm" novalidate>
+              <div class="field">
+                <label class="lab" for="curPass">Текущий пароль</label>
+                <input id="curPass" name="curPass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+              </div>
+              <div class="field">
+                <label class="lab" for="newPass">Новый пароль</label>
+                <input id="newPass" name="newPass" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required />
+              </div>
+              <div class="field">
+                <label class="lab" for="newPass2">Повторите новый пароль</label>
+                <input id="newPass2" name="newPass2" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required />
+              </div>
+              <button class="submit" type="submit">Сменить пароль</button>
+              <p class="msg" id="passMsg" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>WoW-Info · Новости, гайды и информация World of Warcraft</footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signOut, updateProfile,
+      updatePassword, reauthenticateWithCredential, EmailAuthProvider
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, updateDoc, setDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Firebase configuration (web keys: safe to keep in the browser).
+    const firebaseConfig = {
+      apiKey: "AIzaSyBwiTqDCSkDfjY4rYeJ-HL7AMe03z5o8xU",
+      authDomain: "wow-info-2f5ff.firebaseapp.com",
+      projectId: "wow-info-2f5ff",
+      storageBucket: "wow-info-2f5ff.firebasestorage.app",
+      messagingSenderId: "919438437158",
+      appId: "1:919438437158:web:f96397b69c90e26794afe7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const SIDE_NAMES = {
+      alliance: 'Альянс',
+      neutral: 'Нейтральный',
+      horde: 'Орда'
+    };
+
+    const SIDE_ICONS = {
+      alliance: 'Img/ic/alliance_clean.png',
+      neutral: 'Img/ic/netral.png',
+      horde: 'Img/ic/horde.png'
+    };
+
+    const PASSWORD_ERRORS = {
+      'auth/invalid-credential': 'Неверный текущий пароль.',
+      'auth/wrong-password': 'Неверный текущий пароль.',
+      'auth/weak-password': 'Новый пароль слишком простой. Используйте не меньше 8 знаков.',
+      'auth/too-many-requests': 'Слишком много попыток. Попробуйте позже.',
+      'auth/network-request-failed': 'Нет связи с сервером. Проверьте интернет.',
+      'auth/requires-recent-login': 'Войдите в аккаунт заново и повторите смену пароля.'
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const loading = $('loading');
+    const guest = $('guest');
+    const guestMsg = $('guestMsg');
+    const profile = $('profile');
+    const avatar = $('avatar');
+    const heroName = $('heroName');
+    const heroEmail = $('heroEmail');
+    const badgeSide = $('badgeSide');
+    const badgeDate = $('badgeDate');
+    const statSide = $('statSide');
+    const statDate = $('statDate');
+    const logoutBtn = $('logoutBtn');
+
+    const editForm = $('editForm');
+    const editLogin = $('editLogin');
+    const editMsg = $('editMsg');
+    const passForm = $('passForm');
+    const curPass = $('curPass');
+    const newPass = $('newPass');
+    const newPass2 = $('newPass2');
+    const passMsg = $('passMsg');
+
+    let currentUser = null;
+    let profileData = null;
+
+    const show = (el, text, ok) => {
+      el.textContent = text;
+      el.className = 'msg show ' + (ok ? 'ok' : 'err');
+    };
+
+    const clear = (el) => {
+      el.textContent = '';
+      el.className = 'msg';
+    };
+
+    const mark = (el, bad) => el.classList.toggle('bad', bad);
+
+    const showView = (view) => {
+      loading.hidden = view !== 'loading';
+      guest.hidden = view !== 'guest';
+      profile.hidden = view !== 'profile';
+    };
+
+    const formatDate = (value) => {
+      if (!value) return '';
+      const date = value.toDate ? value.toDate() : new Date(value);
+      if (Number.isNaN(date.getTime())) return '';
+      return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    };
+
+    const renderProfile = (user, data) => {
+      const login = data.login || user.displayName || (user.email ? user.email.split('@')[0] : 'Игрок');
+      const side = data.side || '';
+      const dateText = formatDate(data.createdAt);
+
+      heroName.textContent = login;
+      heroEmail.textContent = user.email || '';
+      heroName.title = login;
+
+      if (side && SIDE_ICONS[side]) {
+        avatar.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = SIDE_ICONS[side];
+        img.alt = SIDE_NAMES[side] || side;
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = login.charAt(0).toUpperCase();
+      }
+
+      badgeSide.className = 'badge' + (side ? ' ' + side : '');
+      badgeSide.innerHTML = '';
+      if (side && SIDE_ICONS[side]) {
+        const img = document.createElement('img');
+        img.src = SIDE_ICONS[side];
+        img.alt = '';
+        badgeSide.appendChild(img);
+      }
+      badgeSide.appendChild(document.createTextNode(side ? (SIDE_NAMES[side] || side) : 'Сторона не выбрана'));
+
+      badgeDate.textContent = dateText ? 'В игре с ' + dateText : 'Дата регистрации не указана';
+      statSide.textContent = side ? (SIDE_NAMES[side] || side) : 'Не выбрана';
+      statDate.textContent = dateText || '—';
+
+      editLogin.value = login;
+      mark(editLogin, false);
+      const radio = editForm.querySelector('input[name="side"][value="' + side + '"]');
+      if (radio) radio.checked = true;
+      else if (!side) {
+        const fallback = editForm.querySelector('input[name="side"][value="alliance"]');
+        if (fallback) fallback.checked = true;
+      }
+    };
+
+    const loadProfile = async (user) => {
+      let data = {
+        email: user.email || '',
+        login: user.displayName || (user.email ? user.email.split('@')[0] : 'Игрок'),
+        side: '',
+        createdAt: null
+      };
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        if (snap.exists()) data = Object.assign(data, snap.data());
+      } catch (e) {}
+      return data;
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        profileData = null;
+        showView('guest');
+        return;
+      }
+      showView('loading');
+      clear(editMsg);
+      clear(passMsg);
+      const data = await loadProfile(user);
+      if (currentUser && currentUser.uid !== user.uid) return;
+      profileData = data;
+      renderProfile(user, data);
+      showView('profile');
+    });
+
+    editForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      clear(editMsg);
+      mark(editLogin, false);
+
+      const login = editLogin.value.trim();
+      const sideInput = editForm.querySelector('input[name="side"]:checked');
+      const side = sideInput ? sideInput.value : '';
+
+      if (login.length < 3 || login.length > 24) {
+        mark(editLogin, true);
+        show(editMsg, 'Имя для входа: от 3 до 24 знаков.', false);
+        editLogin.focus();
+        return;
+      }
+      if (!side) {
+        show(editMsg, 'Выберите сторону.', false);
+        return;
+      }
+
+      const btn = editForm.querySelector('.submit');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Сохраняем...';
+
+      try {
+        await updateProfile(currentUser, { displayName: login });
+        const ref = doc(db, 'users', currentUser.uid);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, { login: login, side: side });
+        } else {
+          await setDoc(ref, {
+            email: currentUser.email || '',
+            login: login,
+            side: side,
+            createdAt: serverTimestamp()
+          });
+        }
+        profileData = Object.assign({}, profileData || {}, { login: login, side: side });
+        renderProfile(currentUser, profileData);
+        show(editMsg, 'Профиль сохранён.', true);
+      } catch (err) {
+        const t = err && err.code === 'permission-denied'
+          ? 'Не удалось сохранить изменения. Проверьте данные.'
+          : 'Нет связи с сервером. Проверьте интернет.';
+        show(editMsg, t, false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    });
+
+    passForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      clear(passMsg);
+      mark(curPass, false); mark(newPass, false); mark(newPass2, false);
+
+      const cur = curPass.value;
+      const next = newPass.value;
+      const repeat = newPass2.value;
+
+      if (!cur) {
+        mark(curPass, true);
+        show(passMsg, 'Введите текущий пароль.', false);
+        curPass.focus();
+        return;
+      }
+      if (next.length < 8) {
+        mark(newPass, true);
+        show(passMsg, 'Новый пароль: не меньше 8 знаков.', false);
+        newPass.focus();
+        return;
+      }
+      if (next !== repeat) {
+        mark(newPass2, true);
+        show(passMsg, 'Пароли не совпадают.', false);
+        newPass2.focus();
+        return;
+      }
+
+      const btn = passForm.querySelector('.submit');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Меняем пароль...';
+
+      try {
+        const cred = EmailAuthProvider.credential(currentUser.email, cur);
+        await reauthenticateWithCredential(currentUser, cred);
+        await updatePassword(currentUser, next);
+        passForm.reset();
+        show(passMsg, 'Пароль изменён.', true);
+      } catch (err) {
+        show(passMsg, (err && PASSWORD_ERRORS[err.code]) || 'Не удалось сменить пароль. Повторите позже.', false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      logoutBtn.disabled = true;
+      try {
+        await signOut(auth);
+        clear(guestMsg);
+      } catch (e) {
+        logoutBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

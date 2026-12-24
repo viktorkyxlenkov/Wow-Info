@@ -195,9 +195,11 @@
       background: linear-gradient(180deg, #ffe9bb, #e9c88d 55%, #c2924a);
       box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
       transition: filter .2s;
+      text-decoration: none;
     }
 
     .submit:hover { filter: brightness(1.07); }
+    .account .submit + .submit { margin-top: 10px; }
 
     .account {
       text-align: center;
@@ -315,6 +317,7 @@
       <div class="account" id="account" hidden>
         <p class="account-name" id="accountName"></p>
         <p class="account-side" id="accountSide"></p>
+        <a class="submit" href="profile.html">Открыть профиль</a>
         <button class="submit" type="button" id="logoutBtn">Выйти из аккаунта</button>
       </div>
 
