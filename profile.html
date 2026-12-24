@@ -787,28 +787,6 @@
           </div>
         </div>
 
-        <div class="profile-grid">
-          <section class="card">
-            <h2>Сменить пароль</h2>
-            <p class="hint">Введите текущий пароль, затем новый — не меньше 8 знаков.</p>
-            <form id="passForm" novalidate>
-              <div class="field">
-                <label class="lab" for="curPass">Текущий пароль</label>
-                <input id="curPass" name="curPass" type="password" autocomplete="current-password" placeholder="••••••••" required />
-              </div>
-              <div class="field">
-                <label class="lab" for="newPass">Новый пароль</label>
-                <input id="newPass" name="newPass" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required />
-              </div>
-              <div class="field">
-                <label class="lab" for="newPass2">Повторите новый пароль</label>
-                <input id="newPass2" name="newPass2" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required />
-              </div>
-              <button class="submit" type="submit">Сменить пароль</button>
-              <p class="msg" id="passMsg" role="status" aria-live="polite"></p>
-            </form>
-          </section>
-        </div>
       </section>
 
       <div class="modal" id="editModal" hidden>
@@ -1055,132 +1033,11 @@
       }
       showView('loading');
       if (editMsg) clear(editMsg);
-      clear(passMsg);
       const data = await loadProfile(user);
       if (currentUser && currentUser.uid !== user.uid) return;
       profileData = data;
       renderProfile(user, data);
       showView('profile');
-    });
-
-    passForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      clear(passMsg);
-      mark(curPass, false); mark(newPass, false); mark(newPass2, false);
-
-      const cur = curPass.value;
-      const next = newPass.value;
-      const repeat = newPass2.value;
-
-      if (!cur) {
-        mark(curPass, true);
-        show(passMsg, 'Введите текущий пароль.', false);
-        curPass.focus();
-        return;
-      }
-      if (next.length < 8) {
-        mark(newPass, true);
-        show(passMsg, 'Новый пароль: не меньше 8 знаков.', false);
-        newPass.focus();
-        return;
-      }
-      if (next !== repeat) {
-        mark(newPass2, true);
-        show(passMsg, 'Пароли не совпадают.', false);
-        newPass2.focus();
-        return;
-      }
-
-      const btn = passForm.querySelector('.submit');
-      const prev = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Меняем пароль...';
-
-      try {
-        const cred = EmailAuthProvider.credential(currentUser.email, cur);
-        await reauthenticateWithCredential(currentUser, cred);
-        await updatePassword(currentUser, next);
-        passForm.reset();
-        show(passMsg, 'Пароль изменён.', true);
-      } catch (err) {
-        show(passMsg, (err && PASSWORD_ERRORS[err.code]) || 'Не удалось сменить пароль. Повторите позже.', false);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prev;
-      }
-    });
-
-    const openEdit = () => {
-      if (!editModal) return;
-      editModal.hidden = false;
-      if (editLogin) editLogin.focus();
-    };
-    const closeEdit = () => {
-      if (editModal) editModal.hidden = true;
-      clear(editMsg);
-    };
-
-    if (editBtn) editBtn.addEventListener('click', openEdit);
-    if (editClose) editClose.addEventListener('click', closeEdit);
-    if (editModal) editModal.addEventListener('click', (e) => {
-      if (e.target === editModal) closeEdit();
-    });
-
-    editForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      clear(editMsg);
-      mark(editLogin, false);
-
-      const login = editLogin.value.trim();
-      const sideInput = editForm.querySelector('input[name="side"]:checked');
-      const side = sideInput ? sideInput.value : '';
-
-      if (login.length < 3 || login.length > 24) {
-        mark(editLogin, true);
-        show(editMsg, 'Имя для входа: от 3 до 24 знаков.', false);
-        editLogin.focus();
-        return;
-      }
-      if (!side) {
-        show(editMsg, 'Выберите фракцию.', false);
-        return;
-      }
-
-      const btn = editForm.querySelector('.submit');
-      const prev = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Сохраняем...';
-
-      try {
-        await updateProfile(currentUser, { displayName: login });
-        const ref = doc(db, 'users', currentUser.uid);
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          await updateDoc(ref, { login: login, side: side });
-        } else {
-          await setDoc(ref, {
-            email: currentUser.email || '',
-            login: login,
-            side: side,
-            playerId: profileData ? profileData.playerId : null,
-            createdAt: serverTimestamp()
-          });
-        }
-        profileData = Object.assign({}, profileData || {}, { login: login, side: side });
-        renderProfile(currentUser, profileData);
-        show(editMsg, 'Профиль сохранён.', true);
-        setTimeout(closeEdit, 900);
-      } catch (err) {
-        const t = err && err.code === 'permission-denied'
-          ? 'Не удалось сохранить изменения. Проверьте данные.'
-          : 'Нет связи с сервером. Проверьте интернет.';
-        show(editMsg, t, false);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = prev;
-      }
     });
 
     logoutBtn.addEventListener('click', async () => {
