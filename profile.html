@@ -173,29 +173,192 @@
     }
 
     .avatar {
+      --faction-glow: rgba(243, 213, 153, .3);
+      position: relative;
       width: 200px;
       height: 300px;
       flex: 0 0 auto;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2px solid #c79a52;
+      background: linear-gradient(135deg, #fff2cf 0%, #d8b06a 18%, #7a5222 40%, #c89a50 62%, #f7e2b0 82%, #8a5f28 100%);
+      box-shadow:
+        0 0 0 1px rgba(8, 14, 26, .95),
+        0 0 0 4px rgba(10, 19, 35, .9),
+        0 0 0 5px rgba(243, 213, 153, .38),
+        0 22px 42px rgba(0, 0, 0, .6),
+        0 0 34px var(--faction-glow),
+        inset 0 2px 3px rgba(255, 248, 225, .65),
+        inset 0 -3px 5px rgba(48, 28, 8, .65);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .avatar::before,
+    .avatar::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      transform: translateX(-50%) rotate(45deg);
+      border-radius: 3px;
+      border: 1px solid rgba(255, 244, 214, .85);
+      background: linear-gradient(135deg, #fff7e2, #e0bd78 42%, #8f5e22 100%);
+      box-shadow: 0 0 12px rgba(243, 213, 153, .55), 0 2px 4px rgba(0, 0, 0, .55);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .avatar::before { top: -9px; }
+    .avatar::after { bottom: -9px; }
+
+    .avatar.alliance { --faction-glow: rgba(74, 134, 216, .42); }
+    .avatar.horde { --faction-glow: rgba(184, 84, 79, .45); }
+    .avatar.neutral { --faction-glow: rgba(200, 212, 232, .38); }
+
+    .avatar-emblem {
+      position: relative;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      border-radius: 10px;
-      border: 2px solid rgba(243, 213, 153, .65);
-      background: radial-gradient(circle at 35% 25%, #223a61, #0a1426 72%);
-      box-shadow: 0 0 28px rgba(243, 213, 153, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 230, 178, .5);
+      background:
+        radial-gradient(circle at 50% 46%, rgba(243, 213, 153, .18), transparent 44%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .028) 0 2px, transparent 2px 9px),
+        linear-gradient(180deg, #1b2f50 0%, #0d1a31 55%, #070f1d 100%);
+      box-shadow:
+        inset 0 0 0 2px rgba(3, 8, 16, .55),
+        inset 0 0 26px rgba(0, 0, 0, .68),
+        0 0 18px rgba(0, 0, 0, .35);
       color: var(--accent);
       font-family: "Cinzel", Georgia, serif;
       font-size: 72px;
       line-height: 1;
       text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(243, 213, 153, .45);
     }
 
-    .avatar img {
-      width: 72%;
-      height: 72%;
+    .avatar.alliance .avatar-emblem {
+      background:
+        radial-gradient(circle at 50% 46%, rgba(74, 134, 216, .42), transparent 46%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 2px, transparent 2px 9px),
+        linear-gradient(180deg, #1a365f 0%, #0b1a33 55%, #060e1c 100%);
+    }
+
+    .avatar.horde .avatar-emblem {
+      background:
+        radial-gradient(circle at 50% 46%, rgba(184, 84, 79, .45), transparent 46%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 2px, transparent 2px 9px),
+        linear-gradient(180deg, #3b1a19 0%, #1c0d12 55%, #0b0608 100%);
+    }
+
+    .avatar.neutral .avatar-emblem {
+      background:
+        radial-gradient(circle at 50% 46%, rgba(200, 212, 232, .35), transparent 46%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .03) 0 2px, transparent 2px 9px),
+        linear-gradient(180deg, #2b3140 0%, #141925 55%, #080b12 100%);
+    }
+
+    .avatar-emblem::before,
+    .avatar-emblem::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 42px;
+      height: 42px;
+      transform: translateX(-50%) rotate(45deg);
+      border: 1px solid rgba(243, 213, 153, .5);
+      background: linear-gradient(135deg, rgba(243, 213, 153, .18), rgba(185, 133, 61, .05));
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, .35), 0 0 12px rgba(243, 213, 153, .15);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .avatar-emblem::before { top: -24px; }
+    .avatar-emblem::after { bottom: -24px; }
+
+    /* ---------- круглая плашка-медальон внизу аватара ---------- */
+    .avatar-plaque {
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      width: 96px;
+      height: 96px;
+      transform: translateX(-50%);
+      z-index: 5;
+      border-radius: 50%;
+      border: 3px solid #d9ad63;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(243, 213, 153, .28), transparent 55%),
+        radial-gradient(circle at 35% 25%, #33201e, #120a0c 70%);
+      box-shadow:
+        0 0 0 3px #1a0f11,
+        0 0 0 5px #8f642c,
+        0 0 0 6px rgba(255, 236, 190, .5),
+        0 0 22px rgba(243, 213, 153, .4),
+        0 14px 24px rgba(0, 0, 0, .7),
+        inset 0 2px 4px rgba(255, 244, 214, .25),
+        inset 0 -6px 12px rgba(0, 0, 0, .7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 40px;
+      line-height: 1;
+      text-transform: uppercase;
+      text-shadow: 0 0 16px rgba(243, 213, 153, .5);
+    }
+
+    .avatar-plaque::before,
+    .avatar-plaque::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 28px;
+      height: 14px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, #f7e2b0 0%, #d9ad63 42%, #8a5f28 100%);
+      clip-path: polygon(0 50%, 100% 0, 74% 50%, 100% 100%);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .65));
+      pointer-events: none;
+    }
+
+    .avatar-plaque::before { left: -30px; }
+    .avatar-plaque::after { right: -30px; transform: translateY(-50%) scaleX(-1); }
+
+    .avatar.horde .avatar-plaque {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(184, 84, 79, .48), transparent 58%),
+        radial-gradient(circle at 35% 25%, #33201e, #120a0c 70%);
+    }
+
+    .avatar.alliance .avatar-plaque {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(74, 134, 216, .5), transparent 58%),
+        radial-gradient(circle at 35% 25%, #1d2c44, #0a1221 70%);
+    }
+
+    .avatar.neutral .avatar-plaque {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(200, 212, 232, .4), transparent 58%),
+        radial-gradient(circle at 35% 25%, #2a2f3a, #0d1017 70%);
+    }
+
+    .avatar-plaque img {
+      position: relative;
+      z-index: 1;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
       display: block;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .75)) drop-shadow(0 0 8px var(--faction-glow));
     }
 
     .hero-info { flex: 1; min-width: 0; }
@@ -517,7 +680,14 @@
       .panel::before, .panel::after { display: none; }
       h1 { font-size: 20px; }
       .profile-hero { padding: 24px 20px; gap: 18px; }
-      .avatar { width: 140px; height: 210px; font-size: 52px; }
+      .avatar { width: 140px; height: 210px; padding: 10px; }
+      .avatar-emblem { font-size: 52px; }
+      .avatar-plaque { width: 74px; height: 74px; bottom: -24px; font-size: 30px; }
+      .avatar-plaque::before,
+      .avatar-plaque::after { width: 20px; height: 10px; }
+      .avatar-plaque::before { left: -22px; }
+      .avatar-plaque::after { right: -22px; }
+      .avatar-plaque img { width: 44px; height: 44px; }
       .stats { grid-template-columns: 1fr; gap: 10px; }
       .card { padding: 20px; }
     }
@@ -575,7 +745,10 @@
 
       <section id="profile" hidden>
         <div class="profile-hero">
-          <div class="avatar" id="avatar">W</div>
+          <div class="avatar" id="avatar">
+            <div class="avatar-emblem" id="avatarEmblem"></div>
+            <div class="avatar-plaque" id="avatarPlaque">W</div>
+          </div>
           <div class="hero-info">
             <p class="hero-name" id="heroName">Игрок</p>
             <p class="hero-email" id="heroEmail"></p>
@@ -726,6 +899,7 @@
     const guestMsg = $('guestMsg');
     const profile = $('profile');
     const avatar = $('avatar');
+    const avatarPlaque = $('avatarPlaque');
     const heroName = $('heroName');
     const heroEmail = $('heroEmail');
     const badgeSide = $('badgeSide');
@@ -785,14 +959,15 @@
       heroName.title = login;
       playerId.textContent = data.playerId ? formatPlayerId(data.playerId) : '—';
 
+      avatar.className = 'avatar' + (side ? ' ' + side : '');
       if (side && SIDE_ICONS[side]) {
-        avatar.innerHTML = '';
-        const img = document.createElement('img');
-        img.src = SIDE_ICONS[side];
-        img.alt = SIDE_NAMES[side] || side;
-        avatar.appendChild(img);
+        avatarPlaque.innerHTML = '';
+        const medalIcon = document.createElement('img');
+        medalIcon.src = SIDE_ICONS[side];
+        medalIcon.alt = SIDE_NAMES[side] || side;
+        avatarPlaque.appendChild(medalIcon);
       } else {
-        avatar.textContent = login.charAt(0).toUpperCase();
+        avatarPlaque.textContent = login.charAt(0).toUpperCase();
       }
 
       badgeSide.className = 'badge' + (side ? ' ' + side : '');
