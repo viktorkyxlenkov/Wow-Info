@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Профили игроков — WoW Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#080e1a; --bg2:#0d1828; --bg3:#12203a; --text:#f4efe4; --muted:#a9b5cb; --gold:#f3d599; --gold2:#e9c88d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--text); background:radial-gradient(1200px 600px at 50% -10%, #1a2a4a 0%, #080e1a 60%); min-height:100vh; }
+    .wrap { max-width:1100px; margin:0 auto; padding:28px 18px 40px; }
+    h1 { font-family:Cinzel,serif; font-size:26px; margin:0 0 6px; background:linear-gradient(180deg,#fff3d6,#e9c88d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+    .card { background:linear-gradient(180deg,#12203a,#0d1828); border:1px solid rgba(243,213,153,.18); border-radius:12px; padding:12px; display:flex; gap:10px; align-items:flex-start; }
+    .avatar { width:52px; height:52px; border-radius:8px; background:#0a1220; display:flex; align-items:center; justify-content:center; font-family:Cinzel,serif; font-weight:700; font-size:18px; color:#fff; flex:0 0 auto; border:2px solid rgba(255,255,255,.12); }
+    .info { min-width:0; flex:1; }
+    .name { font-weight:600; font-size:14px; margin:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .meta { font-size:11px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+    .faction { display:inline-flex; align-items:center; gap:4px; }
+    .faction img { width:14px; height:14px; object-fit:contain; }
+    .lvl { color:var(--gold); font-weight:600; }
+    .class { font-weight:600; }
+    .bar { height:6px; background:rgba(255,255,255,.08); border-radius:3px; overflow:hidden; margin-top:4px; }
+    .bar > span { display:block; height:100%; background:linear-gradient(90deg,#e9c88d,#f3d599); }
+    .stats { display:flex; gap:10px; margin-top:6px; font-size:11px; color:var(--muted); }
+    .stats b { color:var(--text); }
+    .tag { font-size:10px; padding:2px 6px; border-radius:4px; background:rgba(243,213,153,.12); color:var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Профили игроков</h1>
+    <div class="sub">10 компактных карточек в стиле World of Warcraft</div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <script>
+    const classes = [
+      {n:'Воин',c:'#C79C6E'},{n:'Паладин',c:'#F58CBA'},{n:'Охотник',c:'#ABD473'},
+      {n:'Разбойник',c:'#FFF569'},{n:'Жрец',c:'#FFFFFF'},{n:'Шаман',c:'#0070DE'},
+      {n:'Маг',c:'#69CCF0'},{n:'Чернокнижник',c:'#9482C9'},{n:'Монах',c:'#00FF96'},
+      {n:'Друид',c:'#FF7D0A'},{n:'Охотник на демонов',c:'#A330C9'},{n:'Рыцарь смерти',c:'#C41F3B'}
+    ];
+    const factions = [
+      {name:'Альянс',img:'Img/ic/alliance_clean.png',color:'#6ea8ff'},
+      {name:'Орда',img:'Img/ic/horde.png',color:'#ff6b6b'},
+      {name:'Нейтральный',img:'Img/ic/netral.png',color:'#cfd6e6'}
+    ];
+    const realms = ['Гордунни','Разувий','Свежеватель Душ','Черный Шрам','Борейская Тундра'];
+    const names = ['Аларик','Валькира','Громмаш','Сильвана','Тралл','Джайна','Иллидан','Тиранда','Андуин','Волджин'];
+    const grid = document.getElementById('grid');
+    for (let i=0;i<10;i++){
+      const cls = classes[Math.floor(Math.random()*classes.length)];
+      const f = factions[Math.floor(Math.random()*factions.length)];
+      const lvl = 60 + Math.floor(Math.random()*21);
+      const ilvl = 440 + Math.floor(Math.random()*40);
+      const xp = Math.floor(Math.random()*100);
+      const card = document.createElement('div');
+      card.className='card';
+      card.innerHTML = `
+        <div class="avatar" style="background:${cls.c}22;border-color:${cls.c}">${names[i][0]}</div>
+        <div class="info">
+          <div class="name">${names[i]}</div>
+          <div class="meta">
+            <span class="class" style="color:${cls.c}">${cls.n}</span>
+            <span class="lvl">ур. ${lvl}</span>
+            <span class="faction"><img src="${f.img}" alt="">${f.name}</span>
+          </div>
+          <div class="bar"><span style="width:${xp}%"></span></div>
+          <div class="stats"><span><b>${ilvl}</b> ilvl</span><span>${realms[i%realms.length]}</span><span class="tag">${xp}% XP</span></div>
+        </div>`;
+      grid.appendChild(card);
+    }
+  </script>
+</body>
+</html>
