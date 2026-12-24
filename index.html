@@ -34,7 +34,12 @@ nav a:hover{color:var(--gold)}
 .card .tag{font-size:11px;color:var(--gold);text-transform:uppercase;margin-bottom:4px;letter-spacing:.5px}
 .card h3{font-size:16px;margin-bottom:6px}
 .card p{font-size:13px;color:var(--muted)}
-footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--muted);font-size:12px}
+footer{border-top:1px solid #1f2b45;padding:28px 24px;color:var(--muted);font-size:12px}
+footer .links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+footer .links a{color:var(--muted);text-decoration:none}
+footer .links a:hover{color:var(--gold)}
+footer .copy{text-align:center;margin-bottom:8px}
+footer .disc{text-align:center;font-size:11px;opacity:.7}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{height:320px}.hero h1{font-size:28px}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
@@ -54,6 +59,10 @@ footer{border-top:1px solid #1f2b45;padding:24px;text-align:center;color:var(--m
 <article class="card"><div class="thumb"></div><div class="body"><div class="tag">PvP</div><h3>Рейтинг арены</h3><p>Лучшие команды сезона.</p></div></article>
 <article class="card"><div class="thumb"></div><div class="body"><div class="tag">Торговля</div><h3>Аукцион: цены</h3><p>Что выгодно продавать.</p></div></article>
 </div></main>
-<footer>WoW-Info · Новости Азерота</footer>
+<footer>
+<div class="links"><a>Новости</a><a>Рейды</a><a>Классы</a><a>Серверы</a><a>О проекте</a></div>
+<div class="copy">© 2026 WoW-Info. Все права защищены.</div>
+<div class="disc">WoW-Info не связан с Blizzard Entertainment. World of Warcraft — торговая марка Blizzard Entertainment.</div>
+</footer>
 </body>
 </html>
