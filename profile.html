@@ -568,6 +568,21 @@
 
     input.bad { border-color: #b8544f; box-shadow: 0 0 0 3px rgba(184, 84, 79, .16); }
 
+    select {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      border: 1px solid rgba(172, 189, 229, .22);
+      background: rgba(6, 12, 22, .85);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    select:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(243, 213, 153, .12); }
+
     .faction {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -779,6 +794,11 @@
             <div class="field-row"><span>Фракция</span><b class="gold" id="statSide">Не выбрана</b></div>
             <div class="field-row"><span>С нами с</span><b id="statDate">—</b></div>
             <div class="field-row"><span>Статус</span><b class="green">Активен</b></div>
+            <div class="field-row"><span>Персонаж</span><b id="statChar">—</b></div>
+            <div class="field-row"><span>Сервер</span><b id="statServer">—</b></div>
+            <div class="field-row"><span>Класс</span><b id="statClass">—</b></div>
+            <div class="field-row"><span>Раса</span><b id="statRace">—</b></div>
+            <div class="field-row"><span>Уровень</span><b id="statLevel">—</b></div>
             <div class="passport-actions">
               <button class="btn-edit" id="editBtn" type="button">Редактировать профиль</button>
               <span class="spacer"></span>
@@ -825,6 +845,59 @@
                 </label>
               </div>
             </div>
+            <div class="field">
+              <span class="lab">Персонаж</span>
+              <div class="field" style="margin-top:8px">
+                <label class="lab" for="editChar">Имя персонажа</label>
+                <input id="editChar" name="editChar" type="text" placeholder="Например, Артас" maxlength="32" />
+              </div>
+              <div class="field">
+                <label class="lab" for="editServer">Сервер</label>
+                <input id="editServer" name="editServer" type="text" placeholder="Например, Гордунни" maxlength="40" />
+              </div>
+              <div class="field">
+                <label class="lab" for="editClass">Класс</label>
+                <select id="editClass" name="editClass">
+                  <option value="">Не выбран</option>
+                  <option value="Воин">Воин</option>
+                  <option value="Паладин">Паладин</option>
+                  <option value="Охотник">Охотник</option>
+                  <option value="Разбойник">Разбойник</option>
+                  <option value="Жрец">Жрец</option>
+                  <option value="Шаман">Шаман</option>
+                  <option value="Маг">Маг</option>
+                  <option value="Чернокнижник">Чернокнижник</option>
+                  <option value="Друид">Друид</option>
+                  <option value="Рыцарь смерти">Рыцарь смерти</option>
+                  <option value="Монах">Монах</option>
+                  <option value="Охотник на демонов">Охотник на демонов</option>
+                  <option value="Пробудитель">Пробудитель</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lab" for="editRace">Раса</label>
+                <select id="editRace" name="editRace">
+                  <option value="">Не выбрана</option>
+                  <option value="Человек">Человек</option>
+                  <option value="Дварф">Дварф</option>
+                  <option value="Ночной эльф">Ночной эльф</option>
+                  <option value="Гном">Гном</option>
+                  <option value="Дреней">Дреней</option>
+                  <option value="Ворген">Ворген</option>
+                  <option value="Пандарен">Пандарен</option>
+                  <option value="Орк">Орк</option>
+                  <option value="Нежить">Нежить</option>
+                  <option value="Таурен">Таурен</option>
+                  <option value="Тролль">Тролль</option>
+                  <option value="Эльф крови">Эльф крови</option>
+                  <option value="Гоблин">Гоблин</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lab" for="editLevel">Уровень</label>
+                <input id="editLevel" name="editLevel" type="number" min="1" max="90" placeholder="1-90" />
+              </div>
+            </div>
             <button class="submit" type="submit">Сохранить профиль</button>
             <p class="msg" id="editMsg" role="status" aria-live="polite"></p>
           </form>
@@ -842,7 +915,7 @@
       updatePassword, reauthenticateWithCredential, EmailAuthProvider
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, updateDoc, setDoc, runTransaction, serverTimestamp
+      getFirestore, doc, getDoc, updateDoc, setDoc, runTransaction, serverTimestamp, deleteField
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // Firebase configuration (web keys: safe to keep in the browser).
@@ -904,6 +977,16 @@
     const editBtn = $('editBtn');
     const editClose = $('editClose');
     const editModal = $('editModal');
+    const editChar = $('editChar');
+    const editServer = $('editServer');
+    const editClass = $('editClass');
+    const editRace = $('editRace');
+    const editLevel = $('editLevel');
+    const statChar = $('statChar');
+    const statServer = $('statServer');
+    const statClass = $('statClass');
+    const statRace = $('statRace');
+    const statLevel = $('statLevel');
     const passForm = $('passForm');
     const curPass = $('curPass');
     const newPass = $('newPass');
@@ -979,6 +1062,24 @@
         editLogin.value = login;
         mark(editLogin, false);
       }
+
+      const charName = data.charName || '';
+      const server = data.server || '';
+      const charClass = data.charClass || '';
+      const race = data.race || '';
+      const level = (data.level == null) ? '' : String(data.level);
+
+      if (statChar) statChar.textContent = charName || '—';
+      if (statServer) statServer.textContent = server || '—';
+      if (statClass) statClass.textContent = charClass || '—';
+      if (statRace) statRace.textContent = race || '—';
+      if (statLevel) statLevel.textContent = level || '—';
+
+      if (editChar) editChar.value = charName;
+      if (editServer) editServer.value = server;
+      if (editClass) editClass.value = charClass;
+      if (editRace) editRace.value = race;
+      if (editLevel) editLevel.value = level;
     };
 
     const loadProfile = async (user) => {
@@ -986,6 +1087,11 @@
         email: user.email || '',
         login: user.displayName || (user.email ? user.email.split('@')[0] : 'Игрок'),
         side: '',
+        charName: '',
+        server: '',
+        charClass: '',
+        race: '',
+        level: null,
         createdAt: null
       };
       try {
@@ -1060,6 +1166,90 @@
         copyId.textContent = 'Не удалось';
       }
       setTimeout(() => { copyId.textContent = 'Копировать'; }, 1600);
+    });
+
+    const openEditModal = () => {
+      if (!currentUser || !profileData) return;
+      editLogin.value = profileData.login || '';
+      mark(editLogin, false);
+      editChar.value = profileData.charName || '';
+      editServer.value = profileData.server || '';
+      editClass.value = profileData.charClass || '';
+      editRace.value = profileData.race || '';
+      editLevel.value = (profileData.level == null) ? '' : String(profileData.level);
+      const side = profileData.side || '';
+      const radio = editForm.querySelector('input[name="side"][value="' + side + '"]');
+      if (radio) radio.checked = true;
+      clear(editMsg);
+      editModal.hidden = false;
+    };
+
+    const closeEditModal = () => { editModal.hidden = true; };
+
+    editBtn.addEventListener('click', openEditModal);
+    editClose.addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !editModal.hidden) closeEditModal();
+    });
+
+    editForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clear(editMsg);
+      const login = editLogin.value.trim();
+      if (login.length < 3 || login.length > 24) {
+        mark(editLogin, true);
+        show(editMsg, 'Имя для входа: от 3 до 24 знаков.', false);
+        return;
+      }
+      mark(editLogin, false);
+      const side = (editForm.querySelector('input[name="side"]:checked') || {}).value || '';
+      if (!side) {
+        show(editMsg, 'Выберите фракцию.', false);
+        return;
+      }
+      const charName = editChar.value.trim();
+      const server = editServer.value.trim();
+      const charClass = editClass.value || '';
+      const race = editRace.value || '';
+      const levelRaw = editLevel.value.trim();
+      let level = null;
+      if (levelRaw) {
+        level = Number(levelRaw);
+        if (!Number.isInteger(level) || level < 1 || level > 90) {
+          show(editMsg, 'Уровень: число от 1 до 90.', false);
+          return;
+        }
+      }
+
+      const submitBtn = editForm.querySelector('.submit');
+      submitBtn.disabled = true;
+      try {
+        if (currentUser && login !== (currentUser.displayName || '')) {
+          await updateProfile(currentUser, { displayName: login });
+        }
+        const payload = {
+          login: login,
+          side: side,
+          charName: charName,
+          server: server,
+          charClass: charClass,
+          race: race
+        };
+        if (level === null) payload.level = deleteField();
+        else payload.level = level;
+
+        await updateDoc(doc(db, 'users', currentUser.uid), payload);
+        profileData = Object.assign({}, profileData || {}, payload);
+        if (level === null) delete profileData.level;
+        renderProfile(currentUser, profileData);
+        show(editMsg, 'Профиль сохранён.', true);
+        setTimeout(() => { closeEditModal(); clear(editMsg); }, 900);
+      } catch (e) {
+        show(editMsg, 'Не удалось сохранить профиль.', false);
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
   </script>
 </body>

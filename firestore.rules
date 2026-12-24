@@ -19,23 +19,33 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow create: if request.auth != null
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['email', 'login', 'side', 'playerId', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['email', 'login', 'side', 'playerId', 'createdAt', 'charName', 'server', 'charClass', 'race', 'level'])
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 254
         && request.resource.data.login is string
         && request.resource.data.login.size() >= 3
         && request.resource.data.login.size() <= 24
         && request.resource.data.side in ['alliance', 'neutral', 'horde']
+        && (!request.resource.data.keys().hasAny(['charName']) || (request.resource.data.charName is string && request.resource.data.charName.size() <= 32))
+        && (!request.resource.data.keys().hasAny(['server']) || (request.resource.data.server is string && request.resource.data.server.size() <= 40))
+        && (!request.resource.data.keys().hasAny(['charClass']) || (request.resource.data.charClass is string && request.resource.data.charClass.size() <= 32))
+        && (!request.resource.data.keys().hasAny(['race']) || (request.resource.data.race is string && request.resource.data.race.size() <= 32))
+        && (!request.resource.data.keys().hasAny(['level']) || (request.resource.data.level is int && request.resource.data.level >= 1 && request.resource.data.level <= 90))
         && request.resource.data.playerId is int
         && request.resource.data.playerId >= 1
         && request.resource.data.createdAt == request.time;
       allow update: if request.auth != null
         && request.auth.uid == userId
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['login', 'side', 'playerId'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['login', 'side', 'playerId', 'charName', 'server', 'charClass', 'race', 'level'])
         && request.resource.data.login is string
         && request.resource.data.login.size() >= 3
         && request.resource.data.login.size() <= 24
         && request.resource.data.side in ['alliance', 'neutral', 'horde']
+        && (!request.resource.data.keys().hasAny(['charName']) || (request.resource.data.charName is string && request.resource.data.charName.size() <= 32))
+        && (!request.resource.data.keys().hasAny(['server']) || (request.resource.data.server is string && request.resource.data.server.size() <= 40))
+        && (!request.resource.data.keys().hasAny(['charClass']) || (request.resource.data.charClass is string && request.resource.data.charClass.size() <= 32))
+        && (!request.resource.data.keys().hasAny(['race']) || (request.resource.data.race is string && request.resource.data.race.size() <= 32))
+        && (!request.resource.data.keys().hasAny(['level']) || (request.resource.data.level is int && request.resource.data.level >= 1 && request.resource.data.level <= 90))
         && (
           !request.resource.data.diff(resource.data).affectedKeys().hasAny(['playerId'])
           || (
