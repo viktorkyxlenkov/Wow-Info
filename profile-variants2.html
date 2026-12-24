@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Новые варианты профиля — WoW Info</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#080e1a; --bg2:#0d1828; --bg3:#12203a; --text:#f4efe4; --muted:#a9b5cb; --gold:#f3d599; --gold2:#e9c88d; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--text); background:radial-gradient(1200px 600px at 50% -10%, #1a2a4a 0%, #080e1a 60%); min-height:100vh; }
+    .wrap { max-width:1180px; margin:0 auto; padding:28px 18px 40px; }
+    h1 { font-family:Cinzel,serif; font-size:26px; margin:0 0 6px; background:linear-gradient(180deg,#fff3d6,#e9c88d); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:20px; }
+    .section { margin-bottom:22px; }
+    .section h2 { font-size:13px; color:var(--gold); letter-spacing:.08em; text-transform:uppercase; margin:0 0 10px; }
+    .row { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+    .card { background:linear-gradient(180deg,#12203a,#0d1828); border:1px solid rgba(243,213,153,.18); border-radius:10px; padding:10px; }
+
+    .a { display:flex; gap:10px; align-items:center; width:250px; border-left:3px solid #C79C6E; }
+    .a .av { width:36px;height:36px;border-radius:50%;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff; }
+    .a .nm { font-weight:600;font-size:13px; }
+    .a .mt { font-size:11px;color:var(--muted); }
+
+    .b { width:220px; padding:8px; display:flex; gap:8px; align-items:center; background:rgba(13,24,40,.9); }
+    .b .av { width:30px;height:30px;border-radius:4px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px; }
+    .b .nm { font-weight:600;font-size:12px; }
+    .b .bar { height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:3px; }
+    .b .bar>span { display:block;height:100%;background:#F58CBA; }
+
+    .c { width:160px; text-align:left; padding:8px; border-top:2px solid #69CCF0; }
+    .c .nm { font-weight:600;font-size:13px; }
+    .c .mt { font-size:10px;color:var(--muted); }
+    .c .il { color:var(--gold);font-weight:600;font-size:11px; }
+
+    .d { display:inline-flex; gap:6px; align-items:center; padding:5px 10px; border-radius:4px; background:#0a1220; border:1px solid rgba(243,213,153,.3); }
+    .d .nm { font-weight:600;font-size:12px; }
+    .d .cls { color:#ABD473;font-size:11px; }
+
+    .e { width:200px; padding:8px; text-align:center; }
+    .e .av { width:40px;height:40px;margin:0 auto 4px;border-radius:8px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-weight:700;color:#fff; }
+    .e .nm { font-weight:600;font-size:12px; }
+    .e .mt { font-size:10px;color:var(--muted); }
+    .e .xp { height:4px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:4px; }
+    .e .xp>span { display:block;height:100%;background:linear-gradient(90deg,#e9c88d,#f3d599); }
+
+    .f { width:260px; display:flex; gap:10px; align-items:center; padding:8px; background:linear-gradient(90deg,rgba(19,35,64,.9),rgba(13,24,40,.9)); }
+    .f .av { width:34px;height:34px;border-radius:6px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px; }
+    .f .nm { font-weight:600;font-size:13px; }
+    .f .mt { font-size:10px;color:var(--muted); }
+    .f .il { margin-left:auto;color:var(--gold);font-weight:600;font-size:12px; }
+
+    .g { width:140px; padding:8px; border:1px solid rgba(255,255,255,.1); }
+    .g .nm { font-weight:600;font-size:12px; }
+    .g .mt { font-size:10px;color:var(--muted);margin-bottom:4px; }
+    .g .bar { height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden; }
+    .g .bar>span { display:block;height:100%;background:#FF7D0A; }
+
+    .h { display:inline-flex; gap:6px; align-items:center; padding:4px 8px; border-radius:999px; background:rgba(243,213,153,.1); border:1px solid rgba(243,213,153,.25); font-size:11px; }
+    .h .nm { font-weight:600; }
+    .h .il { color:var(--gold); }
+
+    .i { width:230px; padding:8px; display:flex; gap:8px; align-items:center; }
+    .i .av { width:32px;height:32px;border-radius:4px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px; }
+    .i .nm { font-weight:600;font-size:12px; }
+    .i .mt { font-size:10px;color:var(--muted); }
+    .i .fac { margin-left:auto; }
+    .i .fac img { width:18px;height:18px; }
+
+    .j { width:280px; padding:8px 10px; border-bottom:2px solid rgba(243,213,153,.2); display:flex; gap:10px; align-items:center; }
+    .j .av { width:30px;height:30px;border-radius:4px;background:#0a1220;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:12px; }
+    .j .nm { font-weight:600;font-size:12px; }
+    .j .mt { font-size:10px;color:var(--muted); }
+    .j .il { margin-left:auto;color:var(--gold);font-weight:600;font-size:11px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Новые варианты профиля</h1>
+    <div class="sub">Ещё 10 компактных вариантов в стиле World of Warcraft</div>
+
+    <div class="section"><h2>Вариант 1 — с цветной полосой слева</h2><div class="row">
+      <div class="card a"><div class="av">А</div><div><div class="nm">Аларик</div><div class="mt">Разбойник · 66 · 469 ilvl</div></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 2 — с полоской прогресса</h2><div class="row">
+      <div class="card b"><div class="av">В</div><div style="flex:1"><div class="nm">Валькира</div><div class="mt">Воин · 78</div><div class="bar"><span style="width:38%"></span></div></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 3 — мини без аватара</h2><div class="row">
+      <div class="card c"><div class="nm">Громмаш</div><div class="mt">Рыцарь смерти · 68</div><div class="il">453 ilvl · Свежеватель Душ</div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 4 — инлайн-бейдж</h2><div class="row">
+      <div class="card d"><span class="nm">Сильвана</span><span class="cls">Монах · 65</span><span style="color:var(--gold);font-size:11px">470 ilvl</span></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 5 — центрированный</h2><div class="row">
+      <div class="card e"><div class="av">Т</div><div class="nm">Тралл</div><div class="mt">Монах · 72</div><div class="xp"><span style="width:78%"></span></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 6 — градиентный баннер</h2><div class="row">
+      <div class="card f"><div class="av">Д</div><div><div class="nm">Джайна</div><div class="mt">Маг · 66</div></div><div class="il">440 ilvl</div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 7 — с прогресс-баром</h2><div class="row">
+      <div class="card g"><div class="nm">Иллидан</div><div class="mt">Охотник на демонов · 75</div><div class="bar"><span style="width:5%"></span></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 8 — пилюля золотая</h2><div class="row">
+      <div class="card h"><span class="nm">Тиранда</span><span class="il">455 ilvl</span></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 9 — с фракцией справа</h2><div class="row">
+      <div class="card i"><div class="av">А</div><div><div class="nm">Андуин</div><div class="mt">Жрец · 75</div></div><div class="fac"><img src="Img/ic/alliance_clean.png" alt=""></div></div>
+    </div></div>
+
+    <div class="section"><h2>Вариант 10 — нижняя линия</h2><div class="row">
+      <div class="card j"><div class="av">В</div><div><div class="nm">Волджин</div><div class="mt">Чернокнижник · 63</div></div><div class="il">440 ilvl</div></div>
+    </div></div>
+  </div>
+</body>
+</html>
