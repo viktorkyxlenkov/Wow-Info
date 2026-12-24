@@ -446,6 +446,47 @@
 
     .btn-edit:hover { filter: brightness(1.07); }
 
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(6, 10, 18, .72);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .modal-card {
+      position: relative;
+      width: min(460px, 100%);
+      padding: 26px 24px 22px;
+      border: 1px solid rgba(243, 213, 153, .45);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #1a1f2b, #101622 80%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 6px;
+      background: rgba(6, 12, 22, .6);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: var(--accent); }
+
     .hero-logout {
       font: inherit;
       font-family: "JetBrains Mono", Consolas, monospace;
@@ -739,6 +780,8 @@
             <div class="field-row"><span>С нами с</span><b id="statDate">—</b></div>
             <div class="field-row"><span>Статус</span><b class="green">Активен</b></div>
             <div class="passport-actions">
+              <button class="btn-edit" id="editBtn" type="button">Редактировать профиль</button>
+              <span class="spacer"></span>
               <button class="hero-logout" id="logoutBtn" type="button">Выйти</button>
             </div>
           </div>
@@ -767,6 +810,48 @@
           </section>
         </div>
       </section>
+
+      <div class="modal" id="editModal" hidden>
+        <div class="modal-card">
+          <button class="modal-close" id="editClose" type="button" aria-label="Закрыть">×</button>
+          <h2>Редактировать профиль</h2>
+          <p class="hint">Имя для входа и фракцию можно менять в любой момент.</p>
+          <form id="editForm" novalidate>
+            <div class="field">
+              <label class="lab" for="editLogin">Имя для входа</label>
+              <input id="editLogin" name="editLogin" type="text" autocomplete="username" placeholder="Лавиния" minlength="3" maxlength="24" required />
+            </div>
+            <div class="field">
+              <span class="lab">Фракция</span>
+              <div class="faction">
+                <label class="alliance">
+                  <input type="radio" name="side" value="alliance" />
+                  <span>
+                    <img src="Img/ic/alliance_clean.png" alt="" width="20" height="20" />
+                    Альянс
+                  </span>
+                </label>
+                <label class="neutral">
+                  <input type="radio" name="side" value="neutral" />
+                  <span>
+                    <img src="Img/ic/netral.png" alt="" width="20" height="20" />
+                    Нейтральный
+                  </span>
+                </label>
+                <label class="horde">
+                  <input type="radio" name="side" value="horde" />
+                  <span>
+                    <img src="Img/ic/horde.png" alt="" width="20" height="20" />
+                    Орда
+                  </span>
+                </label>
+              </div>
+            </div>
+            <button class="submit" type="submit">Сохранить профиль</button>
+            <p class="msg" id="editMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -838,6 +923,9 @@
     const editForm = $('editForm');
     const editLogin = $('editLogin');
     const editMsg = $('editMsg');
+    const editBtn = $('editBtn');
+    const editClose = $('editClose');
+    const editModal = $('editModal');
     const passForm = $('passForm');
     const curPass = $('curPass');
     const newPass = $('newPass');
@@ -1017,6 +1105,78 @@
         show(passMsg, 'Пароль изменён.', true);
       } catch (err) {
         show(passMsg, (err && PASSWORD_ERRORS[err.code]) || 'Не удалось сменить пароль. Повторите позже.', false);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    });
+
+    const openEdit = () => {
+      if (!editModal) return;
+      editModal.hidden = false;
+      if (editLogin) editLogin.focus();
+    };
+    const closeEdit = () => {
+      if (editModal) editModal.hidden = true;
+      clear(editMsg);
+    };
+
+    if (editBtn) editBtn.addEventListener('click', openEdit);
+    if (editClose) editClose.addEventListener('click', closeEdit);
+    if (editModal) editModal.addEventListener('click', (e) => {
+      if (e.target === editModal) closeEdit();
+    });
+
+    editForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      clear(editMsg);
+      mark(editLogin, false);
+
+      const login = editLogin.value.trim();
+      const sideInput = editForm.querySelector('input[name="side"]:checked');
+      const side = sideInput ? sideInput.value : '';
+
+      if (login.length < 3 || login.length > 24) {
+        mark(editLogin, true);
+        show(editMsg, 'Имя для входа: от 3 до 24 знаков.', false);
+        editLogin.focus();
+        return;
+      }
+      if (!side) {
+        show(editMsg, 'Выберите фракцию.', false);
+        return;
+      }
+
+      const btn = editForm.querySelector('.submit');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Сохраняем...';
+
+      try {
+        await updateProfile(currentUser, { displayName: login });
+        const ref = doc(db, 'users', currentUser.uid);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, { login: login, side: side });
+        } else {
+          await setDoc(ref, {
+            email: currentUser.email || '',
+            login: login,
+            side: side,
+            playerId: profileData ? profileData.playerId : null,
+            createdAt: serverTimestamp()
+          });
+        }
+        profileData = Object.assign({}, profileData || {}, { login: login, side: side });
+        renderProfile(currentUser, profileData);
+        show(editMsg, 'Профиль сохранён.', true);
+        setTimeout(closeEdit, 900);
+      } catch (err) {
+        const t = err && err.code === 'permission-denied'
+          ? 'Не удалось сохранить изменения. Проверьте данные.'
+          : 'Нет связи с сервером. Проверьте интернет.';
+        show(editMsg, t, false);
       } finally {
         btn.disabled = false;
         btn.textContent = prev;
