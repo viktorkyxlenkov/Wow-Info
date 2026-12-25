@@ -15,186 +15,106 @@
 <body>
 
 <!-- ============ ШАПКА ============ -->
-<header class="nav">
-  <div class="nav-inner">
-    <div class="nav-left">
-      <a class="nav-link" href="news.html">Новости</a>
-      <div class="pv-drop">
-        <button type="button" aria-expanded="false" aria-haspopup="true">Мир</button>
-        <div class="drop-menu" hidden>
-          <a href="world.html">Мир WoW-Info<small>О проекте и реалмах</small></a>
-          <a href="index.html#realms">Сравнить реалмы</a>
-          <a href="world.html#crazy">CRAZY FUN</a>
-          <a href="world.html#hardmode">HARDMODE</a>
-          <a href="index.html#codex">Кодекс</a>
-          <a href="start.html">С чего начать</a>
-        </div>
-      </div>
-      <a class="nav-link" href="index.html#realms">Реалмы</a>
-    </div>
-
-    <a class="brand" href="index.html" aria-label="WoW-Info — на главную">
-      <svg viewBox="0 0 120 96" aria-hidden="true"><use href="Img/icons.svg#i-emblem"></use></svg>
-    </a>
-
-    <div class="nav-right">
-      <a class="nav-link" href="ladder.html">Ладдер</a>
-      <a class="nav-link" href="shop.html">Магазин</a>
-      <div class="pv-drop align-right">
-        <button type="button" aria-expanded="false" aria-haspopup="true">Общение</button>
-        <div class="drop-menu" hidden>
-          <a href="index.html#community">Сообщество</a>
-          <a href="faq.html">Вопросы и ответы</a>
-          <a href="start.html#faq">Помощь новичкам</a>
-        </div>
-      </div>
-      <div class="nav-tools">
-        <a class="pv-user" href="cabinet.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-user"></use></svg>Кабинет
-        </a>
-        <button class="icon-btn burger" type="button" data-menu-open aria-label="Открыть меню" aria-controls="mmenu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="Img/icons.svg#i-menu"></use></svg>
-        </button>
-      </div>
+<header class="mn-head">
+  <div class="mn-head-inner">
+    <a class="mn-logo" href="index.html">WOW <span>INFO</span></a>
+    <nav class="mn-nav" aria-label="Разделы портала">
+      <a class="is-on" href="news.html">Новости</a>
+      <a href="world.html">Мир</a>
+      <a href="ladder.html">Ладдер</a>
+      <a href="news.html?cat=update">Обновления</a>
+      <a href="news.html?cat=patch">Патчи</a>
+      <a href="news.html?cat=classic">Классика</a>
+      <a href="news.html?cat=event">События</a>
+      <a href="shop.html">Магазин</a>
+    </nav>
+    <div class="mn-tools">
+      <a class="mn-ico" href="news.html" aria-label="Поиск по новостям">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-search"></use></svg>
+      </a>
+      <a class="mn-enter" href="cabinet.html">Войти</a>
+      <button class="icon-btn mn-burger" type="button" data-menu-open aria-label="Открыть меню" aria-controls="mmenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="Img/icons.svg#i-menu"></use></svg>
+      </button>
     </div>
   </div>
 </header>
 
+<!-- ============ БЕГУЩАЯ СТРОКА ============ -->
+<div class="mn-ticker" aria-label="Главные темы дня">
+  <div class="mn-ticker-inner">
+    <b>Сейчас</b>
+    <a href="article.html?id=248">Hotfixes 21 декабря</a><i></i>
+    <a class="mn-tick-2" href="article.html?id=244">Hardcore в WoW: Forever — 4 февраля</a><i class="mn-tick-2"></i>
+    <a class="mn-tick-extra" href="article.html?id=243">Зимний Покров до 2 января</a><i class="mn-tick-extra"></i>
+    <a class="mn-tick-extra" href="article.html?id=242">Eclipse — середина февраля</a>
+  </div>
+</div>
+
 <main>
-  <!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
-  <section class="gate" data-active-world="0">
-    <div class="gate-bg" aria-hidden="true"></div>
+  <h1 class="mn-sr">Новости World of Warcraft — WoW-Info</h1>
 
-    <!-- Официальный ключевой арт WoW: Midnight (Blizzard Entertainment) -->
-    <div class="gate-photo" aria-hidden="true">
-      <img src="Img/hero/wow-midnight-xalatath.jpg" alt="" width="1920" height="3312" fetchpriority="high" decoding="async">
-    </div>
-
-    <div class="motes" aria-hidden="true"></div>
-
-    <div class="wrap">
-      <div class="intro">
-        <div class="edition">WORLD OF WARCRAFT<i></i><span>ЭПОХА СКВЕРНЫ</span></div>
-        <h1>WoW <span>Info</span></h1>
-        <div class="motto">Два мира. Один аккаунт.</div>
-
-        <div class="choices" role="group" aria-label="Выбор реалма">
-          <button type="button" data-world="0" aria-pressed="true">
-            <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-crazy"></use></svg>
-            <span>Crazy Fun<small>110 уровень · T10</small></span>
-          </button>
-          <button type="button" data-world="1" aria-pressed="false">
-            <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-hard"></use></svg>
-            <span>Hardmode<small>С 1 уровня · перки</small></span>
-          </button>
-        </div>
-
-        <div class="pitch" aria-live="polite">
-          <p data-pitch="0">Классы и таланты Легиона, охотник на демонов и ключи Mythic+. Начните в героическом T10 и доберитесь до ранга SSS.</p>
-          <p data-pitch="1" hidden>Начните с первого уровня. Собирайте перки, впитывайте экипировку, становитесь сильнее и проверяйте сборку в подземельях Mythic+.</p>
-        </div>
-
-        <div class="enter">
-          <a class="gold" href="start.html">Начать играть</a>
-          <a class="ghost-link" href="#realms">Сравнить реалмы ↓</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ РЕЛИКВИИ ============ -->
-  <section class="prime-hub" aria-label="Возможности сервера">
-    <div class="wrap relics">
-      <a class="relic legend" href="world.html#crazy">
-        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-scroll"></use></svg></span>
-        <strong>Классы Легиона</strong>
-        <span class="relic-desc">Специализации, таланты и артефакты</span>
-        <span class="relic-action">Подробнее<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
-      </a>
-      <a class="relic mythic" href="ladder.html">
-        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-key"></use></svg></span>
-        <strong>Mythic+ и ранги</strong>
-        <span class="relic-desc">Ранги от D до SSS<br>Лучший ключ <b>+666</b></span>
-        <span class="relic-action">Ладдер<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
-      </a>
-      <a class="relic estate" href="world.html#estate">
-        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-castle"></use></svg></span>
-        <strong>Земельный кадастр</strong>
-        <span class="relic-desc">Фермы, шахты и таверны<br>На торгах <b>6</b></span>
-        <span class="relic-action">Кадастр<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
-      </a>
-      <a class="relic wardrobe" href="shop.html">
-        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-hanger"></use></svg></span>
-        <strong>Примерочная</strong>
-        <span class="relic-desc">Броня, крылья и маунты в примерочной</span>
-        <span class="relic-action">Магазин<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ НОВОСТИ WOW ============ -->
-  <section class="section chronicles" id="chronicles">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-title">
-          <p class="eyebrow">Новости WoW</p>
-          <h2 class="h2">Новости <em>World of Warcraft</em></h2>
-        </div>
-        <a class="link-more" href="news.html">Все новости<svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-arrow"></use></svg></a>
-      </div>
-
-      <div class="news">
-        <a class="news-main" href="article.html?id=248">
-          <div class="news-cover">
-            <div class="art scene-2">
-              <svg class="art-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-shield"></use></svg>
-            </div>
-          </div>
-          <div class="news-main-body">
-            <span class="news-meta"><span class="realm-lbl c-hard">Патчи</span><i></i><time datetime="2026-12-22">22.12.2026</time></span>
-            <span class="news-title">Горячие исправления 21 декабря: Midnight, Classic и Hardcore</span>
-            <span class="news-lead">Blizzard выпустила очередную порцию исправлений для Midnight, Mists of Pandaria Classic, Season of Discovery, Burning Crusade Classic, Classic Era и Hardcore.</span>
-          </div>
+  <!-- ============ НОВОСТНОЙ ПОРТАЛ ============ -->
+  <section class="mn-news" aria-label="Главные новости World of Warcraft">
+    <div class="wrap mn-hero">
+      <div class="mn-lead">
+        <a class="mn-feature" href="article.html?id=242">
+          <img class="mn-feature-img" src="Img/hero/wow-midnight-keyart.jpg" alt="" width="1600" height="1000" fetchpriority="high">
+          <span class="mn-feature-body">
+            <span class="mn-kicker">Главная история · Обновления</span>
+            <span class="mn-feature-title">Eclipse перенесён на середину февраля — обращение команды WoW</span>
+            <span class="mn-feature-lead">Исполнительный продюсер Ион Хаззикостас рассказал, почему обновление Eclipse (12.2) выйдет позже плана и как команда будет менять график патчей.</span>
+            <span class="mn-feature-meta"><b>14.12.2026</b><span>·</span><span>Blizzard</span></span>
+          </span>
         </a>
 
-        <div class="news-list">
-          <a class="news-item" href="article.html?id=247">
-            <span class="date-chip"><span class="num">18</span><small>дек</small></span>
-            <span class="news-item-body">
-              <span class="realm-lbl c-crazy">Обновления</span>
-              <span class="news-item-title">WoW Weekly: Hardcore 4 февраля и финал сезона Midnight</span>
-            </span>
-          </a>
-          <a class="news-item" href="article.html?id=246">
-            <span class="date-chip"><span class="num">17</span><small>дек</small></span>
-            <span class="news-item-body">
-              <span class="realm-lbl c-crazy">Обновления</span>
-              <span class="news-item-title">Сезон Midnight 2 закрывается: успейте забрать награды</span>
-            </span>
-          </a>
-          <a class="news-item" href="article.html?id=245">
-            <span class="date-chip"><span class="num">17</span><small>дек</small></span>
-            <span class="news-item-body">
-              <span class="realm-lbl c-shop">Магазин</span>
-              <span class="news-item-title">Праздничные скидки до 50% на Midnight и услуги</span>
-            </span>
-          </a>
-          <a class="news-item" href="article.html?id=244">
-            <span class="date-chip"><span class="num">16</span><small>дек</small></span>
-            <span class="news-item-body">
-              <span class="realm-lbl c-classic">Классика</span>
-              <span class="news-item-title">Hardcore в WoW: Forever стартует 4 февраля</span>
-            </span>
-          </a>
-          <a class="news-item" href="article.html?id=243">
-            <span class="date-chip"><span class="num">15</span><small>дек</small></span>
-            <span class="news-item-body">
-              <span class="realm-lbl c-neutral">События</span>
-              <span class="news-item-title">Зимний Покров начался: подарки и квесты до 2 января</span>
-            </span>
-          </a>
+        <div class="mn-cols">
+          <div class="mn-col">
+            <h2>Обновления</h2>
+            <a href="article.html?id=238">Echoes of the Worldcore: что нового в Midnight<small>03.12.2026</small></a>
+            <a href="article.html?id=240">Astalor’s Challenge: режим испытаний в вылазках<small>08.12.2026</small></a>
+          </div>
+          <div class="mn-col">
+            <h2>Классика</h2>
+            <a href="article.html?id=244">Hardcore в WoW: Forever — 4 февраля<small>16.12.2026</small></a>
+            <a href="article.html?id=237">Fury of the Sunwell выходит 14 января<small>03.12.2026</small></a>
+          </div>
+          <div class="mn-col">
+            <h2>Магазин</h2>
+            <a href="article.html?id=245">Праздничные скидки до 50% до 5 января<small>17.12.2026</small></a>
+            <a href="article.html?id=239">Celebration Bundle к 30-летию Battle.net<small>08.12.2026</small></a>
+          </div>
         </div>
       </div>
+
+      <aside class="mn-side" aria-label="Свежие материалы">
+        <div class="mn-side-head">
+          <h2>Свежие материалы</h2>
+          <a href="news.html">Все →</a>
+        </div>
+        <div class="mn-rows">
+          <a class="mn-row" href="article.html?id=248">
+            <span class="mn-thumb"><img src="Img/hero/wow-midnight-keyart.jpg" alt="" width="84" height="58" loading="lazy"></span>
+            <span class="mn-row-body"><small class="c-hard">Патчи</small><b>Горячие исправления 21 декабря</b><span>22.12.2026</span></span>
+          </a>
+          <a class="mn-row" href="article.html?id=244">
+            <span class="mn-thumb"><img src="Img/news/eversong.jpg" alt="" width="84" height="58" loading="lazy"></span>
+            <span class="mn-row-body"><small class="c-classic">Классика</small><b>Hardcore в WoW: Forever стартует 4 февраля</b><span>16.12.2026</span></span>
+          </a>
+          <a class="mn-row" href="article.html?id=243">
+            <span class="mn-thumb"><img src="Img/news/quelthalas.jpg" alt="" width="84" height="58" loading="lazy"></span>
+            <span class="mn-row-body"><small class="c-neutral">События</small><b>Зимний Покров начался: подарки до 2 января</b><span>15.12.2026</span></span>
+          </a>
+          <a class="mn-row" href="article.html?id=241">
+            <span class="mn-thumb"><img class="mn-img-top" src="Img/hero/wow-midnight-xalatath.jpg" alt="" width="84" height="58" loading="lazy"></span>
+            <span class="mn-row-body"><small class="c-crazy">Обновления</small><b>Рейды WoW: Forever открыты</b><span>09.12.2026</span></span>
+          </a>
+        </div>
+        <a class="mn-promo" href="article.html?id=247">
+          <span><b>WoW Weekly № 51</b><small>Дайджест недели: Hardcore, сезон 2, Eclipse</small></span>
+          <em>Читать</em>
+        </a>
+      </aside>
     </div>
   </section>
 
