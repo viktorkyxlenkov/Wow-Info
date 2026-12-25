@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 вариантов главной — WoW Prime (в цветах WoW JP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Forum&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#05080f;color:#eef1f7;font:15px/1.5 'Golos Text',system-ui,sans-serif;padding:36px 16px 80px}
+  .head{max-width:1240px;margin:0 auto 28px}
+  .head .k{margin:0 0 6px;font:700 11px 'Golos Text',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3d599}
+  h1{margin:0 0 8px;font:400 38px/1.12 'Forum',serif;color:#fbf5e7}
+  .head p{margin:0;max-width:760px;color:#a9b5cb;font-size:14px}
+  .grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+  .card{border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;background:#0a1020}
+  .note{display:flex;gap:12px;align-items:baseline;padding:11px 16px;border-top:1px solid rgba(255,255,255,.1)}
+  .note b{font:800 22px 'Golos Text',sans-serif;color:rgba(243,213,153,.5);min-width:32px}
+  .note span{font:600 14px 'Golos Text',sans-serif}
+  .note small{display:block;color:#7c8aa5;font-size:12.5px;font-weight:400}
+
+  .shot{
+    --gold:#f2c46d;--cy:#5ad8ff;--pv:#a77bff;--panel:#0c1424;--line:rgba(255,255,255,.09);
+    --txt:#e8ecf6;--mut:#8f9bc4;
+    min-height:420px;display:flex;flex-direction:column;overflow:hidden;
+    background:#070b15;color:var(--txt);font:10px/1.35 'Golos Text',sans-serif;
+  }
+  .shot *{box-sizing:border-box;min-width:0;min-height:0}
+  .tb{display:flex;align-items:center;gap:8px;height:18px;padding:0 10px;flex:0 0 auto;background:rgba(5,9,18,.9);border-bottom:1px solid var(--line);font-size:7.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#93a0bd}
+  .hd{display:flex;align-items:center;gap:8px;padding:6px 10px;flex:0 0 auto;background:rgba(5,9,18,.85);border-bottom:1px solid var(--line)}
+  .lg{font:800 14px 'Cinzel',serif;color:#fbf6e8;letter-spacing:.06em;white-space:nowrap}
+  .lg b{background:linear-gradient(#fff6d8 18%,#f2c46d 60%,#af743c 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .mn{display:flex;gap:7px;font-size:8px;color:#bcc7e0;white-space:nowrap}
+  .sp{flex:1}
+  .cta{padding:2px 7px;border-radius:999px;border:1px solid rgba(242,196,109,.45);background:rgba(242,196,109,.08);color:#f3d599;font-size:7.5px;font-weight:600;white-space:nowrap}
+  .cta-solid{padding:3px 9px;border-radius:6px;background:linear-gradient(180deg,#f9df9e,#e4ae60);color:#251908;font-weight:700;font-size:7.5px;white-space:nowrap}
+  .body{display:flex;gap:6px;padding:6px 8px;flex:1;min-height:0;flex-direction:column}
+  .row{display:flex;gap:6px;flex:1;min-height:0}
+  .main{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .side{flex:0 0 30%;display:flex;flex-direction:column;gap:5px}
+  .sec-h{display:flex;align-items:baseline;gap:6px;margin:0 0 4px}
+  .sec-h b{font:700 10px 'Cinzel',serif;color:#fff;letter-spacing:.02em;white-space:nowrap}
+  .sec-h i{flex:1;height:1px;background:var(--line)}
+  .sec-h s{font-size:7.5px;color:var(--gold);text-decoration:none;white-space:nowrap}
+  .hero{position:relative;overflow:hidden;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:radial-gradient(55% 70% at 50% 35%,rgba(90,216,255,.20),transparent 68%),radial-gradient(40% 60% at 18% 70%,rgba(242,196,109,.12),transparent 70%),radial-gradient(40% 60% at 82% 70%,rgba(167,123,255,.12),transparent 70%),linear-gradient(180deg,#07101f,#050912 75%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:18px 18px;opacity:.05;pointer-events:none;mask-image:radial-gradient(ellipse at 50% 40%,black 30%,transparent 75%)}
+  .hero > *{position:relative;z-index:1}
+  .hero .badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.04);font:600 7px 'Golos Text',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c3cee6}
+  .hero .badge i{width:4px;height:4px;transform:rotate(45deg);background:#f2c46d}
+  .hero h2{margin:0;font:800 16px/1.05 'Cinzel',Georgia,serif;letter-spacing:-.02em;color:#fbf6e8}
+  .hero h2 span{background:linear-gradient(#fff6d8 18%,#f2c46d 60%,#af743c 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .motto{font:400 11px/1.2 'Forum',Georgia,serif;color:#e6e0d2}
+  .hero .pitch{color:#bfc9dd;font:400 8px/1.4 'Golos Text',sans-serif;max-width:320px}
+  .hero .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:18px;padding:0 10px;border-radius:6px;font:600 8px 'Golos Text',sans-serif}
+  .btn-primary{background:linear-gradient(180deg,#f9df9e,#e4ae60);color:#251908}
+  .btn-ghost{border:1px solid rgba(255,255,255,.16);color:#e0e5f1;background:rgba(255,255,255,.03)}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat{padding:6px 8px;border:1px solid rgba(255,255,255,.10);border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));text-align:left}
+  .stat b{display:block;font:700 14px/1 'Cinzel',serif;color:#f7e9c6;margin-bottom:1px}
+  .stat .lbl{display:block;font:600 7px 'Golos Text',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8fa0bb}
+  .stat .sub{display:block;font-size:7px;color:#a8b5cc;margin-top:2px}
+  .stat.accent{border-color:rgba(242,196,109,.35);background:linear-gradient(180deg,rgba(242,196,109,.10),rgba(255,255,255,.02))}
+  .stat.accent b{color:#f3d599}
+  .cardgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;flex:1}
+  .cardgrid .cg{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 6px;display:flex;flex-direction:column;gap:2px}
+  .cardgrid .cg b{font-size:8px;color:#eef2fb}
+  .cardgrid .cg s{text-decoration:none;font-size:7px;color:var(--mut)}
+  .cardgrid .cg .ico{width:16px;height:16px;border-radius:4px;background:linear-gradient(135deg,rgba(90,216,255,.4),rgba(167,123,255,.35) 50%,rgba(242,196,109,.5));margin-bottom:2px}
+  .newsitem{display:flex;gap:6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .newsitem:last-child{border-bottom:0}
+  .newsitem .d{flex:0 0 22px;font-size:7px;color:var(--gold);font-weight:700}
+  .newsitem .t{flex:1;font-size:8px;color:#e4eaf7;font-weight:600;line-height:1.3}
+  .newsitem .t s{display:block;text-decoration:none;color:var(--mut);font-size:7px;margin-top:1px}
+  .realm{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 7px;display:flex;flex-direction:column;gap:3px}
+  .realm h4{margin:0;font:700 9px 'Cinzel',serif;color:#f3d599;letter-spacing:.04em}
+  .realm .r{display:flex;justify-content:space-between;gap:4px;font-size:7.5px;color:#c7d1e8;padding:1px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .realm .r:last-child{border-bottom:0}
+  .realm .r s{text-decoration:none;color:var(--mut);font-size:7px}
+  .ladder{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 6px}
+  .ladder .lr{display:flex;justify-content:space-between;gap:4px;font-size:7.5px;color:#c7d1e8;padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .ladder .lr:last-child{border-bottom:0}
+  .ladder .lr b{color:#f7e9c6;font-weight:700;min-width:12px}
+  .ladder .lr s{text-decoration:none;color:var(--mut);font-size:7px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 6px;display:flex;flex-direction:column;gap:2px}
+  .step .n{width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#f9df9e,#e4ae60);color:#251908;font:700 9px 'Cinzel',serif;display:grid;place-items:center;margin-bottom:2px}
+  .step b{font-size:8px;color:#eef2fb}
+  .step s{text-decoration:none;font-size:7px;color:var(--mut)}
+  .community{display:flex;gap:5px;flex-wrap:wrap}
+  .com{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:7.5px;color:#c7d1e8;display:flex;align-items:center;gap:4px}
+  .com b{color:var(--gold);font-weight:700}
+  .ft{margin-top:auto;display:flex;gap:8px;align-items:center;padding:4px 10px;border-top:1px solid var(--line);background:#070c17;font-size:7px;color:#6f7b96;flex:0 0 auto}
+  .chip{display:inline-block;padding:1px 5px;border-radius:3px;background:rgba(242,196,109,.16);color:var(--gold);font-size:7px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .chip.cy{background:rgba(90,216,255,.14);color:var(--cy)}
+  .chip.pv{background:rgba(167,123,255,.16);color:var(--pv)}
+
+  @media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)};h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <p class="k">Дизайн</p>
+  <h1>10 вариантов главной — WoW Prime (в цветах WoW JP)</h1>
+  <p>Клон wow-prime.ru: герой, два мира, новости, ладдер, кодекс, путь в игру, сообщество. Палитра WoW JP: фон #050914/#070b15, золото #f2c46d/#f3d599, голубой #5ad8ff, фиолетовый #a77bff. Десять разных подач. Выберите номер.</p>
+</div>
+
+<div class="grid">
+
+  <!-- 1 -->
+  <section class="card">
+    <div class="shot v1">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span>Магазин</span><span class="sp"></span><span>Вход</span><span>Регистрация</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="mn"><span>Новости</span><span>Реалмы</span><span>Кодекс</span><span>Сообщество</span></span><span class="sp"></span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="hero">
+          <div class="badge"><i></i>World of Warcraft · Эпоха Скверны</div>
+          <h2>WoW <span>Prime</span></h2>
+          <div class="motto">Два мира. Один аккаунт.</div>
+          <div class="pitch">Классы и таланты Легиона, охотник на демонов и ключи Mythic+. Crazy Fun 110 уровень · T10, Hardmode с 1 уровня.</div>
+          <div class="actions"><span class="btn btn-primary">Начать играть</span><span class="btn btn-ghost">Сравнить миры ↓</span></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>17</b><span class="lbl">Crazy Fun</span><span class="sub">В игре</span></div>
+          <div class="stat accent"><b>66</b><span class="lbl">Игроков</span><span class="sub">Всего</span></div>
+          <div class="stat"><b>49</b><span class="lbl">Hardmode</span><span class="sub">В игре</span></div>
+        </div>
+        <div class="sec-h"><b>Возможности</b><i></i><s>Все →</s></div>
+        <div class="cardgrid">
+          <div class="cg"><div class="ico"></div><b>Классы Легиона</b><s>Специализации и таланты</s></div>
+          <div class="cg"><div class="ico"></div><b>Mythic+ и ранги</b><s>D — SSS</s></div>
+          <div class="cg"><div class="ico"></div><b>Земельный кадастр</b><s>Фермы и таверны</s></div>
+          <div class="cg"><div class="ico"></div><b>Примерочная</b><s>Доспехи в 3D</s></div>
+        </div>
+        <div class="sec-h"><b>Хроники Prime</b><i></i><s>Все →</s></div>
+        <div class="newsitem"><span class="d">24.12</span><span class="t">HARDMODE: исправлен перк «Восстанавливающий щит»<s>Новости · 24.12.2026</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">HARDMODE: ступени Титана больше не слетают<s>Новости · 23.12.2026</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">CRAZY: вышел «Легион» — Расколотые острова<s>Новости · 23.12.2026</s></span></div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>Discord</span><span>Telegram</span><span>Форум</span></div>
+    </div>
+    <div class="note"><b>1</b><span>Классика<small>Герой, статистика, возможности, хроники. Как wow-prime, в цветах WoW JP.</small></span></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card">
+    <div class="shot v2">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span>Магазин</span><span class="sp"></span><span>Вход</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="sp"></span><span class="chip">66 в игре</span><span class="cta-solid">Играть</span></div>
+      <div class="body">
+        <div class="hero" style="padding:6px 10px;gap:3px">
+          <div class="badge"><i></i>Эпоха Скверны</div>
+          <h2 style="font-size:14px">WoW <span>Prime</span></h2>
+          <div class="motto" style="font-size:10px">Два мира. Один аккаунт.</div>
+        </div>
+        <div class="sec-h"><b>Два мира. Один аккаунт.</b><i></i><s>Сравнить →</s></div>
+        <div class="row">
+          <div class="realm">
+            <h4>CRAZY FUN</h4>
+            <div class="r"><span>Старт</span><s>110 уровень · T10</s></div>
+            <div class="r"><span>Квесты</span><s>Облегчённые</s></div>
+            <div class="r"><span>Система</span><s>Mythic+, ранги</s></div>
+            <div class="r"><span>В игре</span><s>17</s></div>
+          </div>
+          <div class="realm">
+            <h4>HARDMODE</h4>
+            <div class="r"><span>Старт</span><s>С 1 уровня</s></div>
+            <div class="r"><span>Квесты</span><s>Свой баланс</s></div>
+            <div class="r"><span>Система</span><s>400 перков</s></div>
+            <div class="r"><span>В игре</span><s>49</s></div>
+          </div>
+        </div>
+        <div class="sec-h"><b>Хроники Prime</b><i></i><s>Все →</s></div>
+        <div class="newsitem"><span class="d">24.12</span><span class="t">HARDMODE: исправлен перк «Восстанавливающий щит»<s>Новости</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">CRAZY: вышел «Легион»<s>Новости</s></span></div>
+        <div class="sec-h"><b>Сообщество</b><i></i></div>
+        <div class="community">
+          <span class="com"><b>Discord</b> игроки</span>
+          <span class="com"><b>Telegram</b> анонсы</span>
+          <span class="com"><b>VK</b> гайды</span>
+          <span class="com"><b>Форум</b> баги</span>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>RU</span><span>EN</span></div>
+    </div>
+    <div class="note"><b>2</b><span>Два мира<small>Герой компактно, сравнение реалмов, новости, сообщество.</small></span></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card">
+    <div class="shot v3">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span class="sp"></span><span>Вход</span><span>Регистрация</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="mn"><span>Новости</span><span>Реалмы</span><span>Кодекс</span><span>Сообщество</span></span><span class="sp"></span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="hero" style="padding:6px 10px;gap:3px">
+          <div class="badge"><i></i>Эпоха Скверны</div>
+          <h2 style="font-size:14px">WoW <span>Prime</span></h2>
+          <div class="motto" style="font-size:10px">Два мира. Один аккаунт.</div>
+          <div class="actions"><span class="btn btn-primary">Начать играть</span><span class="btn btn-ghost">Сравнить миры ↓</span></div>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+          <div class="stat accent"><b>17</b><span class="lbl">Crazy Fun</span><span class="sub">В игре</span></div>
+          <div class="stat"><b>49</b><span class="lbl">Hardmode</span><span class="sub">В игре</span></div>
+        </div>
+        <div class="sec-h"><b>Ранги до SSS</b><i></i><s>Ладдер →</s></div>
+        <div class="ladder">
+          <div class="lr"><b>1</b><span>Sinapsis · Паладин</span><s>SSS · +275</s></div>
+          <div class="lr"><b>2</b><span>Бустерок · Паладин</span><s>SSS · +254</s></div>
+          <div class="lr"><b>3</b><span>Нескофе · Паладин</span><s>SS · +273</s></div>
+          <div class="lr"><b>4</b><span>Козя · Воин</span><s>SS · +273</s></div>
+          <div class="lr"><b>5</b><span>Клубника · Паладин</span><s>SS · +191</s></div>
+        </div>
+        <div class="sec-h"><b>Хроники Prime</b><i></i><s>Все →</s></div>
+        <div class="newsitem"><span class="d">24.12</span><span class="t">HARDMODE: исправлен перк «Восстанавливающий щит»<s>Новости</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">CRAZY: вышел «Легион»<s>Новости</s></span></div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>Discord</span><span>Форум</span></div>
+    </div>
+    <div class="note"><b>3</b><span>Ладдер в центре<small>Герой, статистика, топ-5 ладдера, новости.</small></span></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card">
+    <div class="shot v4">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span>Магазин</span><span class="sp"></span><span>Поиск</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="mn"><span>Новости</span><span>Реалмы</span><span>Кодекс</span><span>Ладдер</span><span>Сообщество</span></span><span class="sp"></span><span class="cta-solid">Играть</span></div>
+      <div class="body">
+        <div class="sec-h"><b>Хроники Prime</b><i></i><s>Все →</s></div>
+        <div class="newsitem"><span class="d">24.12</span><span class="t">HARDMODE: исправлен перк «Восстанавливающий щит»<s>Щит, наложенный поверх ещё действующего, теперь тоже получает прибавку. Новости · 24.12.2026</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">HARDMODE: ступени Титана больше не слетают<s>Новости · 23.12.2026</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">CRAZY: вышел «Легион» — Расколотые острова<s>Новости · 23.12.2026</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">HARDMODE: 13 новых классовых перков<s>Новости · 23.12.2026</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">HARDMODE: старые подземелья снова сильны<s>Новости · 23.12.2026</s></span></div>
+        <div class="row" style="flex:0 0 38%">
+          <div class="realm">
+            <h4>CRAZY FUN</h4>
+            <div class="r"><span>В игре</span><s>17</s></div>
+            <div class="r"><span>Старт</span><s>110 · T10</s></div>
+          </div>
+          <div class="realm">
+            <h4>HARDMODE</h4>
+            <div class="r"><span>В игре</span><s>49</s></div>
+            <div class="r"><span>Старт</span><s>С 1 уровня</s></div>
+          </div>
+        </div>
+        <div class="hero" style="padding:4px 8px;gap:2px;flex:0 0 auto">
+          <h2 style="font-size:12px">WoW <span>Prime</span></h2>
+          <div class="actions" style="gap:4px"><span class="btn btn-primary" style="font-size:7px">Играть</span><span class="btn btn-ghost" style="font-size:7px">Реалмы</span></div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>Discord</span><span>Telegram</span></div>
+    </div>
+    <div class="note"><b>4</b><span>Новости крупно<small>Лента новостей с подзаголовками, реалмы и герой внизу.</small></span></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card">
+    <div class="shot v5">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span class="sp"></span><span>Вход</span><span>Регистрация</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="sp"></span><span class="chip pv">Эпоха Скверны</span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="hero" style="padding:6px 10px;gap:3px">
+          <div class="badge"><i></i>Эпоха Скверны</div>
+          <h2 style="font-size:14px">WoW <span>Prime</span></h2>
+          <div class="motto" style="font-size:10px">Два мира. Один аккаунт.</div>
+          <div class="pitch" style="font-size:7.5px">Классы и таланты Легиона, охотник на демонов и ключи Mythic+.</div>
+        </div>
+        <div class="sec-h"><b>Кодекс Prime</b><i></i><s>Все →</s></div>
+        <div class="steps">
+          <div class="step"><div class="n">1</div><b>Кадастр</b><s>Фермы, шахты, таверны</s></div>
+          <div class="step"><div class="n">2</div><b>Свадьбы</b><s>Церемонии в игре</s></div>
+          <div class="step"><div class="n">3</div><b>Ладдер</b><s>Ранги D — SSS</s></div>
+          <div class="step"><div class="n">4</div><b>База знаний</b><s>Гайды и статьи</s></div>
+          <div class="step"><div class="n">5</div><b>Голоса</b><s>MMOTOP рулетка</s></div>
+          <div class="step"><div class="n">6</div><b>Путь Прайма</b><s>Награды за верность</s></div>
+        </div>
+        <div class="sec-h"><b>Возможности</b><i></i></div>
+        <div class="cardgrid">
+          <div class="cg"><div class="ico"></div><b>Классы Легиона</b><s>Специализации</s></div>
+          <div class="cg"><div class="ico"></div><b>Mythic+</b><s>Ключи и ранги</s></div>
+          <div class="cg"><div class="ico"></div><b>Земельный кадастр</b><s>Фермы, шахты</s></div>
+          <div class="cg"><div class="ico"></div><b>Примерочная</b><s>Доспехи в 3D</s></div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>Discord</span><span>Telegram</span><span>VK</span><span>Форум</span></div>
+    </div>
+    <div class="note"><b>5</b><span>Кодекс Prime<small>Герой, кодекс 6 карточек, возможности.</small></span></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card">
+    <div class="shot v6">
+      <div class="tb" style="height:14px;font-size:7px"><span>☰ Меню</span><span class="sp"></span><span>WoW-Prime</span><span class="sp"></span><span>🔍</span></div>
+      <div class="body" style="flex-direction:column;gap:4px;padding-top:4px">
+        <div class="hero" style="padding:5px 8px;gap:2px">
+          <div class="badge" style="font-size:6.5px"><i></i>Эпоха Скверны</div>
+          <h2 style="font-size:12px">WoW <span>Prime</span></h2>
+          <div class="motto" style="font-size:9px">Два мира. Один аккаунт.</div>
+          <div class="actions" style="gap:4px"><span class="btn btn-primary" style="font-size:7px">Играть</span></div>
+        </div>
+        <div class="stats" style="grid-template-columns:repeat(3,1fr);gap:4px">
+          <div class="stat" style="padding:4px 5px"><b style="font-size:11px">17</b><span class="lbl" style="font-size:6px">Crazy</span></div>
+          <div class="stat accent" style="padding:4px 5px"><b style="font-size:11px">66</b><span class="lbl" style="font-size:6px">Игроков</span></div>
+          <div class="stat" style="padding:4px 5px"><b style="font-size:11px">49</b><span class="lbl" style="font-size:6px">Hardmode</span></div>
+        </div>
+        <div class="sec-h"><b>Хроники</b><i></i><s>Все →</s></div>
+        <div class="newsitem"><span class="d">24.12</span><span class="t">HARDMODE: исправлен перк щита<s>Новости</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">CRAZY: вышел «Легион»<s>Новости</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t">HARDMODE: 13 новых перков<s>Новости</s></span></div>
+        <div class="sec-h"><b>Реалмы</b><i></i></div>
+        <div class="row" style="flex:0 0 auto;gap:4px">
+          <div class="realm" style="padding:4px 5px"><h4 style="font-size:8px">CRAZY</h4><div class="r" style="font-size:7px"><span>В игре</span><s>17</s></div></div>
+          <div class="realm" style="padding:4px 5px"><h4 style="font-size:8px">HARDMODE</h4><div class="r" style="font-size:7px"><span>В игре</span><s>49</s></div></div>
+        </div>
+        <div class="sec-h"><b>Сообщество</b><i></i></div>
+        <div class="community" style="gap:3px">
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>Discord</b></span>
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>Telegram</b></span>
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>VK</b></span>
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>Форум</b></span>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>Меню</span></div>
+    </div>
+    <div class="note"><b>6</b><span>Мобильная лента<small>Бургер сверху, герой, статистика, новости, реалмы, сообщество.</small></span></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card">
+    <div class="shot v7">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span>Магазин</span><span class="sp"></span><span>Вход</span><span>Регистрация</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="mn"><span>Новости</span><span>Реалмы</span><span>Кодекс</span><span>Сообщество</span></span><span class="sp"></span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="row">
+          <div class="main" style="flex:0 0 62%">
+            <div class="hero" style="padding:5px 8px;gap:2px">
+              <div class="badge" style="font-size:6.5px"><i></i>Эпоха Скверны</div>
+              <h2 style="font-size:12px">WoW <span>Prime</span></h2>
+              <div class="motto" style="font-size:9px">Два мира. Один аккаунт.</div>
+              <div class="actions" style="gap:4px"><span class="btn btn-primary" style="font-size:7px">Играть</span><span class="btn btn-ghost" style="font-size:7px">Реалмы</span></div>
+            </div>
+            <div class="stats" style="grid-template-columns:repeat(2,1fr);gap:4px">
+              <div class="stat" style="padding:4px 5px"><b style="font-size:11px">17</b><span class="lbl" style="font-size:6px">Crazy</span></div>
+              <div class="stat" style="padding:4px 5px"><b style="font-size:11px">49</b><span class="lbl" style="font-size:6px">Hardmode</span></div>
+            </div>
+            <div class="sec-h"><b>Возможности</b><i></i></div>
+            <div class="cardgrid" style="grid-template-columns:repeat(2,1fr);gap:4px">
+              <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Классы Легиона</b><s style="font-size:6.5px">Специализации</s></div>
+              <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Mythic+</b><s style="font-size:6.5px">Ранги D—SSS</s></div>
+              <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Кадастр</b><s style="font-size:6.5px">Фермы, шахты</s></div>
+              <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Примерочная</b><s style="font-size:6.5px">Доспехи в 3D</s></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="realm">
+              <h4>CRAZY FUN</h4>
+              <div class="r"><span>Старт</span><s>110 · T10</s></div>
+              <div class="r"><span>В игре</span><s>17</s></div>
+            </div>
+            <div class="realm">
+              <h4>HARDMODE</h4>
+              <div class="r"><span>Старт</span><s>С 1 уровня</s></div>
+              <div class="r"><span>В игре</span><s>49</s></div>
+            </div>
+            <div class="sec-h" style="margin-top:2px"><b>Хроники</b><i></i><s>Все →</s></div>
+            <div class="newsitem" style="padding:2px 0"><span class="d">24.12</span><span class="t" style="font-size:7.5px">HARDMODE: перк щита<s>Новости</s></span></div>
+            <div class="newsitem" style="padding:2px 0"><span class="d">23.12</span><span class="t" style="font-size:7.5px">CRAZY: вышел «Легион»<s>Новости</s></span></div>
+            <div class="newsitem" style="padding:2px 0"><span class="d">23.12</span><span class="t" style="font-size:7.5px">HARDMODE: 13 перков<s>Новости</s></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>Discord</span><span>Telegram</span><span>Форум</span></div>
+    </div>
+    <div class="note"><b>7</b><span>Герой и реалмы<small>Герой и возможности слева, реалмы и новости справа.</small></span></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="card">
+    <div class="shot v8">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span class="sp"></span><span>Вход</span><span>Регистрация</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="sp"></span><span class="chip">66 в игре</span><span class="cta-solid">Играть</span></div>
+      <div class="body">
+        <div class="hero" style="padding:5px 8px;gap:2px">
+          <div class="badge" style="font-size:6.5px"><i></i>Эпоха Скверны</div>
+          <h2 style="font-size:12px">WoW <span>Prime</span></h2>
+          <div class="motto" style="font-size:9px">Два мира. Один аккаунт.</div>
+        </div>
+        <div class="sec-h"><b>Кодекс Prime</b><i></i><s>Все →</s></div>
+        <div class="cardgrid" style="grid-template-columns:repeat(3,1fr);gap:4px">
+          <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Кадастр</b><s style="font-size:6.5px">Фермы</s></div>
+          <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Свадьбы</b><s style="font-size:6.5px">Церемонии</s></div>
+          <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Ладдер</b><s style="font-size:6.5px">Ранги</s></div>
+          <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">База знаний</b><s style="font-size:6.5px">Гайды</s></div>
+          <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Голоса</b><s style="font-size:6.5px">MMOTOP</s></div>
+          <div class="cg" style="padding:4px 5px"><div class="ico" style="width:12px;height:12px"></div><b style="font-size:7.5px">Путь Прайма</b><s style="font-size:6.5px">Награды</s></div>
+        </div>
+        <div class="sec-h"><b>Хроники Prime</b><i></i><s>Все →</s></div>
+        <div class="newsitem"><span class="d">24.12</span><span class="t" style="font-size:8px">HARDMODE: исправлен перк щита<s>Новости</s></span></div>
+        <div class="newsitem"><span class="d">23.12</span><span class="t" style="font-size:8px">CRAZY: вышел «Легион»<s>Новости</s></span></div>
+        <div class="sec-h"><b>Реалмы</b><i></i></div>
+        <div class="row" style="flex:0 0 auto;gap:4px">
+          <div class="realm" style="padding:4px 5px;flex:1"><h4 style="font-size:8px">CRAZY FUN</h4><div class="r" style="font-size:7px"><span>В игре</span><s>17</s></div></div>
+          <div class="realm" style="padding:4px 5px;flex:1"><h4 style="font-size:8px">HARDMODE</h4><div class="r" style="font-size:7px"><span>В игре</span><s>49</s></div></div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>Discord</span><span>Форум</span></div>
+    </div>
+    <div class="note"><b>8</b><span>Кодекс и новости<small>Кодекс 3×2, хроники, реалмы внизу.</small></span></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="card">
+    <div class="shot v9">
+      <div class="tb"><span>Новости</span><span>Ладдер</span><span>Кадастр</span><span>Магазин</span><span class="sp"></span><span>Поиск</span></div>
+      <div class="hd"><span class="lg">WoW-<b>Prime</b></span><span class="mn"><span>Новости</span><span>Реалмы</span><span>Кодекс</span><span>Ладдер</span><span>Сообщество</span></span><span class="sp"></span><span class="cta-solid">Играть</span></div>
+      <div class="body">
+        <div class="hero" style="padding:5px 8px;gap:2px">
+          <div class="badge" style="font-size:6.5px"><i></i>Эпоха Скверны</div>
+          <h2 style="font-size:12px">WoW <span>Prime</span></h2>
+          <div class="motto" style="font-size:9px">Два мира. Один аккаунт.</div>
+        </div>
+        <div class="row">
+          <div class="main">
+            <div class="sec-h"><b>Хроники Prime</b><i></i><s>Все →</s></div>
+            <div class="newsitem"><span class="d">24.12</span><span class="t" style="font-size:8px">HARDMODE: исправлен перк щита<s>Новости</s></span></div>
+            <div class="newsitem"><span class="d">23.12</span><span class="t" style="font-size:8px">HARDMODE: ступени Титана<s>Новости</s></span></div>
+            <div class="newsitem"><span class="d">23.12</span><span class="t" style="font-size:8px">CRAZY: вышел «Легион»<s>Новости</s></span></div>
+            <div class="newsitem"><span class="d">23.12</span><span class="t" style="font-size:8px">HARDMODE: 13 перков<s>Новости</s></span></div>
+          </div>
+          <div class="side">
+            <div class="realm">
+              <h4>CRAZY FUN</h4>
+              <div class="r"><span>В игре</span><s>17</s></div>
+              <div class="r"><span>Старт</span><s>110 · T10</s></div>
+            </div>
+            <div class="realm">
+              <h4>HARDMODE</h4>
+              <div class="r"><span>В игре</span><s>49</s></div>
+              <div class="r"><span>Старт</span><s>С 1 уровня</s></div>
+            </div>
+            <div class="sec-h" style="margin-top:2px"><b>Ладдер</b><i></i><s>Все →</s></div>
+            <div class="ladder" style="padding:4px 5px">
+              <div class="lr" style="font-size:7px;padding:1px 0"><b>1</b><span>Sinapsis</span><s>SSS</s></div>
+              <div class="lr" style="font-size:7px;padding:1px 0"><b>2</b><span>Бустерок</span><s>SSS</s></div>
+              <div class="lr" style="font-size:7px;padding:1px 0"><b>3</b><span>Нескофе</span><s>SS</s></div>
+            </div>
+          </div>
+        </div>
+        <div class="sec-h"><b>Сообщество</b><i></i></div>
+        <div class="community" style="gap:4px">
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>Discord</b></span>
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>Telegram</b></span>
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>VK</b></span>
+          <span class="com" style="font-size:7px;padding:3px 5px"><b>Форум</b></span>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-Prime</span><span class="sp"></span><span>RU</span><span>EN</span></div>
+    </div>
+    <div class="note"><b>9</b><span>Плотный портал<small>Герой, новости и реалмы с ладдером, сообщество.</small></span></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="card">
+    <div class="shot v10" style="background:radial-gradient(120% 100% at 50% 0%,rgba(90,216,255,.15),transparent 60%),linear-gradient(180deg,#06101c,#040810)">
+      <div class="tb" style="background:rgba(6,16,30,.7);border-bottom:1px solid rgba(90,216,255,.3)"><span style="color:#9fd8ea">Новости</span><span style="color:#9fd8ea">Ладдер</span><span style="color:#9fd8ea">Кадастр</span><span class="sp"></span><span style="color:#7fe3ff">Вход</span></div>
+      <div class="hd" style="background:rgba(6,16,30,.7);border-bottom:1px solid rgba(90,216,255,.25)">
+        <span class="lg" style="color:#7fe3ff">WoW-<b style="background:linear-gradient(#eafaff,#7fe3ff,#1d6fa0);-webkit-background-clip:text;background-clip:text;color:transparent">Prime</b></span>
+        <span class="mn" style="color:#9fd8ea"><span>Новости</span><span>Реалмы</span><span>Кодекс</span><span>Сообщество</span></span>
+        <span class="sp"></span>
+        <span class="cta" style="border-color:rgba(127,227,255,.5);color:#7fe3ff;background:rgba(127,227,255,.1)">Играть</span>
+      </div>
+      <div class="body">
+        <div class="hero" style="background:radial-gradient(55% 70% at 50% 35%,rgba(90,216,255,.20),transparent 68%),radial-gradient(40% 60% at 18% 70%,rgba(242,196,109,.12),transparent 70%),radial-gradient(40% 60% at 82% 70%,rgba(167,123,255,.12),transparent 70%),linear-gradient(180deg,#07101f,#050912 75%)">
+          <div class="badge" style="border-color:rgba(127,227,255,.3);color:#9fd8ea"><i style="background:#7fe3ff"></i>Эпоха Скверны</div>
+          <h2 style="color:#eafaff;text-shadow:0 0 18px rgba(90,216,255,.4)">WoW <span style="background:linear-gradient(#eafaff,#7fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent">Prime</span></h2>
+          <div class="motto" style="color:#bfe3ff">Два мира. Один аккаунт.</div>
+          <div class="actions" style="gap:4px"><span class="btn" style="background:#7fe3ff;color:#05101a;font-weight:700">Играть</span><span class="btn" style="border-color:rgba(127,227,255,.4);color:#7fe3ff;background:rgba(127,227,255,.08)">Реалмы</span></div>
+        </div>
+        <div class="stats" style="gap:4px">
+          <div class="stat" style="border-color:rgba(90,216,255,.25);background:rgba(6,16,30,.7)"><b style="color:#7fe3ff">17</b><span class="lbl" style="color:#9fd8ea">Crazy</span></div>
+          <div class="stat" style="border-color:rgba(90,216,255,.25);background:rgba(6,16,30,.7)"><b style="color:#7fe3ff">66</b><span class="lbl" style="color:#9fd8ea">Игроков</span></div>
+          <div class="stat" style="border-color:rgba(90,216,255,.25);background:rgba(6,16,30,.7)"><b style="color:#7fe3ff">49</b><span class="lbl" style="color:#9fd8ea">Hardmode</span></div>
+        </div>
+        <div class="sec-h"><b style="color:#eafaff">Хроники Prime</b><i style="background:rgba(127,227,255,.2)"></i><s style="color:#7fe3ff">Все →</s></div>
+        <div class="newsitem"><span class="d" style="color:#7fe3ff">24.12</span><span class="t" style="color:#dfe6f5">HARDMODE: исправлен перк щита<s style="color:#8fa0bb">Новости</s></span></div>
+        <div class="newsitem"><span class="d" style="color:#7fe3ff">23.12</span><span class="t" style="color:#dfe6f5">CRAZY: вышел «Легион»<s style="color:#8fa0bb">Новости</s></span></div>
+        <div class="newsitem"><span class="d" style="color:#7fe3ff">23.12</span><span class="t" style="color:#dfe6f5">HARDMODE: 13 перков<s style="color:#8fa0bb">Новости</s></span></div>
+        <div class="sec-h"><b style="color:#eafaff">Сообщество</b><i style="background:rgba(127,227,255,.2)"></i></div>
+        <div class="community" style="gap:4px">
+          <span class="com" style="border-color:rgba(90,216,255,.25);background:rgba(6,16,30,.7);color:#9fd8ea"><b style="color:#7fe3ff">Discord</b></span>
+          <span class="com" style="border-color:rgba(90,216,255,.25);background:rgba(6,16,30,.7);color:#9fd8ea"><b style="color:#7fe3ff">Telegram</b></span>
+          <span class="com" style="border-color:rgba(90,216,255,.25);background:rgba(6,16,30,.7);color:#9fd8ea"><b style="color:#7fe3ff">VK</b></span>
+          <span class="com" style="border-color:rgba(90,216,255,.25);background:rgba(6,16,30,.7);color:#9fd8ea"><b style="color:#7fe3ff">Форум</b></span>
+        </div>
+      </div>
+      <div class="ft" style="background:rgba(4,10,20,.8)"><span>© WoW-Prime</span><span class="sp"></span><span>RU</span><span>EN</span></div>
+    </div>
+    <div class="note"><b>10</b><span>Неоновый<small>Холодный голубой свет и свечение. Контрастный вариант.</small></span></div>
+  </section>
+
+</div>
+
+</body>
+</html>

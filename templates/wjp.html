@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 вариантов главной — WoW JP (wjp.clan.su)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Forum&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#05080f;color:#eef1f7;font:15px/1.5 'Golos Text',system-ui,sans-serif;padding:36px 16px 80px}
+  .head{max-width:1240px;margin:0 auto 28px}
+  .head .k{margin:0 0 6px;font:700 11px 'Golos Text',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3d599}
+  h1{margin:0 0 8px;font:400 38px/1.12 'Forum',serif;color:#fbf5e7}
+  .head p{margin:0;max-width:760px;color:#a9b5cb;font-size:14px}
+  .grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+  .card{border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;background:#0a1020}
+  .note{display:flex;gap:12px;align-items:baseline;padding:11px 16px;border-top:1px solid rgba(255,255,255,.1)}
+  .note b{font:800 22px 'Golos Text',sans-serif;color:rgba(243,213,153,.5);min-width:32px}
+  .note span{font:600 14px 'Golos Text',sans-serif}
+  .note small{display:block;color:#7c8aa5;font-size:12.5px;font-weight:400}
+
+  .shot{
+    --gold:#f2c46d;--cy:#5ad8ff;--panel:#0c1424;--line:rgba(255,255,255,.09);
+    --txt:#e8ecf6;--mut:#8f9bc4;
+    min-height:390px;display:flex;flex-direction:column;overflow:hidden;
+    background:#070b15;color:var(--txt);font:10px/1.35 'Golos Text',sans-serif;
+  }
+  .shot *{box-sizing:border-box;min-width:0;min-height:0}
+  .tb{display:flex;align-items:center;gap:8px;height:18px;padding:0 10px;flex:0 0 auto;background:#080d19;border-bottom:1px solid var(--line);font-size:7.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#93a0bd}
+  .hd{display:flex;align-items:center;gap:8px;padding:6px 10px;flex:0 0 auto;background:#0a1020;border-bottom:1px solid var(--line)}
+  .lg{font:700 14px 'Cinzel',serif;color:var(--gold);letter-spacing:.03em;white-space:nowrap}
+  .lg i{font-style:normal;color:#fff}
+  .mn{display:flex;gap:7px;font-size:8px;color:#bcc7e0;white-space:nowrap}
+  .sp{flex:1}
+  .cta{padding:2px 7px;border-radius:3px;background:var(--gold);color:#0a1020;font-weight:700;font-size:7.5px;white-space:nowrap}
+  .ghost{padding:2px 7px;border-radius:3px;border:1px solid rgba(242,196,109,.5);color:var(--gold);font-size:7.5px;font-weight:600;white-space:nowrap}
+  .body{display:flex;gap:6px;padding:6px 8px;flex:1;min-height:0}
+  .side{flex:0 0 26%;display:flex;flex-direction:column;gap:5px}
+  .main{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+  .right{flex:0 0 24%;display:flex;flex-direction:column;gap:5px}
+  .sec-h{display:flex;align-items:baseline;gap:6px;margin:0 0 4px}
+  .sec-h b{font:700 10px 'Cinzel',serif;color:#fff;letter-spacing:.02em;white-space:nowrap}
+  .sec-h i{flex:1;height:1px;background:var(--line)}
+  .sec-h s{font-size:7.5px;color:var(--gold);text-decoration:none;white-space:nowrap}
+  .sb{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:5px 6px}
+  .sb h4{margin:0 0 3px;font:700 8px 'Golos Text',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .sr{display:flex;justify-content:space-between;gap:5px;padding:2px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:7.5px;color:#c7d1e8}
+  .sr:last-child{border-bottom:0}
+  .sr s{text-decoration:none;color:var(--mut);font-size:7px}
+  .menuitem{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:3px;font-size:8px;color:#c7d1e8}
+  .menuitem.on{background:rgba(242,196,109,.12);color:var(--gold);font-weight:700}
+  .menuitem .dot{width:4px;height:4px;border-radius:50%;background:var(--mut);flex:0 0 4px}
+  .menuitem.on .dot{background:var(--gold)}
+  .cat{display:flex;align-items:center;gap:5px;padding:2px 4px;font-size:8px;color:#c7d1e8}
+  .cat b{width:14px;height:14px;border-radius:3px;background:radial-gradient(100% 100% at 25% 0%,rgba(90,216,255,.35),transparent 60%),linear-gradient(150deg,#1b2c4c,#0a1120);flex:0 0 14px}
+  .newsitem{display:flex;gap:7px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .newsitem:last-child{border-bottom:0}
+  .newsitem .pic{flex:0 0 34px;height:26px;border-radius:3px;background:radial-gradient(100% 100% at 25% 0%,rgba(90,216,255,.35),transparent 60%),linear-gradient(150deg,#1b2c4c,#0a1120)}
+  .newsitem .t{flex:1;font-size:8.5px;color:#e4eaf7;font-weight:600;line-height:1.3}
+  .newsitem .t s{display:block;text-decoration:none;color:var(--mut);font-size:7px;margin-top:1px}
+  .newsitem .m{font-size:7px;color:var(--mut);white-space:nowrap}
+  .thread{display:flex;gap:6px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .thread:last-child{border-bottom:0}
+  .thread .av{flex:0 0 22px;height:22px;border-radius:3px;background:radial-gradient(100% 100% at 30% 0%,rgba(242,196,109,.4),transparent 60%),linear-gradient(150deg,#1b2c4c,#0a1120)}
+  .thread .t{flex:1;font-size:8px;color:#e4eaf7;font-weight:600;line-height:1.3}
+  .thread .t s{display:block;text-decoration:none;color:var(--mut);font-size:7px;margin-top:1px}
+  .banner{background:linear-gradient(90deg,rgba(242,196,109,.12),rgba(90,216,255,.08));border:1px solid var(--line);border-radius:5px;padding:5px 7px;display:flex;align-items:center;gap:6px;font-size:8px;color:#d3dbee}
+  .banner b{color:var(--gold);font-weight:700}
+  .ft{margin-top:auto;display:flex;gap:8px;align-items:center;padding:4px 10px;border-top:1px solid var(--line);background:#070c17;font-size:7px;color:#6f7b96;flex:0 0 auto}
+  .chip{display:inline-block;padding:1px 5px;border-radius:3px;background:rgba(242,196,109,.16);color:var(--gold);font-size:7px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .chip.cy{background:rgba(90,216,255,.14);color:var(--cy)}
+
+  @media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)};h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <p class="k">Дизайн</p>
+  <h1>10 вариантов главной — WoW JP (wjp.clan.su)</h1>
+  <p>Портал в стиле wjp.clan.su: левое меню, категории, «Что на форуме?», лента новостей, баннер сервера. Десять разных подач. Выберите номер.</p>
+</div>
+
+<div class="grid">
+
+  <!-- 1 -->
+  <section class="card">
+    <div class="shot v1">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>uCoz</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="mn"><span>Форум</span><span>Статьи</span><span>Аддоны</span></span><span class="sp"></span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="side">
+          <div class="sb">
+            <h4>Меню</h4>
+            <div class="menuitem on"><span class="dot"></span>Форум</div>
+            <div class="menuitem"><span class="dot"></span>Лента форума</div>
+            <div class="menuitem"><span class="dot"></span>Статьи</div>
+            <div class="menuitem"><span class="dot"></span>Картинки</div>
+            <div class="menuitem"><span class="dot"></span>Legion</div>
+            <div class="menuitem"><span class="dot"></span>Аддоны</div>
+            <div class="menuitem"><span class="dot"></span>Видео</div>
+          </div>
+          <div class="sb">
+            <h4>Полезное</h4>
+            <div class="menuitem"><span class="dot"></span>Патчи WoW</div>
+            <div class="menuitem"><span class="dot"></span>Скачать WoW</div>
+            <div class="menuitem"><span class="dot"></span>Магазин чести</div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="banner"><b>WoW Circle</b> · TBC · wowcircle.net</div>
+          <div class="sec-h"><b>Категории</b><i></i><s>Все →</s></div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:3px">
+            <div class="cat"><b></b>Легион</div>
+            <div class="cat"><b></b>Аддоны</div>
+            <div class="cat"><b></b>Игровые события</div>
+            <div class="cat"><b></b>Заработок в WoW</div>
+            <div class="cat"><b></b>Новичкам</div>
+            <div class="cat"><b></b>Макросы</div>
+          </div>
+          <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">ПОЛУГАЙД по прокачке 1-120<s>Системы · 08.06.2020</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Гильдия Blue Shoe одолела Фиракка<s>PvE · 16.11.2023</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Microsoft купила Activision Blizzard<s>Новости · 18.01.2022</s></span></div>
+        </div>
+        <div class="right">
+          <div class="sb">
+            <h4>Что на форуме?</h4>
+            <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE :: Wotlk 3.3.5a<s>MurderCore · 341221</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW 255LVL<s>PhaseShift · 341223</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">Andarius • реализация контента<s>Malek1992 · 311264</s></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Контакты</span><span>Правила</span></div>
+    </div>
+    <div class="note"><b>1</b><span>Классика uCoz<small>Левое меню, центр с категориями и новостями, правый блок «Что на форуме?».</small></span></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card">
+    <div class="shot v2">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>Вход</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="sp"></span><span class="chip">8,6 млн персонажей</span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="side">
+          <div class="sb">
+            <h4>Меню</h4>
+            <div class="menuitem on"><span class="dot"></span>Форум</div>
+            <div class="menuitem"><span class="dot"></span>Статьи</div>
+            <div class="menuitem"><span class="dot"></span>Аддоны</div>
+            <div class="menuitem"><span class="dot"></span>Видео</div>
+            <div class="menuitem"><span class="dot"></span>Картинки</div>
+          </div>
+          <div class="sb">
+            <h4>Категории</h4>
+            <div class="cat"><b></b>Легион</div>
+            <div class="cat"><b></b>Аддоны</div>
+            <div class="cat"><b></b>Игровые события</div>
+            <div class="cat"><b></b>Новичкам</div>
+            <div class="cat"><b></b>Макросы</div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="banner"><b>WoW Circle</b> · TBC</div>
+          <div class="sec-h"><b>Что на форуме?</b><i></i><s>Все →</s></div>
+          <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE :: Wotlk 3.3.5a<s>MurderCore · 341221</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW 255LVL<s>PhaseShift · 341223</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t">Andarius • реализация контента<s>Malek1992 · 311264</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t">BattleWorld.PRO x125<s>PhaseShift · 312561</s></span></div>
+          <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">ПОЛУГАЙД по прокачке 1-120<s>Системы · 08.06.2020</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Гильдия Blue Shoe одолела Фиракка<s>PvE · 16.11.2023</s></span></div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Гайды</span></div>
+    </div>
+    <div class="note"><b>2</b><span>Форум в центре<small>Слева меню и категории, в центре лента форума и новости.</small></span></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card">
+    <div class="shot v3">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>Патчи WoW</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="sp"></span><span class="ghost">Резерв имён</span><span class="cta">Играть</span></div>
+      <div class="body" style="flex-direction:column;gap:5px">
+        <div class="banner"><b>WoW Circle</b> · TBC · wowcircle.net/go/tbcwowjp</div>
+        <div style="display:flex;gap:6px;flex:1;min-height:0">
+          <div class="side" style="flex:0 0 24%">
+            <div class="sb"><h4>Меню</h4>
+              <div class="menuitem on"><span class="dot"></span>Форум</div>
+              <div class="menuitem"><span class="dot"></span>Статьи</div>
+              <div class="menuitem"><span class="dot"></span>Аддоны</div>
+            </div>
+          </div>
+          <div class="main">
+            <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:4px;flex:1">
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="flex:0 0 40px;height:40px;width:100%"></span><span class="t">ПОЛУГАЙД по прокачке 1-120<s>Системы · 08.06.2020</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="flex:0 0 40px;height:40px;width:100%"></span><span class="t">Blue Shoe одолела Фиракка<s>PvE · 16.11.2023</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="flex:0 0 40px;height:40px;width:100%"></span><span class="t">Microsoft купила Activision<s>Новости · 18.01.2022</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="flex:0 0 40px;height:40px;width:100%"></span><span class="t">Камень возвращения в 10.2<s>Новости · 23.10.2023</s></span></div>
+            </div>
+          </div>
+          <div class="right">
+            <div class="sb"><h4>Категории</h4>
+              <div class="cat"><b></b>Легион</div>
+              <div class="cat"><b></b>Аддоны</div>
+              <div class="cat"><b></b>Игровые события</div>
+              <div class="cat"><b></b>Заработок в WoW</div>
+              <div class="cat"><b></b>Новичкам</div>
+              <div class="cat"><b></b>Макросы</div>
+              <div class="cat"><b></b>Достижения</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Гайды</span></div>
+    </div>
+    <div class="note"><b>3</b><span>Новости карточками<small>Баннер сверху, новости сеткой 2×2, сайдбар с категориями.</small></span></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card">
+    <div class="shot v4">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>Поиск</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="mn"><span>Форум</span><span>Статьи</span><span>Аддоны</span><span>Видео</span></span><span class="sp"></span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="side" style="flex:0 0 22%">
+          <div class="sb"><h4>Меню</h4>
+            <div class="menuitem on"><span class="dot"></span>Форум</div>
+            <div class="menuitem"><span class="dot"></span>Статьи</div>
+            <div class="menuitem"><span class="dot"></span>Аддоны</div>
+            <div class="menuitem"><span class="dot"></span>Видео</div>
+            <div class="menuitem"><span class="dot"></span>Картинки</div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">ПОЛУГАЙД по прокачке 1-120<s>Системы · 08.06.2020 · 12890 просмотров</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Гильдия Blue Shoe одолела Фиракка<s>PvE · 16.11.2023 · 3776 просмотров</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Microsoft купила Activision Blizzard<s>Новости · 18.01.2022 · 6654 просмотров</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Камень возвращения в обновлении 10.2<s>Новости · 23.10.2023 · 3948 просмотров</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Баланс классов и полёты в Shadowlands<s>Классы · 21.11.2020 · 17094 просмотров</s></span></div>
+        </div>
+        <div class="right">
+          <div class="sb"><h4>Категории</h4>
+            <div class="cat"><b></b>Легион</div>
+            <div class="cat"><b></b>Аддоны</div>
+            <div class="cat"><b></b>Игровые события</div>
+            <div class="cat"><b></b>Заработок в WoW</div>
+            <div class="cat"><b></b>Новичкам</div>
+            <div class="cat"><b></b>Макросы</div>
+            <div class="cat"><b></b>Достижения</div>
+          </div>
+          <div class="sb"><h4>Что на форуме?</h4>
+            <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE<s>MurderCore</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW 255LVL<s>PhaseShift</s></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Контакты</span><span>Правила</span><span>Реклама</span></div>
+    </div>
+    <div class="note"><b>4</b><span>Лента с метриками<small>Новости с просмотрами, сайдбар с категориями и форумом.</small></span></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card">
+    <div class="shot v5">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>Магазин чести</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="sp"></span><span class="chip">9 классов</span><span class="cta">Играть</span></div>
+      <div class="body" style="flex-direction:column;gap:5px">
+        <div class="banner"><b>WoW Circle</b> · TBC · Бесплатная игра</div>
+        <div style="display:flex;gap:6px;flex:1;min-height:0">
+          <div class="side" style="flex:0 0 26%">
+            <div class="sb"><h4>Категории</h4>
+              <div class="cat"><b></b>Легион</div>
+              <div class="cat"><b></b>Аддоны</div>
+              <div class="cat"><b></b>Игровые события</div>
+              <div class="cat"><b></b>Заработок в WoW</div>
+              <div class="cat"><b></b>Новичкам</div>
+              <div class="cat"><b></b>Макросы</div>
+              <div class="cat"><b></b>Достижения</div>
+              <div class="cat"><b></b>Ещё 3 категорий</div>
+            </div>
+          </div>
+          <div class="main">
+            <div class="sec-h"><b>Что на форуме?</b><i></i><s>Все →</s></div>
+            <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE :: Wotlk 3.3.5a<s>MurderCore · 341221</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW 255LVL<s>PhaseShift · 341223</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">Andarius • реализация контента<s>Malek1992 · 311264</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">BattleWorld.PRO x125<s>PhaseShift · 312561</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">WOSERGAME.NET 3.3.5 : X5<s>Malek1992 · 312542</s></span></div>
+          </div>
+          <div class="right">
+            <div class="sb"><h4>Меню</h4>
+              <div class="menuitem on"><span class="dot"></span>Форум</div>
+              <div class="menuitem"><span class="dot"></span>Статьи</div>
+              <div class="menuitem"><span class="dot"></span>Аддоны</div>
+              <div class="menuitem"><span class="dot"></span>Видео</div>
+            </div>
+            <div class="sb"><h4>Полезное</h4>
+              <div class="menuitem"><span class="dot"></span>Патчи WoW</div>
+              <div class="menuitem"><span class="dot"></span>Скачать WoW</div>
+              <div class="menuitem"><span class="dot"></span>Команда WoWJP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Гайды</span></div>
+    </div>
+    <div class="note"><b>5</b><span>Форум в центре<small>Категории слева, лента форума в центре, меню справа.</small></span></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="card">
+    <div class="shot v6">
+      <div class="tb" style="height:14px;font-size:7px"><span>☰ Меню</span><span class="sp"></span><span>WoW-JP</span><span class="sp"></span><span>🔍</span></div>
+      <div class="body" style="flex-direction:column;gap:5px;padding-top:4px">
+        <div class="banner"><b>WoW Circle</b> · TBC</div>
+        <div class="sec-h"><b>Категории</b><i></i><s>Все →</s></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">
+          <div class="cat"><b></b>Легион</div>
+          <div class="cat"><b></b>Аддоны</div>
+          <div class="cat"><b></b>События</div>
+          <div class="cat"><b></b>Новичкам</div>
+          <div class="cat"><b></b>Макросы</div>
+          <div class="cat"><b></b>Достижения</div>
+        </div>
+        <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+        <div class="newsitem"><span class="pic"></span><span class="t">ПОЛУГАЙД по прокачке 1-120<s>Системы · 08.06.2020</s></span></div>
+        <div class="newsitem"><span class="pic"></span><span class="t">Blue Shoe одолела Фиракка<s>PvE · 16.11.2023</s></span></div>
+        <div class="newsitem"><span class="pic"></span><span class="t">Microsoft купила Activision<s>Новости · 18.01.2022</s></span></div>
+        <div class="sec-h"><b>Что на форуме?</b><i></i><s>Все →</s></div>
+        <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE :: Wotlk 3.3.5a<s>MurderCore</s></span></div>
+        <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW 255LVL<s>PhaseShift</s></span></div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Меню</span></div>
+    </div>
+    <div class="note"><b>6</b><span>Мобильная лента<small>Бургер сверху, категории и новости одной колонкой.</small></span></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="card">
+    <div class="shot v7">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>uCoz</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="mn"><span>Форум</span><span>Статьи</span><span>Аддоны</span><span>Видео</span><span>Картинки</span></span><span class="sp"></span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="main" style="flex:0 0 62%">
+          <div class="sec-h"><b>Категории</b><i></i><s>Все →</s></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;flex:1">
+            <div class="cat" style="flex-direction:column;align-items:center;padding:6px 4px;text-align:center"><b style="width:20px;height:20px"></b>Легион</div>
+            <div class="cat" style="flex-direction:column;align-items:center;padding:6px 4px;text-align:center"><b style="width:20px;height:20px"></b>Аддоны</div>
+            <div class="cat" style="flex-direction:column;align-items:center;padding:6px 4px;text-align:center"><b style="width:20px;height:20px"></b>События</div>
+            <div class="cat" style="flex-direction:column;align-items:center;padding:6px 4px;text-align:center"><b style="width:20px;height:20px"></b>Новичкам</div>
+            <div class="cat" style="flex-direction:column;align-items:center;padding:6px 4px;text-align:center"><b style="width:20px;height:20px"></b>Макросы</div>
+            <div class="cat" style="flex-direction:column;align-items:center;padding:6px 4px;text-align:center"><b style="width:20px;height:20px"></b>Достижения</div>
+          </div>
+          <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">ПОЛУГАЙД по прокачке 1-120<s>Системы · 08.06.2020</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Blue Shoe одолела Фиракка<s>PvE · 16.11.2023</s></span></div>
+        </div>
+        <div class="side">
+          <div class="banner"><b>WoW Circle</b> · TBC</div>
+          <div class="sb"><h4>Что на форуме?</h4>
+            <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE<s>MurderCore</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW 255LVL<s>PhaseShift</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">Andarius<s>Malek1992</s></span></div>
+            <div class="thread"><span class="av"></span><span class="t">BattleWorld.PRO<s>PhaseShift</s></span></div>
+          </div>
+          <div class="sb"><h4>Полезное</h4>
+            <div class="menuitem"><span class="dot"></span>Патчи WoW</div>
+            <div class="menuitem"><span class="dot"></span>Скачать WoW</div>
+            <div class="menuitem"><span class="dot"></span>Магазин чести</div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Контакты</span><span>Правила</span></div>
+    </div>
+    <div class="note"><b>7</b><span>Категории крупно<small>Категории карточками в центре, форум и полезное справа.</small></span></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="card">
+    <div class="shot v8">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>uCoz</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="sp"></span><span class="ghost">Резерв имён</span><span class="cta">Играть</span></div>
+      <div class="body">
+        <div class="side" style="flex:0 0 26%">
+          <div class="sb"><h4>Меню</h4>
+            <div class="menuitem on"><span class="dot"></span>Форум</div>
+            <div class="menuitem"><span class="dot"></span>Лента форума</div>
+            <div class="menuitem"><span class="dot"></span>Статьи</div>
+            <div class="menuitem"><span class="dot"></span>Картинки</div>
+            <div class="menuitem"><span class="dot"></span>Legion</div>
+            <div class="menuitem"><span class="dot"></span>Аддоны</div>
+          </div>
+          <div class="sb"><h4>Полезное</h4>
+            <div class="menuitem"><span class="dot"></span>Патчи WoW</div>
+            <div class="menuitem"><span class="dot"></span>Скачать WoW</div>
+            <div class="menuitem"><span class="dot"></span>Магазин чести</div>
+            <div class="menuitem"><span class="dot"></span>Команда WoWJP</div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="banner"><b>WoW Circle</b> · TBC · wowcircle.net</div>
+          <div class="sec-h"><b>Что на форуме?</b><i></i><s>Все →</s></div>
+          <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE :: Wotlk 3.3.5a<s>MurderCore · 341221 · 12 ответов</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW 255LVL<s>PhaseShift · 341223 · 8 ответов</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t">Andarius • реализация контента<s>Malek1992 · 311264 · 5 ответов</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t">BattleWorld.PRO x125<s>PhaseShift · 312561 · 3 ответа</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t">WOSERGAME.NET 3.3.5 : X5<s>Malek1992 · 312542 · 2 ответа</s></span></div>
+          <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">ПОЛУГАЙД по прокачке 1-120<s>Системы · 08.06.2020</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t">Blue Shoe одолела Фиракка<s>PvE · 16.11.2023</s></span></div>
+        </div>
+        <div class="right">
+          <div class="sb"><h4>Категории</h4>
+            <div class="cat"><b></b>Легион</div>
+            <div class="cat"><b></b>Аддоны</div>
+            <div class="cat"><b></b>Игровые события</div>
+            <div class="cat"><b></b>Заработок в WoW</div>
+            <div class="cat"><b></b>Новичкам</div>
+            <div class="cat"><b></b>Макросы</div>
+            <div class="cat"><b></b>Достижения</div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Контакты</span><span>Правила</span><span>Реклама</span></div>
+    </div>
+    <div class="note"><b>8</b><span>Форум и категории<small>Форум в центре с ответами, категории справа, новости внизу.</small></span></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="card">
+    <div class="shot v9">
+      <div class="tb"><span>Форум</span><span>Статьи</span><span>Картинки</span><span class="sp"></span><span>Поиск</span></div>
+      <div class="hd"><span class="lg">WoW<i>-JP</i></span><span class="mn"><span>Форум</span><span>Статьи</span><span>Аддоны</span><span>Видео</span><span>Картинки</span></span><span class="sp"></span><span class="cta">Играть</span></div>
+      <div class="body" style="flex-direction:column;gap:5px">
+        <div class="banner"><b>WoW Circle</b> · TBC · wowcircle.net/go/tbcwowjp</div>
+        <div style="display:flex;gap:6px;flex:1;min-height:0">
+          <div class="main">
+            <div class="sec-h"><b>Новости</b><i></i><s>Все →</s></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;flex:1">
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="width:100%;height:32px;flex:0 0 32px"></span><span class="t">ПОЛУГАЙД 1-120<s>Системы</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="width:100%;height:32px;flex:0 0 32px"></span><span class="t">Blue Shoe Фиракк<s>PvE</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="width:100%;height:32px;flex:0 0 32px"></span><span class="t">Microsoft Activision<s>Новости</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="width:100%;height:32px;flex:0 0 32px"></span><span class="t">Камень возвращения<s>Новости</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="width:100%;height:32px;flex:0 0 32px"></span><span class="t">Баланс классов<s>Классы</s></span></div>
+              <div class="newsitem" style="flex-direction:column;gap:2px"><span class="pic" style="width:100%;height:32px;flex:0 0 32px"></span><span class="t">Башня Магов<s>Новости</s></span></div>
+            </div>
+          </div>
+          <div class="side" style="flex:0 0 28%">
+            <div class="sb"><h4>Категории</h4>
+              <div class="cat"><b></b>Легион</div>
+              <div class="cat"><b></b>Аддоны</div>
+              <div class="cat"><b></b>Игровые события</div>
+              <div class="cat"><b></b>Новичкам</div>
+              <div class="cat"><b></b>Макросы</div>
+            </div>
+            <div class="sb"><h4>Что на форуме?</h4>
+              <div class="thread"><span class="av"></span><span class="t">BY-WOW.ONLINE<s>MurderCore</s></span></div>
+              <div class="thread"><span class="av"></span><span class="t">VELTRON-WOW<s>PhaseShift</s></span></div>
+              <div class="thread"><span class="av"></span><span class="t">Andarius<s>Malek1992</s></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft"><span>© WoW-JP</span><span class="sp"></span><span>Гайды</span><span>Калькулятор</span></div>
+    </div>
+    <div class="note"><b>9</b><span>Плотный портал<small>Сетка 3×2 новостей, сайдбар с категориями и форумом.</small></span></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="card">
+    <div class="shot v10" style="background:radial-gradient(120% 100% at 50% 0%,rgba(90,216,255,.15),transparent 60%),linear-gradient(180deg,#06101c,#040810)">
+      <div class="tb" style="background:rgba(6,16,30,.7);border-bottom:1px solid rgba(90,216,255,.3)"><span style="color:#9fd8ea">Форум</span><span style="color:#9fd8ea">Статьи</span><span style="color:#9fd8ea">Картинки</span><span class="sp"></span><span style="color:#7fe3ff">uCoz</span></div>
+      <div class="hd" style="background:rgba(6,16,30,.7);border-bottom:1px solid rgba(90,216,255,.25)">
+        <span class="lg" style="color:#7fe3ff">WoW<i style="color:#eafaff">-JP</i></span>
+        <span class="mn" style="color:#9fd8ea"><span>Форум</span><span>Статьи</span><span>Аддоны</span><span>Видео</span></span>
+        <span class="sp"></span>
+        <span class="cta" style="background:#7fe3ff;color:#05101a">Играть</span>
+      </div>
+      <div class="body">
+        <div class="side" style="flex:0 0 26%">
+          <div class="sb" style="background:rgba(6,16,30,.7);border-color:rgba(90,216,255,.25)">
+            <h4 style="color:#7fe3ff">Меню</h4>
+            <div class="menuitem on" style="color:#7fe3ff"><span class="dot" style="background:#7fe3ff"></span>Форум</div>
+            <div class="menuitem" style="color:#9fd8ea"><span class="dot"></span>Статьи</div>
+            <div class="menuitem" style="color:#9fd8ea"><span class="dot"></span>Аддоны</div>
+            <div class="menuitem" style="color:#9fd8ea"><span class="dot"></span>Видео</div>
+          </div>
+          <div class="sb" style="background:rgba(6,16,30,.7);border-color:rgba(90,216,255,.25)">
+            <h4 style="color:#7fe3ff">Категории</h4>
+            <div class="cat" style="color:#9fd8ea"><b></b>Легион</div>
+            <div class="cat" style="color:#9fd8ea"><b></b>Аддоны</div>
+            <div class="cat" style="color:#9fd8ea"><b></b>События</div>
+            <div class="cat" style="color:#9fd8ea"><b></b>Новичкам</div>
+            <div class="cat" style="color:#9fd8ea"><b></b>Макросы</div>
+          </div>
+        </div>
+        <div class="main">
+          <div class="banner" style="background:rgba(6,16,30,.7);border-color:rgba(90,216,255,.25);color:#9fd8ea"><b style="color:#7fe3ff">WoW Circle</b> · TBC</div>
+          <div class="sec-h"><b style="color:#eafaff">Новости</b><i style="background:rgba(127,227,255,.2)"></i><s style="color:#7fe3ff">Все →</s></div>
+          <div class="newsitem"><span class="pic"></span><span class="t" style="color:#dfe6f5">ПОЛУГАЙД по прокачке 1-120<s style="color:#8fa0bb">Системы · 08.06.2020</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t" style="color:#dfe6f5">Blue Shoe одолела Фиракка<s style="color:#8fa0bb">PvE · 16.11.2023</s></span></div>
+          <div class="newsitem"><span class="pic"></span><span class="t" style="color:#dfe6f5">Microsoft купила Activision<s style="color:#8fa0bb">Новости · 18.01.2022</s></span></div>
+          <div class="sec-h"><b style="color:#eafaff">Что на форуме?</b><i style="background:rgba(127,227,255,.2)"></i><s style="color:#7fe3ff">Все →</s></div>
+          <div class="thread"><span class="av"></span><span class="t" style="color:#dfe6f5">BY-WOW.ONLINE :: Wotlk 3.3.5a<s style="color:#8fa0bb">MurderCore</s></span></div>
+          <div class="thread"><span class="av"></span><span class="t" style="color:#dfe6f5">VELTRON-WOW 255LVL<s style="color:#8fa0bb">PhaseShift</s></span></div>
+        </div>
+        <div class="right">
+          <div class="sb" style="background:rgba(6,16,30,.7);border-color:rgba(90,216,255,.25)">
+            <h4 style="color:#7fe3ff">Полезное</h4>
+            <div class="menuitem" style="color:#9fd8ea"><span class="dot"></span>Патчи WoW</div>
+            <div class="menuitem" style="color:#9fd8ea"><span class="dot"></span>Скачать WoW</div>
+            <div class="menuitem" style="color:#9fd8ea"><span class="dot"></span>Магазин чести</div>
+            <div class="menuitem" style="color:#9fd8ea"><span class="dot"></span>Команда WoWJP</div>
+          </div>
+        </div>
+      </div>
+      <div class="ft" style="background:rgba(4,10,20,.8)"><span>© WoW-JP</span><span class="sp"></span><span>Контакты</span><span>Правила</span></div>
+    </div>
+    <div class="note"><b>10</b><span>Неоновый<small>Холодный голубой свет и свечение. Контрастный вариант.</small></span></div>
+  </section>
+
+</div>
+
+</body>
+</html>
