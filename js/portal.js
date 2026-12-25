@@ -363,6 +363,8 @@
     const empty = $('#newsEmpty');
     const params = new URLSearchParams(location.search);
     const wanted = params.get('cat');
+    const query = params.get('q');
+    if (search && query) search.value = query;
     let activeFilter = wanted && filters.some((b) => b.getAttribute('data-filter') === wanted) ? wanted : 'all';
     filters.forEach((b) => b.classList.toggle('is-on', b.getAttribute('data-filter') === activeFilter));
 
