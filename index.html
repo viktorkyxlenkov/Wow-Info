@@ -9,7 +9,7 @@
 body{font-family:system-ui,sans-serif;background:#080e1a;color:#f4efe4;line-height:1.6}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{padding:12px 0;border-bottom:1px solid #1a2a4a}
+header{padding:0;border-bottom:1px solid #1a2a4a}.pv-bar{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:26px}.pv-brand{font-weight:700;color:#f3d599}.pv-links{display:flex;align-items:center;gap:24px;height:100%}.pv-links a{opacity:.85}.pv-tools{display:flex;align-items:center;gap:24px}.pv-user{border-left:1px solid #2a3a5a;padding-left:22px;opacity:.85}
 .nav{display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:700}
 .links a{margin:0 8px;opacity:.8}
@@ -26,7 +26,7 @@ footer{padding:24px;text-align:center;opacity:.6}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><span class="logo">WoW-Info</span><nav class="links"><a href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a><a href="#">Магазин</a></nav></div></header>
+<header class="nav"><div class="pv-bar"><a class="pv-brand" href="index.html">WoW-Info</a><nav class="pv-links" aria-label="Разделы"><a href="news.html" aria-current="page">Новости</a><a href="#">Мир</a><a href="ladder.html">Ладдер</a><a href="shop.html">Магазин</a><a href="#">Сообщество</a></nav><div class="pv-tools"><a class="pv-user" href="#">Кабинет</a></div></div></header>
 <main>
 <section class="ph"><div class="wrap"><p>Новости</p><h1>Хроники Prime</h1><p>Обновления и исправления, новые системы, ивенты и анонсы обоих миров.</p></div></section>
 <section><div class="wrap">
