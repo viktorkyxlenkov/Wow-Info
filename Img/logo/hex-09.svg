@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Hex W 9">
+  <defs>
+    
+    <filter id="g9">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="120" height="120" fill="#0f172a" rx="12"/>
+  <polygon points="60,8 108,34 108,86 60,112 12,86 12,34" fill="none" stroke="#94a3b8" stroke-width="3" filter="url(#g9)"/>
+  <!-- sword behind -->
+  <g opacity="0.4" filter="url(#g9)">
+    <rect x="58" y="18" width="4" height="62" fill="#e2e8f0" rx="2"/>
+    <rect x="46" y="74" width="28" height="4" fill="#e2e8f0" rx="2"/>
+    <rect x="57" y="78" width="6" height="16" fill="#e2e8f0" rx="2"/>
+  </g>
+  <text x="60" y="78" text-anchor="middle" font-family="'Cinzel','Georgia',serif" font-size="58" font-weight="800" fill="#e2e8f0" filter="url(#g9)">W</text>
+</svg>

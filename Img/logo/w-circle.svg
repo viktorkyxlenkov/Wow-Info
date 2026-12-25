@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Distressed gold W emblem">
+  <defs>
+    <filter id="rough">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="#0b1111"/>
+  <g filter="url(#rough)" fill="none" stroke="#d49d42" stroke-width="6" stroke-linecap="round">
+    <circle cx="200" cy="200" r="150" stroke-dasharray="40 8 60 10 30 6 50 12"/>
+  </g>
+  <text x="200" y="260" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-size="200" font-weight="700" fill="#d49d42" filter="url(#rough)">W</text>
+</svg>

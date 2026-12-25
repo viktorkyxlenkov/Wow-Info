@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 90" width="728" height="90" role="img" aria-label="WoW-Info">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="50%" stop-color="#1a1030"/>
+      <stop offset="100%" stop-color="#0a0e1a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="728" height="90" fill="url(#bg)"/>
+  <!-- decorative lines -->
+  <line x1="0" y1="4" x2="728" y2="4" stroke="#f59e0b" stroke-width="2" opacity="0.6"/>
+  <line x1="0" y1="86" x2="728" y2="86" stroke="#f59e0b" stroke-width="2" opacity="0.6"/>
+  <!-- left emblem -->
+  <g transform="translate(40,15)">
+    <polygon points="30,0 60,15 60,45 30,60 0,45 0,15" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <text x="30" y="38" text-anchor="middle" font-family="serif" font-size="22" font-weight="800" fill="#f59e0b">W</text>
+  </g>
+  <!-- main text -->
+  <text x="370" y="58" text-anchor="middle" font-family="'Cinzel','Georgia',serif" font-size="46" font-weight="800" letter-spacing="3" fill="url(#gold)" filter="url(#glow)">WoW-Info</text>
+  <text x="370" y="78" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" letter-spacing="5" fill="#67e8f9" filter="url(#glow)">WORLD OF WARCRAFT PORTAL</text>
+</svg>

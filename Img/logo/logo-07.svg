@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="WoW-Info 7">
+  <defs>
+    <linearGradient id="g7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="s7" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <filter id="glow7" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow7" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <rect width="640" height="160" fill="#1a120a" rx="16"/>
+  <g filter="url(#shadow7)">
+    <text x="320" y="105" text-anchor="middle" font-family="'Cinzel','Georgia',serif" font-size="72" font-weight="800" letter-spacing="2" fill="url(#g7)" filter="url(#glow7)">WoW-Info</text>
+  </g>
+  <text x="320" y="135" text-anchor="middle" font-family="'Golos Text',sans-serif" font-size="16" font-weight="600" letter-spacing="6" fill="url(#s7)" filter="url(#glow7)">WORLD OF WARCRAFT PORTAL</text>
+</svg>

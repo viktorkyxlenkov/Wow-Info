@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-label="WoW-Info">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <rect width="640" height="160" fill="#060914" rx="16"/>
+  <g filter="url(#shadow)">
+    <text x="320" y="105" text-anchor="middle" font-family="'Cinzel','Georgia',serif" font-size="72" font-weight="800" letter-spacing="2" fill="url(#gold)" filter="url(#glow)">WoW-Info</text>
+  </g>
+  <text x="320" y="135" text-anchor="middle" font-family="'Golos Text',sans-serif" font-size="16" font-weight="600" letter-spacing="6" fill="url(#cyan)" filter="url(#glow)">WORLD OF WARCRAFT PORTAL</text>
+</svg>
