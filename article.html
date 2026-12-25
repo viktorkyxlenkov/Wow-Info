@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Статья — WoW-Info</title>
+<meta name="description" content="Новости и анонсы сервера WoW-Info.">
+<meta name="theme-color" content="#070c18">
+<link rel="icon" type="image/svg+xml" href="Img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Forum&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Scss/portal.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="nav-link" href="news.html" aria-current="page">Новости</a>
+      <div class="pv-drop">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Мир</button>
+        <div class="drop-menu" hidden>
+          <a href="world.html">Мир WoW-Info<small>О проекте и реалмах</small></a>
+          <a href="index.html#realms">Сравнить реалмы</a>
+          <a href="world.html#crazy">CRAZY FUN</a>
+          <a href="world.html#hardmode">HARDMODE</a>
+          <a href="index.html#codex">Кодекс</a>
+          <a href="start.html">С чего начать</a>
+        </div>
+      </div>
+      <a class="nav-link" href="index.html#realms">Реалмы</a>
+    </div>
+    <a class="brand" href="index.html" aria-label="WoW-Info — на главную">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><use href="Img/icons.svg#i-emblem"></use></svg>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="ladder.html">Ладдер</a>
+      <a class="nav-link" href="shop.html">Магазин</a>
+      <div class="pv-drop align-right">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Общение</button>
+        <div class="drop-menu" hidden>
+          <a href="index.html#community">Сообщество</a>
+          <a href="faq.html">Вопросы и ответы</a>
+          <a href="start.html#faq">Помощь новичкам</a>
+        </div>
+      </div>
+      <div class="nav-tools">
+        <a class="pv-user" href="cabinet.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-user"></use></svg>Кабинет
+        </a>
+        <button class="icon-btn burger" type="button" data-menu-open aria-label="Открыть меню" aria-controls="mmenu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="Img/icons.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article class="article-wrap" id="article">
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a><span aria-hidden="true">›</span>
+        <a href="news.html">Новости</a><span aria-hidden="true">›</span>
+        <span>Статья</span>
+      </nav>
+
+      <div class="article-cover art scene-6" id="articleCover">
+        <svg class="art-glyph" viewBox="0 0 24 24" aria-hidden="true"><use id="articleGlyph" href="Img/icons.svg#i-flame"></use></svg>
+      </div>
+
+      <header class="article-head">
+        <div class="article-meta" id="articleMeta">
+          <span class="realm-lbl c-hard">HARDMODE</span><i>·</i><time>25.12.2026</time>
+        </div>
+        <h1 id="articleTitle">HARDMODE: пять новых подземелий открыты и уже в ключах</h1>
+        <p class="article-lead" id="articleLead">Пять подземелий из более поздних дополнений открыты и уже добавлены в Mythic-ключи.</p>
+      </header>
+
+      <div class="article-body" id="articleBody">
+        <p>Загружаем текст новости…</p>
+      </div>
+
+      <div class="article-foot">
+        <a class="btn-glass btn-md" id="articleBack" href="news.html">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><use href="Img/icons.svg#i-arrow-left"></use></svg>Все новости
+        </a>
+        <a class="gold" href="start.html">Начать играть</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="related">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <p class="eyebrow">Читайте также</p>
+          <h2 class="h2">Другие <em>новости</em></h2>
+        </div>
+        <a class="link-more" href="news.html">Все новости<svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-arrow"></use></svg></a>
+      </div>
+      <div class="related-grid" id="relatedGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" aria-hidden="true">
+      <span class="fm-word"><span class="fm-l">W</span><span class="fm-l">O</span><span class="fm-l">W</span></span>
+      <span class="fm-line"></span>
+      <span class="fm-word"><span class="fm-l">I</span><span class="fm-l">N</span><span class="fm-l">F</span><span class="fm-l">O</span></span>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col d-only">
+        <span class="lbl lbl-g">Сервер</span>
+        <p>Solo+ PvE на World of Warcraft 3.3.5a. Реалмы CRAZY FUN и HARDMODE.</p>
+      </div>
+      <nav class="foot-col" aria-label="Игра">
+        <span class="lbl lbl-g">Игра</span>
+        <a href="start.html">С чего начать</a>
+        <a href="world.html#crazy">CRAZY FUN</a>
+        <a href="world.html#hardmode">HARDMODE</a>
+        <a href="world.html">О мире</a>
+        <a href="index.html#codex">Кодекс</a>
+        <a href="news.html">Новости</a>
+      </nav>
+      <nav class="foot-col" aria-label="Прогресс">
+        <span class="lbl lbl-g">Прогресс</span>
+        <a href="ladder.html">Ладдер</a>
+        <a href="index.html#ranks">Ранги и зал славы</a>
+        <a href="shop.html">Магазин</a>
+        <a href="index.html#rewards">Награды за верность</a>
+        <a href="cabinet.html">Личный кабинет</a>
+      </nav>
+      <nav class="foot-col" aria-label="Сообщество">
+        <span class="lbl lbl-g">Сообщество</span>
+        <a href="index.html#community">Соцсети и чаты</a>
+        <a href="faq.html">Вопросы и ответы</a>
+        <a href="start.html#launcher">Лаунчер</a>
+        <a href="world.html#codex">Возможности мира</a>
+      </nav>
+      <nav class="foot-col" aria-label="Документы">
+        <span class="lbl lbl-g">Документы</span>
+        <a href="faq.html#rules">Правила сервера</a>
+        <a href="faq.html#rules">Правила общения</a>
+        <a href="faq.html#rules">Конфиденциальность</a>
+        <a href="faq.html">Поддержка</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WoW-Info · фанатский проект</span>
+      <span>World of Warcraft® и Blizzard Entertainment® — товарные знаки Blizzard Entertainment, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Быстрая навигация">
+  <a class="tab" href="index.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-portal"></use></svg>Главная
+  </a>
+  <a class="tab is-on" href="news.html" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-news"></use></svg>Новости
+  </a>
+  <a class="tab-play" href="start.html" aria-label="Начать играть">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-play"></use></svg>
+  </a>
+  <a class="tab" href="ladder.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-ladder"></use></svg>Ладдер
+  </a>
+  <button class="tab" type="button" data-menu-open aria-controls="mmenu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-menu"></use></svg>Ещё
+  </button>
+</nav>
+
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="mmenu-head">
+    <span class="mmenu-logo"><svg viewBox="0 0 120 96" aria-hidden="true"><use href="Img/icons.svg#i-emblem"></use></svg>WOW-INFO</span>
+    <button class="icon-btn" type="button" data-menu-close aria-label="Закрыть меню">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="Img/icons.svg#i-close"></use></svg>
+    </button>
+  </div>
+  <nav class="mmenu-body" aria-label="Меню">
+    <div class="tiles">
+      <a class="tile" href="news.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-news"></use></svg>Новости</a>
+      <a class="tile" href="world.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-world"></use></svg>Мир</a>
+      <a class="tile" href="ladder.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-ladder"></use></svg>Ладдер</a>
+      <a class="tile" href="shop.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-shop"></use></svg>Магазин</a>
+      <a class="tile" href="start.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-play"></use></svg>Как начать</a>
+      <a class="tile" href="faq.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-scroll"></use></svg>FAQ</a>
+      <a class="tile tile-wide" href="cabinet.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-user"></use></svg>Личный кабинет</a>
+    </div>
+    <div class="mmenu-group">
+      <span class="mmenu-label">Реалмы</span>
+      <a class="sub" href="index.html#realms">Сравнить реалмы</a>
+      <a class="sub" href="world.html#crazy">CRAZY FUN <small>110 уровень · T10</small></a>
+      <a class="sub" href="world.html#hardmode">HARDMODE <small>с 1 уровня · перки</small></a>
+    </div>
+    <div class="mmenu-group">
+      <span class="mmenu-label">Сообщество</span>
+      <a class="sub" href="index.html#community">Соцсети и чаты</a>
+      <a class="sub" href="faq.html">Вопросы и ответы</a>
+      <a class="sub" href="start.html#launcher">Лаунчер</a>
+    </div>
+  </nav>
+  <div class="mmenu-foot">
+    <div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)">
+      <span><span style="color:var(--ok)">●</span> 66 в игре</span>
+      <span>CRAZY <b class="c-v-soft">24</b> · HARDMODE <b class="c-e">42</b></span>
+    </div>
+    <a class="gold btn-block" href="start.html">Начать играть</a>
+    <div class="mmenu-auth">
+      <a class="btn-glass btn-md" href="cabinet.html">Войти</a>
+      <a class="btn-glass btn-md" href="cabinet.html#register">Регистрация</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/news-data.js" defer></script>
+<script src="js/portal.js" defer></script>
+</body>
+</html>

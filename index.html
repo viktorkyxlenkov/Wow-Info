@@ -2,48 +2,825 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>WoW-Info — Новости</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#080e1a;color:#f4efe4;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{padding:0;border-bottom:1px solid #1a2a4a}.pv-bar{max-width:1180px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:26px}.pv-brand{font-weight:700;color:#f3d599}.pv-links{display:flex;align-items:center;gap:24px;height:100%}.pv-links a{opacity:.85}.pv-tools{display:flex;align-items:center;gap:24px}.pv-user{border-left:1px solid #2a3a5a;padding-left:22px;opacity:.85}
-.nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:700}
-.links a{margin:0 8px;opacity:.8}
-main section{padding:40px 0;border-bottom:1px solid #1a2a4a}
-.ph h1{font-size:40px;margin:8px 0}
-.toolbar{display:flex;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
-.filters button{margin-right:6px;padding:6px 12px;border:1px solid #1a2a4a;background:transparent;color:#f4efe4;cursor:pointer}
-.featured{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;border:1px solid #1a2a4a;border-radius:8px;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{padding:16px;border:1px solid #1a2a4a;border-radius:8px}
-.community{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer{padding:24px;text-align:center;opacity:.6}
-@media(max-width:768px){.featured,.grid{grid-template-columns:1fr}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WoW-Info — приватный сервер WoW 3.3.5a: бесконечная прокачка, solo PvE, Mythic+</title>
+<meta name="description" content="Играйте в World of Warcraft 3.3.5a соло на реалмах CRAZY FUN и HARDMODE. Старт на 110 уровне в героическом T10, бесконечная прокачка, ключи Mythic+ и ранги до SSS.">
+<meta name="theme-color" content="#070c18">
+<link rel="icon" type="image/svg+xml" href="Img/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Forum&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Scss/portal.css">
 </head>
 <body>
-<header class="nav"><div class="pv-bar"><a class="pv-brand" href="index.html">WoW-Info</a><nav class="pv-links" aria-label="Разделы"><a href="news.html" aria-current="page">Новости</a><a href="#">Мир</a><a href="ladder.html">Ладдер</a><a href="shop.html">Магазин</a><a href="#">Сообщество</a></nav><div class="pv-tools"><a class="pv-user" href="#">Кабинет</a></div></div></header>
+
+<!-- ============ ШАПКА ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="nav-link" href="news.html">Новости</a>
+      <div class="pv-drop">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Мир</button>
+        <div class="drop-menu" hidden>
+          <a href="world.html">Мир WoW-Info<small>О проекте и реалмах</small></a>
+          <a href="index.html#realms">Сравнить реалмы</a>
+          <a href="world.html#crazy">CRAZY FUN</a>
+          <a href="world.html#hardmode">HARDMODE</a>
+          <a href="index.html#codex">Кодекс</a>
+          <a href="start.html">С чего начать</a>
+        </div>
+      </div>
+      <a class="nav-link" href="index.html#realms">Реалмы</a>
+    </div>
+
+    <a class="brand" href="index.html" aria-label="WoW-Info — на главную">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><use href="Img/icons.svg#i-emblem"></use></svg>
+    </a>
+
+    <div class="nav-right">
+      <a class="nav-link" href="ladder.html">Ладдер</a>
+      <a class="nav-link" href="shop.html">Магазин</a>
+      <div class="pv-drop align-right">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Общение</button>
+        <div class="drop-menu" hidden>
+          <a href="index.html#community">Сообщество</a>
+          <a href="faq.html">Вопросы и ответы</a>
+          <a href="start.html#faq">Помощь новичкам</a>
+        </div>
+      </div>
+      <div class="nav-tools">
+        <a class="pv-user" href="cabinet.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-user"></use></svg>Кабинет
+        </a>
+        <button class="icon-btn burger" type="button" data-menu-open aria-label="Открыть меню" aria-controls="mmenu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="Img/icons.svg#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
 <main>
-<section class="ph"><div class="wrap"><p>Новости</p><h1>Хроники Prime</h1><p>Обновления и исправления, новые системы, ивенты и анонсы обоих миров.</p></div></section>
-<section><div class="wrap">
-<div class="toolbar">
-<div class="filters"><button>Все</button><button>CRAZY FUN</button><button>HARDMODE</button><button>Исправления</button></div>
-<input type="search" placeholder="Поиск по новостям">
-</div>
-<div class="featured"><div></div><div><h2>Заголовок статьи</h2><p>Текст анонса.</p><a href="#">Читать</a></div></div>
-<div class="grid">
-<div class="card"><h3>Новость 1</h3><p>Описание.</p></div>
-<div class="card"><h3>Новость 2</h3><p>Описание.</p></div>
-<div class="card"><h3>Новость 3</h3><p>Описание.</p></div>
-</div>
-<div style="text-align:center;margin-top:24px"><a href="#">Архив новостей</a></div>
-</div></section>
-<section><div class="wrap community"><div><h2>Новости первыми</h2><p>Анонсы выходят в Telegram и Discord раньше.</p></div><div><a href="#">Telegram</a> <a href="#">Discord</a></div></div></section>
+  <!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
+  <section class="gate" data-active-world="0">
+    <div class="gate-bg" aria-hidden="true"></div>
+
+    <svg class="gate-art" viewBox="0 0 760 700" aria-hidden="true">
+      <defs>
+        <radialGradient id="gaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#8a6bff" stop-opacity=".85"/>
+          <stop offset=".5" stop-color="#315fd8" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#315fd8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="gaBeast" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2033"/>
+          <stop offset=".55" stop-color="#170f1f"/>
+          <stop offset="1" stop-color="#07070e"/>
+        </linearGradient>
+        <linearGradient id="gaRim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffc27a"/>
+          <stop offset=".45" stop-color="#b54b3f"/>
+          <stop offset="1" stop-color="#4c1630"/>
+        </linearGradient>
+        <linearGradient id="gaFog" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#05080f" stop-opacity="0"/>
+          <stop offset="1" stop-color="#05080f" stop-opacity=".96"/>
+        </linearGradient>
+      </defs>
+      <ellipse class="glow-pulse" cx="400" cy="470" rx="330" ry="300" fill="url(#gaGlow)" opacity=".8"/>
+      <g transform="translate(400 592)" fill="none">
+        <ellipse rx="318" ry="78" stroke="#d9b878" stroke-opacity=".45" stroke-width="2"/>
+        <ellipse class="ring-dash" rx="286" ry="66" stroke="#8fb1ff" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="6 14"/>
+        <ellipse rx="236" ry="52" stroke="#b28cff" stroke-opacity=".55" stroke-width="1.5"/>
+        <ellipse rx="160" ry="34" fill="#2d58d8" fill-opacity=".22" stroke="#7fa6ff" stroke-opacity=".45"/>
+        <path d="M-318 0H318M0-78V78" stroke="#8fb1ff" stroke-opacity=".22"/>
+        <g fill="#ffd48a" opacity=".85">
+          <path d="M-286 0l8-8 8 8-8 8z"/>
+          <path d="M286 0l-8-8-8 8 8 8z"/>
+          <path d="M-160-34l6-6 6 6-6 6z"/>
+          <path d="M160 34l-6 6-6-6 6-6z"/>
+        </g>
+      </g>
+      <g fill="#070b16" stroke="#2c3654" stroke-width="1.5" opacity=".9">
+        <path d="M64 600V292l22-18 22 18v308z"/>
+        <path d="M82 274l12-14 12 14-12 10z"/>
+        <path d="M636 600V330l20-16 20 16v270z"/>
+        <path d="M656 314l10-12 10 12-10 9z"/>
+      </g>
+      <g class="beast">
+        <path d="M214 600C230 502 282 436 342 406C322 364 318 322 334 288C302 254 282 214 266 164C312 198 342 228 368 258C398 228 434 228 468 252C494 216 530 186 580 156C560 216 534 256 504 292C518 332 512 374 492 408C562 442 612 512 632 600Z" fill="url(#gaBeast)" stroke="url(#gaRim)" stroke-width="3"/>
+        <path d="M334 288C278 252 242 182 252 102C278 172 312 216 358 252" fill="url(#gaBeast)" stroke="url(#gaRim)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M468 252C504 192 544 142 594 102C574 168 534 232 494 288" fill="url(#gaBeast)" stroke="url(#gaRim)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M358 304l40 14-18 12z" fill="#ffd27a"/>
+        <path d="M472 304l-40 14 18 12z" fill="#ffd27a"/>
+        <path d="M402 362l-14 46 22 18-10 42M362 474l24-22M456 474l-26-18M312 520l18-34M528 520l-20-36" stroke="#ff9a4d" stroke-width="2.2" fill="none" opacity=".8" stroke-linecap="round"/>
+        <path d="M380 414l-34 16M432 414l34 16M390 450l-28 28M424 450l28 28" stroke="#8a4a3a" stroke-width="1.5" opacity=".7"/>
+        <path d="M242 540c-30-8-58-22-82-44M564 544c30-8 58-22 82-44" stroke="#e3b25f" stroke-width="2" stroke-dasharray="7 6" fill="none" opacity=".8"/>
+      </g>
+      <rect y="560" width="760" height="140" fill="url(#gaFog)"/>
+    </svg>
+
+    <div class="motes" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="intro">
+        <div class="edition">WORLD OF WARCRAFT<i></i><span>ЭПОХА СКВЕРНЫ</span></div>
+        <h1>WoW <span>Info</span></h1>
+        <div class="motto">Два мира. Один аккаунт.</div>
+
+        <div class="choices" role="group" aria-label="Выбор реалма">
+          <button type="button" data-world="0" aria-pressed="true">
+            <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-crazy"></use></svg>
+            <span>Crazy Fun<small>110 уровень · T10</small></span>
+          </button>
+          <button type="button" data-world="1" aria-pressed="false">
+            <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-hard"></use></svg>
+            <span>Hardmode<small>С 1 уровня · перки</small></span>
+          </button>
+        </div>
+
+        <div class="pitch" aria-live="polite">
+          <p data-pitch="0">Классы и таланты Легиона, охотник на демонов и ключи Mythic+. Начните в героическом T10 и доберитесь до ранга SSS.</p>
+          <p data-pitch="1" hidden>Начните с первого уровня. Собирайте перки, впитывайте экипировку, становитесь сильнее и проверяйте сборку в подземельях Mythic+.</p>
+        </div>
+
+        <div class="enter">
+          <a class="gold" href="start.html">Начать играть</a>
+          <a class="ghost-link" href="#realms">Сравнить реалмы ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПЕРЕПИСЬ ОНЛАЙНА ============ -->
+  <section class="census-strip" aria-label="Онлайн серверов">
+    <div class="wrap">
+      <div class="census" role="group" aria-label="Население и выбор реалма">
+        <button class="census-world" data-pick="0" type="button" aria-pressed="true">
+          <span class="cw-id">
+            <svg class="crest" viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-crazy"></use></svg>
+            <span class="world-name">Crazy Fun<small>110 уровень · T10</small></span>
+          </span>
+          <span class="world-count"><b data-bind="online.crazy">24</b><small>в игре</small></span>
+        </button>
+
+        <div class="census-core" data-mode="live">
+          <span class="census-cap">Онлайн</span>
+          <strong data-bind="online.total">66</strong>
+          <time class="census-time">обновлено сейчас</time>
+        </div>
+
+        <button class="census-world cw-hard" data-pick="1" type="button" aria-pressed="false">
+          <span class="cw-id">
+            <svg class="crest" viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-hard"></use></svg>
+            <span class="world-name">Hardmode<small>С 1 уровня · перки</small></span>
+          </span>
+          <span class="world-count"><b data-bind="online.hardmode">42</b><small>в игре</small></span>
+        </button>
+      </div>
+      <div class="census-note">
+        <span>Один аккаунт для обоих миров</span>
+        <span>Персонажи и прогресс хранятся отдельно</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ РЕЛИКВИИ ============ -->
+  <section class="prime-hub" aria-label="Возможности сервера">
+    <div class="wrap relics">
+      <a class="relic legend" href="world.html#crazy">
+        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-scroll"></use></svg></span>
+        <strong>Классы Легиона</strong>
+        <span class="relic-desc">Специализации, таланты и артефакты</span>
+        <span class="relic-action">Подробнее<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
+      </a>
+      <a class="relic mythic" href="ladder.html">
+        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-key"></use></svg></span>
+        <strong>Mythic+ и ранги</strong>
+        <span class="relic-desc">Ранги от D до SSS<br>Лучший ключ <b>+666</b></span>
+        <span class="relic-action">Ладдер<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
+      </a>
+      <a class="relic estate" href="world.html#estate">
+        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-castle"></use></svg></span>
+        <strong>Земельный кадастр</strong>
+        <span class="relic-desc">Фермы, шахты и таверны<br>На торгах <b>6</b></span>
+        <span class="relic-action">Кадастр<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
+      </a>
+      <a class="relic wardrobe" href="shop.html">
+        <span class="relic-art"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-hanger"></use></svg></span>
+        <strong>Примерочная</strong>
+        <span class="relic-desc">Броня, крылья и маунты в примерочной</span>
+        <span class="relic-action">Магазин<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ ХРОНИКИ ============ -->
+  <section class="section chronicles" id="chronicles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <p class="eyebrow">Новости</p>
+          <h2 class="h2">Хроники <em>WoW-Info</em></h2>
+        </div>
+        <a class="link-more" href="news.html">Все новости<svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-arrow"></use></svg></a>
+      </div>
+
+      <div class="news">
+        <a class="news-main" href="article.html?id=248">
+          <div class="news-cover">
+            <div class="art scene-6">
+              <svg class="art-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-flame"></use></svg>
+            </div>
+          </div>
+          <div class="news-main-body">
+            <span class="news-meta">HARDMODE<i></i><time datetime="2026-12-25">25.12.2026</time></span>
+            <span class="news-title">HARDMODE: пять новых подземелий открыты и уже в ключах</span>
+            <span class="news-lead">Пять подземелий из более поздних дополнений, которые мы обещали вчера, открыты и уже добавлены в Mythic-ключи. Внутри — обновлённые наборы добычи и новые испытания.</span>
+          </div>
+        </a>
+
+        <div class="news-list">
+          <a class="news-item" href="article.html?id=247">
+            <span class="date-chip"><span class="num">25</span><small>дек</small></span>
+            <span class="news-item-body">
+              <span class="realm-lbl c-hard">HARDMODE</span>
+              <span class="news-item-title">HARDMODE: три перка получают ранги быстрее</span>
+            </span>
+          </a>
+          <a class="news-item" href="article.html?id=246">
+            <span class="date-chip"><span class="num">24</span><small>дек</small></span>
+            <span class="news-item-body">
+              <span class="realm-lbl c-hard">HARDMODE</span>
+              <span class="news-item-title">Мировые боссы в группе, Carnage и одна панель помощника</span>
+            </span>
+          </a>
+          <a class="news-item" href="article.html?id=245">
+            <span class="date-chip"><span class="num">24</span><small>дек</small></span>
+            <span class="news-item-body">
+              <span class="realm-lbl c-hard">HARDMODE</span>
+              <span class="news-item-title">Скоро — пять новых подземелий и новые награды</span>
+            </span>
+          </a>
+          <a class="news-item" href="article.html?id=244">
+            <span class="date-chip"><span class="num">24</span><small>дек</small></span>
+            <span class="news-item-body">
+              <span class="realm-lbl c-hard">HARDMODE</span>
+              <span class="news-item-title">Исправлен перк «Восстановление щита»</span>
+            </span>
+          </a>
+          <a class="news-item" href="article.html?id=243">
+            <span class="date-chip"><span class="num">23</span><small>дек</small></span>
+            <span class="news-item-body">
+              <span class="realm-lbl c-hard">HARDMODE</span>
+              <span class="news-item-title">Ранги Титана теперь сохраняются</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ РЕАЛМЫ ============ -->
+  <section class="section" id="realms">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <p class="eyebrow">Реалмы</p>
+          <h2 class="h2">Два мира. <em>Один аккаунт.</em></h2>
+        </div>
+        <p class="sec-lead">Персонажи и прогресс на каждом реалме отдельные. Не можете выбрать? Создайте героя на обоих — ограничений нет.</p>
+      </div>
+
+      <div class="card compare">
+        <div class="compare-grid">
+          <div class="compare-corner">
+            <span class="lbl">Сравнение</span>
+            <span class="compare-corner-title">Чем реалмы отличаются</span>
+          </div>
+          <div class="cmp-head ch-v">
+            <div class="compare-name">
+              <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-crazy"></use></svg>
+              <span><span>CRAZY FUN</span><small>комфорт и скорость</small></span>
+            </div>
+          </div>
+          <div class="cmp-head eh">
+            <div class="compare-name">
+              <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-hard"></use></svg>
+              <span><span>HARDMODE</span><small>сложность и эксперименты</small></span>
+            </div>
+          </div>
+
+          <div class="cmp-k">Старт персонажа</div>
+          <div class="cmp-v cv">110 уровень в героическом T10</div>
+          <div class="cmp-v ce">Можно начать с 1 уровня</div>
+
+          <div class="cmp-k">Квесты и добыча</div>
+          <div class="cmp-v cv">Проще квесты, редкие предметы добываются легче</div>
+          <div class="cmp-v ce">Собственный баланс и путь развития</div>
+
+          <div class="cmp-k">Ключевая система</div>
+          <div class="cmp-v cv">Mythic+, ранги D–SSS, улучшение экипировки, хаб у Медива</div>
+          <div class="cmp-v ce">400 перков, до 10 рангов</div>
+
+          <div class="cmp-k">Доход с поместья</div>
+          <div class="cmp-v cv">Земельные метки: маунты, питомцы, звание</div>
+          <div class="cmp-v ce">Золото</div>
+
+          <div class="cmp-k">В магазине</div>
+          <div class="cmp-v cv">Экипировка и берсерки</div>
+          <div class="cmp-v ce">Косметика и образы</div>
+
+          <div class="cmp-k">Онлайн сейчас</div>
+          <div class="cmp-v cv cmp-num"><span class="num c-v-soft" data-bind="online.crazy">24</span></div>
+          <div class="cmp-v ce cmp-num"><span class="num c-e" data-bind="online.hardmode">42</span></div>
+
+          <div class="cmp-k"></div>
+          <div class="cmp-v cv cmp-cta"><a class="btn-glass btn-md" href="start.html">Играть на CRAZY</a></div>
+          <div class="cmp-v ce cmp-cta"><a class="btn-glass btn-md" href="start.html">Играть на HARDMODE</a></div>
+        </div>
+      </div>
+
+      <div class="realm-tabs">
+        <div class="seg" role="tablist" aria-label="Реалм">
+          <button class="seg-btn is-on" type="button" role="tab" aria-selected="true" aria-controls="realm-crazy" data-realm-tab="crazy">CRAZY FUN</button>
+          <button class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="realm-hardmode" data-realm-tab="hardmode">HARDMODE</button>
+        </div>
+
+        <div class="card realm-card" id="realm-crazy" role="tabpanel" data-realm-panel="crazy">
+          <div class="realm-card-head">
+            <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-crazy"></use></svg>
+            <span><span class="realm-card-name">CRAZY FUN</span><small class="c-v-soft">комфорт и скорость</small></span>
+            <span class="realm-card-online"><span class="num c-v-soft">24</span><small>в игре</small></span>
+          </div>
+          <dl class="realm-card-rows">
+            <div><dt class="lbl">Старт</dt><dd>110 уровень в героическом T10</dd></div>
+            <div><dt class="lbl">Квесты и добыча</dt><dd>Проще квесты, редкие предметы добываются легче</dd></div>
+            <div><dt class="lbl">Ключевая система</dt><dd>Mythic+, ранги D–SSS, улучшение экипировки, хаб у Медива</dd></div>
+            <div><dt class="lbl">Доход с поместья</dt><dd>Земельные метки: маунты, питомцы, звание</dd></div>
+            <div><dt class="lbl">В магазине</dt><dd>Экипировка и берсерки</dd></div>
+          </dl>
+          <div class="realm-card-cta"><a class="btn-glass btn-md btn-block" href="start.html">Играть на CRAZY</a></div>
+        </div>
+
+        <div class="card realm-card" id="realm-hardmode" role="tabpanel" data-realm-panel="hardmode" hidden>
+          <div class="realm-card-head">
+            <svg viewBox="0 0 100 104" aria-hidden="true"><use href="Img/icons.svg#i-crest-hard"></use></svg>
+            <span><span class="realm-card-name">HARDMODE</span><small class="c-e">сложность и эксперименты</small></span>
+            <span class="realm-card-online"><span class="num c-e">42</span><small>в игре</small></span>
+          </div>
+          <dl class="realm-card-rows">
+            <div><dt class="lbl">Старт</dt><dd>Можно начать с 1 уровня</dd></div>
+            <div><dt class="lbl">Квесты и добыча</dt><dd>Собственный баланс и путь развития</dd></div>
+            <div><dt class="lbl">Ключевая система</dt><dd>400 перков, до 10 рангов</dd></div>
+            <div><dt class="lbl">Доход с поместья</dt><dd>Золото</dd></div>
+            <div><dt class="lbl">В магазине</dt><dd>Косметика и образы</dd></div>
+          </dl>
+          <div class="realm-card-cta"><a class="btn-glass btn-md btn-block" href="start.html">Играть на HARDMODE</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ КОДЕКС ============ -->
+  <section class="section pv-codex" id="codex">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <p class="eyebrow">Мир WoW-Info</p>
+          <h2 class="h2">Кодекс <em>мира</em></h2>
+        </div>
+        <p class="sec-lead">Восемь глав о том, что ждёт за пределами рейдов и подземелий.</p>
+      </div>
+
+      <div class="pv-atlas">
+        <a class="pv-focus" href="world.html#estate" aria-label="Открыть главу кодекса">
+          <div class="pv-screen pv-art art scene-0">
+            <svg class="art-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-castle"></use></svg>
+          </div>
+          <div class="pv-caption">
+            <span class="pv-place">01 / 08</span>
+            <h3>Земельный кадастр</h3>
+            <span class="pv-lead">Фермы, шахты, лесопилки и таверны — на торгах</span>
+          </div>
+          <span class="pv-go" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="pv-list" role="group" aria-label="Главы кодекса">
+          <button type="button" class="pv-item" data-choice="0" aria-pressed="true" data-scene="0" data-title="Земельный кадастр" data-lead="Фермы, шахты, лесопилки и таверны — на торгах" data-to="world.html#estate">
+            <span class="pv-thumb pv-art art scene-0"></span><span>Земельный кадастр</span><b>›</b>
+          </button>
+          <button type="button" class="pv-item" data-choice="1" aria-pressed="false" data-scene="1" data-title="Свадьбы" data-lead="Звание, кольцо для переноса и +5% опыта рядом" data-to="world.html#weddings">
+            <span class="pv-thumb pv-art art scene-1"></span><span>Свадьбы</span><b>›</b>
+          </button>
+          <button type="button" class="pv-item" data-choice="2" aria-pressed="false" data-scene="2" data-title="Ладдер" data-lead="Ранги, Mythic+, заточка, перки и время в игре" data-to="ladder.html">
+            <span class="pv-thumb pv-art art scene-2"></span><span>Ладдер</span><b>›</b>
+          </button>
+          <button type="button" class="pv-item" data-choice="3" aria-pressed="false" data-scene="3" data-title="База знаний" data-lead="Предметы, НПС, задания и заклинания сервера" data-to="faq.html">
+            <span class="pv-thumb pv-art art scene-3"></span><span>База знаний</span><b>›</b>
+          </button>
+          <button type="button" class="pv-item" data-choice="4" aria-pressed="false" data-scene="4" data-title="Голоса Азерота" data-lead="Полная русская озвучка ключевых сюжетов" data-to="world.html#codex">
+            <span class="pv-thumb pv-art art scene-4"></span><span>Голоса Азерота</span><b>›</b>
+          </button>
+          <button type="button" class="pv-item" data-choice="5" aria-pressed="false" data-scene="5" data-title="Путь новичка" data-lead="Короткие задания, которые вводят в мир HARDMODE" data-to="start.html">
+            <span class="pv-thumb pv-art art scene-5"></span><span>Путь новичка</span><b>›</b>
+          </button>
+          <button type="button" class="pv-item" data-choice="6" aria-pressed="false" data-scene="6" data-title="Горнило" data-lead="Сезонные испытания и награды" data-to="ladder.html">
+            <span class="pv-thumb pv-art art scene-6"></span><span>Горнило</span><b>›</b>
+          </button>
+          <button type="button" class="pv-item" data-choice="7" aria-pressed="false" data-scene="7" data-title="Аддоны" data-lead="ElvUI, Details!, Bartender4 под WoW-Info" data-to="start.html#addons">
+            <span class="pv-thumb pv-art art scene-7"></span><span>Аддоны</span><b>›</b>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПУЛЬС МИРА ============ -->
+  <section class="section pulse" aria-label="Пульс мира">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <p class="eyebrow">Пульс мира</p>
+          <h2 class="h2">Жизнь <em>сервера</em></h2>
+        </div>
+        <a class="link-more" href="ladder.html">Смотреть ладдер<svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-arrow"></use></svg></a>
+      </div>
+
+      <div class="bento">
+        <div class="card b-stat b-online">
+          <svg class="stat-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-world"></use></svg>
+          <span class="num">66 <small>игроков в игре</small></span>
+          <span class="stat-label">CRAZY FUN — 24 · HARDMODE — 42</span>
+        </div>
+        <div class="card b-stat b-record">
+          <svg class="stat-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-key"></use></svg>
+          <span class="num">+666 <small>лучший ключ сезона</small></span>
+          <span class="stat-label">Рекорд Mythic+ на CRAZY FUN</span>
+        </div>
+        <div class="card b-stat b-estate">
+          <svg class="stat-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-castle"></use></svg>
+          <span class="num">6 <small>лотов на торгах</small></span>
+          <span class="stat-label">Земельный кадастр обновляется</span>
+        </div>
+        <div class="card b-stat b-event">
+          <svg class="stat-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-clock"></use></svg>
+          <div class="b-timer" data-countdown="event" aria-label="До следующего события">
+            <span><b data-t="d">00</b><small>дн</small></span>
+            <span><b data-t="h">00</b><small>ч</small></span>
+            <span><b data-t="m">00</b><small>мин</small></span>
+            <span><b data-t="s">00</b><small>сек</small></span>
+          </div>
+          <span class="stat-label">До мирового события недели</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ РАНГИ И ЗАЛ СЛАВЫ ============ -->
+  <section class="section" id="ranks">
+    <div class="wrap split">
+      <div class="ranks">
+        <p class="eyebrow">Mythic Keystones · CRAZY</p>
+        <h2 class="h2">Ранги <em>до SSS</em></h2>
+        <p class="text">Экипировка добывается в подземельях Mythic+, а личный прогресс закрепляется рангами. Ранг можно забрать у Медива, когда выполнены все требования.</p>
+        <p class="text">В магазине рангов у Хранителя наград: рецепты самоцветов, глифы для всех классов и диадемы рангов. Валюта — эмблема Mythic.</p>
+        <div class="rank-row" role="img" aria-label="Ранги от D до SSS">
+          <span class="rank-emb re-d" style="--s:52px"><b>D</b></span>
+          <span class="rank-emb re-c" style="--s:56px"><b>C</b></span>
+          <span class="rank-emb re-b" style="--s:60px"><b>B</b></span>
+          <span class="rank-emb re-a" style="--s:64px"><b>A</b></span>
+          <span class="rank-emb re-s" style="--s:70px"><b>S</b></span>
+          <span class="rank-emb re-ss" style="--s:76px"><b>SS</b></span>
+          <span class="rank-emb re-sss" style="--s:84px"><b>SSS</b></span>
+        </div>
+        <span class="rank-legend">C Боец · B Ветеран · A Эксперт · S Гроссмейстер · SS Гранд-мастер · SSS Легенда</span>
+        <a class="btn-glass" href="ladder.html">Открыть ладдер</a>
+      </div>
+
+      <div class="card hall">
+        <div class="hall-head">
+          <div class="hall-title">
+            <span class="lbl lbl-g">Ладдер · личный прогресс</span>
+            <span class="hall-name">Зал славы</span>
+          </div>
+          <div class="pill-switch" role="tablist" aria-label="Реалм ладдера">
+            <button type="button" role="tab" aria-selected="true" class="is-on" data-ladder-realm="crazy">CRAZY</button>
+            <button type="button" role="tab" aria-selected="false" data-ladder-realm="hardmode">HARDMODE</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="lad">
+            <thead>
+              <tr>
+                <th class="lad-pos">#</th>
+                <th>Персонаж</th>
+                <th class="lad-rank">Ранг</th>
+                <th class="lad-key">Лучший ключ</th>
+                <th class="lad-extra">Доп. ур.</th>
+              </tr>
+            </thead>
+            <tbody data-ladder data-limit="5" data-default="crazy"></tbody>
+          </table>
+        </div>
+        <div class="hall-foot">
+          <span>Сортировка по рангу, затем по счёту Mythic+</span>
+          <a href="ladder.html">Весь ладдер →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ НАГРАДЫ ЗА ВЕРНОСТЬ ============ -->
+  <section class="section" id="rewards">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title">
+          <p class="eyebrow">Бонусы</p>
+          <h2 class="h2">Награды <em>за верность</em></h2>
+        </div>
+      </div>
+
+      <div class="tickets">
+        <div class="card ticket">
+          <div class="ticket-art art scene-0 rl-reel" aria-hidden="true">
+            <svg class="art-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-gift"></use></svg>
+          </div>
+          <span class="notch notch-a" aria-hidden="true"></span>
+          <span class="notch notch-b" aria-hidden="true"></span>
+          <div class="ticket-body">
+            <span class="lbl c-v-soft">Голосование · MMOTOP</span>
+            <span class="ticket-title">Рулетка за голоса</span>
+            <ul class="ticket-list ticket-list-v">
+              <li>Один голос — одно вращение, копится до семи</li>
+              <li>7 дней подряд — плюсом тройной жетон мастерства</li>
+              <li>Камни улучшения и удачи, осколки, эмблемы льда</li>
+              <li>Редкий приз на CRAZY FUN — Dragon Orb 7 уровня</li>
+            </ul>
+            <div class="ticket-cta">
+              <a class="etched etched-sun" href="faq.html#vote">Голосовать</a>
+              <span class="muted2 fs-12" style="color:var(--muted-2)">раз в день</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card ticket">
+          <div class="ticket-art art scene-5" aria-hidden="true">
+            <svg class="art-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-crown"></use></svg>
+          </div>
+          <span class="notch notch-a" aria-hidden="true"></span>
+          <span class="notch notch-b" aria-hidden="true"></span>
+          <div class="ticket-body">
+            <span class="lbl lbl-g">Аккаунт · Верность</span>
+            <span class="ticket-title">Путь покровителя</span>
+            <ul class="ticket-list">
+              <li>Каждый рубль пополнения — одно очко верности</li>
+              <li>15 ступеней наград за сезон, сезон заканчивается 31 декабря</li>
+              <li>Постоянный ранг от Бронзы до Легенды: +2…+10% к монетам</li>
+              <li>Метки покровителя — для редких предметов из витрины</li>
+            </ul>
+            <div class="ticket-cta">
+              <a class="etched" href="article.html?id=237">Подробнее</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПУТЬ В ИГРУ ============ -->
+  <section class="section" id="start">
+    <div class="wrap">
+      <div class="start">
+        <div class="steps-col">
+          <div class="sec-head">
+            <div class="sec-title">
+              <p class="eyebrow">Играть сейчас</p>
+              <h2 class="h2">Ваш путь <em>в игру</em></h2>
+            </div>
+          </div>
+          <ol class="voy-path">
+            <li class="voy-step">
+              <span class="voy-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-user"></use></svg><b>1</b>
+              </span>
+              <div>
+                <h3>Создайте аккаунт</h3>
+                <p>Один логин для Crazy Fun и Hardmode.</p>
+                <a class="etched" href="cabinet.html#register">Регистрация</a>
+              </div>
+            </li>
+            <li class="voy-step">
+              <span class="voy-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-download"></use></svg><b>2</b>
+              </span>
+              <div>
+                <h3>Установите лаунчер</h3>
+                <p>Выберите папку с игрой 3.3.5a или пустую папку для новой установки.</p>
+              </div>
+            </li>
+            <li class="voy-step">
+              <span class="voy-art" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-world"></use></svg><b>3</b>
+              </span>
+              <div>
+                <h3>Выберите реалм</h3>
+                <p>Выберите мир после входа. У каждого мира свои персонажи и прогресс.</p>
+              </div>
+            </li>
+          </ol>
+          <nav class="voy-help" aria-label="Помощь игроку">
+            <a href="start.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-scroll"></use></svg>Руководство</a>
+            <a href="faq.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-news"></use></svg>FAQ</a>
+            <a href="start.html#addons"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-shop"></use></svg>Аддоны</a>
+          </nav>
+        </div>
+
+        <div class="card launcher">
+          <div class="mini-mount">
+            <div class="launcher-mock">
+              <div class="launcher-bar"><i></i><i></i><i></i><span>WoW-Info Launcher</span></div>
+              <div class="launcher-screen">
+                <strong>WOW <em>INFO</em></strong>
+                <p>Мир World of Warcraft 3.3.5a · выбор реалма после входа</p>
+                <div class="launcher-track"><i></i></div>
+                <div class="launcher-status"><span>Проверка файлов… 68%</span><span>v1.4.2</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="voy-download">
+            <div>
+              <h3>Лаунчер <em>WoW-Info</em></h3>
+              <p>Windows 10 и 11 · облегчённая версия для Windows 7</p>
+            </div>
+            <a class="gold" href="start.html#launcher">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><use href="Img/icons.svg#i-download"></use></svg>Скачать
+            </a>
+          </div>
+          <details class="requirements">
+            <summary>Системные требования</summary>
+            <div class="reqs">
+              <span class="lbl">Минимальные требования</span>
+              <dl>
+                <div><dt>ОС</dt><dd>Windows 7 (32-бит)</dd></div>
+                <div><dt>Процессор</dt><dd>Intel Core i5-3450 / AMD FX-8300</dd></div>
+                <div><dt>Память</dt><dd>4 ГБ</dd></div>
+                <div><dt>Видеокарта</dt><dd>GTX 760 2 ГБ / RX 560 2 ГБ / UHD 630</dd></div>
+                <div><dt>Диск</dt><dd>Около 40 ГБ для установки</dd></div>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СООБЩЕСТВО ============ -->
+  <section class="section section-last" id="community">
+    <div class="wrap">
+      <div class="card community-card">
+        <div class="community-copy">
+          <h2 class="h2 h2-sm">Сообщество <em>WoW-Info</em></h2>
+          <p>Почти всё можно сделать соло — но вместе быстрее и интереснее.</p>
+        </div>
+        <div class="socials">
+          <a class="social" href="#" data-soon="Ссылка на Discord появится позже">
+            <span class="social-ico s-discord"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-discord"></use></svg></span>
+            <span><b>Discord</b><small>игроки и команда сервера</small></span>
+          </a>
+          <a class="social" href="#" data-soon="Ссылка на Telegram появится позже">
+            <span class="social-ico s-telegram"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-telegram"></use></svg></span>
+            <span><b>Telegram</b><small>анонсы и обновления</small></span>
+          </a>
+          <a class="social" href="#" data-soon="Ссылка на VK появится позже">
+            <span class="social-ico s-vk">VK</span>
+            <span><b>ВКонтакте</b><small>гайды, конкурсы и розыгрыши</small></span>
+          </a>
+          <a class="social" href="faq.html">
+            <span class="social-ico s-forum"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-forum"></use></svg></span>
+            <span><b>Форум и FAQ</b><small>обсуждения и ответы на вопросы</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<footer>© 2026 WoW-Info</footer>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" aria-hidden="true">
+      <span class="fm-word"><span class="fm-l">W</span><span class="fm-l">O</span><span class="fm-l">W</span></span>
+      <span class="fm-line"></span>
+      <span class="fm-word"><span class="fm-l">I</span><span class="fm-l">N</span><span class="fm-l">F</span><span class="fm-l">O</span></span>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col d-only">
+        <span class="lbl lbl-g">Сервер</span>
+        <p>Solo+ PvE на World of Warcraft 3.3.5a. Реалмы CRAZY FUN и HARDMODE.</p>
+      </div>
+      <nav class="foot-col" aria-label="Игра">
+        <span class="lbl lbl-g">Игра</span>
+        <a href="start.html">С чего начать</a>
+        <a href="world.html#crazy">CRAZY FUN</a>
+        <a href="world.html#hardmode">HARDMODE</a>
+        <a href="world.html">О мире</a>
+        <a href="index.html#codex">Кодекс</a>
+        <a href="news.html">Новости</a>
+      </nav>
+      <nav class="foot-col" aria-label="Прогресс">
+        <span class="lbl lbl-g">Прогресс</span>
+        <a href="ladder.html">Ладдер</a>
+        <a href="index.html#ranks">Ранги и зал славы</a>
+        <a href="shop.html">Магазин</a>
+        <a href="index.html#rewards">Награды за верность</a>
+        <a href="cabinet.html">Личный кабинет</a>
+      </nav>
+      <nav class="foot-col" aria-label="Сообщество">
+        <span class="lbl lbl-g">Сообщество</span>
+        <a href="index.html#community">Соцсети и чаты</a>
+        <a href="faq.html">Вопросы и ответы</a>
+        <a href="start.html#launcher">Лаунчер</a>
+        <a href="world.html#codex">Возможности мира</a>
+      </nav>
+      <nav class="foot-col" aria-label="Документы">
+        <span class="lbl lbl-g">Документы</span>
+        <a href="faq.html#rules">Правила сервера</a>
+        <a href="faq.html#rules">Правила общения</a>
+        <a href="faq.html#rules">Конфиденциальность</a>
+        <a href="faq.html">Поддержка</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WoW-Info · фанатский проект</span>
+      <span>World of Warcraft® и Blizzard Entertainment® — товарные знаки Blizzard Entertainment, Inc.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ НИЖНЯЯ ПАНЕЛЬ (мобильные) ============ -->
+<nav class="tabbar" aria-label="Быстрая навигация">
+  <a class="tab is-on" href="index.html" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-portal"></use></svg>Главная
+  </a>
+  <a class="tab" href="news.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-news"></use></svg>Новости
+  </a>
+  <a class="tab-play" href="start.html" aria-label="Начать играть">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-play"></use></svg>
+  </a>
+  <a class="tab" href="ladder.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-ladder"></use></svg>Ладдер
+  </a>
+  <button class="tab" type="button" data-menu-open aria-controls="mmenu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-menu"></use></svg>Ещё
+  </button>
+</nav>
+
+<!-- ============ МОБИЛЬНОЕ МЕНЮ ============ -->
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="mmenu-head">
+    <span class="mmenu-logo"><svg viewBox="0 0 120 96" aria-hidden="true"><use href="Img/icons.svg#i-emblem"></use></svg>WOW-INFO</span>
+    <button class="icon-btn" type="button" data-menu-close aria-label="Закрыть меню">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="Img/icons.svg#i-close"></use></svg>
+    </button>
+  </div>
+  <nav class="mmenu-body" aria-label="Меню">
+    <div class="tiles">
+      <a class="tile" href="news.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-news"></use></svg>Новости</a>
+      <a class="tile" href="world.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-world"></use></svg>Мир</a>
+      <a class="tile" href="ladder.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-ladder"></use></svg>Ладдер</a>
+      <a class="tile" href="shop.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-shop"></use></svg>Магазин</a>
+      <a class="tile" href="start.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-play"></use></svg>Как начать</a>
+      <a class="tile" href="faq.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-scroll"></use></svg>FAQ</a>
+      <a class="tile tile-wide" href="cabinet.html"><svg viewBox="0 0 24 24"><use href="Img/icons.svg#i-user"></use></svg>Личный кабинет</a>
+    </div>
+    <div class="mmenu-group">
+      <span class="mmenu-label">Реалмы</span>
+      <a class="sub" href="index.html#realms">Сравнить реалмы</a>
+      <a class="sub" href="world.html#crazy">CRAZY FUN <small>110 уровень · T10</small></a>
+      <a class="sub" href="world.html#hardmode">HARDMODE <small>с 1 уровня · перки</small></a>
+    </div>
+    <div class="mmenu-group">
+      <span class="mmenu-label">Сообщество</span>
+      <a class="sub" href="index.html#community">Соцсети и чаты</a>
+      <a class="sub" href="faq.html">Вопросы и ответы</a>
+      <a class="sub" href="start.html#launcher">Лаунчер</a>
+    </div>
+  </nav>
+  <div class="mmenu-foot">
+    <div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)">
+      <span><span style="color:var(--ok)">●</span> 66 в игре</span>
+      <span>CRAZY <b class="c-v-soft">24</b> · HARDMODE <b class="c-e">42</b></span>
+    </div>
+    <a class="gold btn-block" href="start.html">Начать играть</a>
+    <div class="mmenu-auth">
+      <a class="btn-glass btn-md" href="cabinet.html">Войти</a>
+      <a class="btn-glass btn-md" href="cabinet.html#register">Регистрация</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/portal.js" defer></script>
 </body>
 </html>
