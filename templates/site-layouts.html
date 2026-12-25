@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 шаблонов новостного сайта — WoW-Info</title>
+<style>
+  :root{
+    --bg:#070c18;--panel:#0b1220;--line:rgba(255,255,255,.1);--gold:#f3d599;
+    --soft:#b9c4d9;--muted:#7c8aa5;--blue:#8bc6ff;
+    --sans:'Golos Text',system-ui,sans-serif;--serif:'Forum',serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#eef1f7;font:15px/1.5 var(--sans);padding:40px 20px 80px}
+  .head{max-width:1180px;margin:0 auto 34px}
+  .eyebrow{margin:0 0 6px;font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  h1{margin:0 0 10px;font:400 40px/1.1 var(--serif);color:#fbf5e7}
+  .head p{margin:0;max-width:640px;color:var(--soft);font-size:14px}
+  .grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .tpl{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+  .tpl-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:#0d1526}
+  .tpl-bar i{width:8px;height:8px;border-radius:50%;background:#33405a}
+  .tpl-bar span{margin-left:6px;font:600 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .shot{position:relative;aspect-ratio:16/10;background:#080e1a;padding:10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+  .cap{padding:11px 14px 13px;border-top:1px solid var(--line)}
+  .cap b{display:block;font:600 14px var(--sans);color:#f3f6fb}
+  .cap small{color:var(--muted);font-size:12px}
+  .num{position:absolute;top:38px;right:16px;font:800 26px var(--sans);color:rgba(243,213,153,.16);z-index:1}
+  /* метки блоков на макете */
+  .tg{position:absolute;z-index:3;padding:2px 5px;border-radius:4px;background:rgba(7,12,24,.82);
+      font:700 8px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#f3d599;white-space:nowrap}
+  .tg.b{color:#8bc6ff}
+  .tg.s{color:#b9c4d9}
+  /* общие части «экранов» */
+  .bar{background:#101a2e;border:1px solid var(--line);border-radius:6px;flex:none}
+  .top{height:22px;display:flex;align-items:center;gap:6px;padding:0 8px}
+  .top u{width:26px;height:6px;border-radius:3px;background:#2b3850;text-decoration:none}
+  .top b{margin-left:auto;width:40px;height:9px;border-radius:4px;background:var(--gold);opacity:.75}
+  .ln{height:7px;border-radius:4px;background:#1c2740}
+  .ln.g{background:rgba(243,213,153,.45)}
+  .ln.b{background:rgba(139,198,255,.4)}
+  .row{display:flex;gap:7px}
+  .col{display:flex;flex-direction:column;gap:6px}
+  .fill{flex:1}
+  .card{background:#0d1729;border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+  .img{border-radius:7px;background:linear-gradient(135deg,#1b2a46,#0f1a2f);border:1px solid var(--line);flex:none}
+  .gold{background:linear-gradient(180deg,#f7e3b4,#dcb374)}
+  .label{font:700 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  /* 10: мобильный */
+  .phone{align-self:center;width:150px;height:100%;border:2px solid #2b3850;border-radius:16px;padding:7px;display:flex;flex-direction:column;gap:6px;background:#0a111f}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}h1{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <p class="eyebrow">Шаблоны страниц</p>
+  <h1>10 шаблонов новостного сайта WoW</h1>
+  <p>Макеты страниц новостного портала. Метки на каждом макете показывают, какой блок где стоит.</p>
+</div>
+
+<div class="grid">
+
+  <!-- 01 Главная -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>WoW-Info — главная</span></div>
+    <div class="shot">
+      <b class="num">01</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка и меню</span>
+      <div class="img fill" style="min-height:38%"></div>
+      <span class="tg" style="top:34%;left:14px">слайдер главных тем</span>
+      <span class="tg s" style="top:44%;left:14px">заголовок · кнопка «Читать»</span>
+      <div class="row fill">
+        <div class="card fill"><div class="ln g" style="width:40%"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+        <div class="card fill"><div class="ln g" style="width:40%"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+        <div class="card fill"><div class="ln g" style="width:40%"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+      </div>
+      <span class="tg b" style="top:64%;left:14px">сетка свежих новостей</span>
+    </div>
+    <div class="cap"><b>Главная страница</b><small>Шапка, слайдер главных тем, миниатюры, сетка свежих новостей.</small></div>
+  </section>
+
+  <!-- 02 Лента -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Лента новостей</span></div>
+    <div class="shot">
+      <b class="num">02</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="col fill">
+        <div class="card" style="flex-direction:row;align-items:center;gap:8px"><span class="img" style="width:52px;height:34px"></span><span class="col fill"><span class="ln g" style="width:30%"></span><span class="ln"></span><span class="ln" style="width:60%"></span></span></div>
+        <div class="card" style="flex-direction:row;align-items:center;gap:8px"><span class="img" style="width:52px;height:34px"></span><span class="col fill"><span class="ln g" style="width:30%"></span><span class="ln"></span><span class="ln" style="width:60%"></span></span></div>
+        <div class="card" style="flex-direction:row;align-items:center;gap:8px"><span class="img" style="width:52px;height:34px"></span><span class="col fill"><span class="ln g" style="width:30%"></span><span class="ln"></span><span class="ln" style="width:60%"></span></span></div>
+        <div class="card" style="flex-direction:row;align-items:center;gap:8px"><span class="img" style="width:52px;height:34px"></span><span class="col fill"><span class="ln g" style="width:30%"></span><span class="ln"></span><span class="ln" style="width:60%"></span></span></div>
+      </div>
+      <span class="tg" style="top:25%;left:14px">строка новости</span>
+      <span class="tg b" style="top:31%;left:78px">дата и тег</span>
+      <span class="tg s" style="top:39%;left:78px">заголовок и лид</span>
+      <span class="tg b" style="bottom:12px;right:14px">«показать ещё»</span>
+    </div>
+    <div class="cap"><b>Лента с датами</b><small>Плотный список: дата, тег, заголовок, короткий лид, миниатюра.</small></div>
+  </section>
+
+  <!-- 03 Категория -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Раздел</span></div>
+    <div class="shot">
+      <b class="num">03</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="col" style="gap:5px"><div class="ln g" style="width:46%;height:11px"></div><div class="ln" style="width:70%"></div></div>
+      <span class="tg" style="top:26%;left:14px">заголовок раздела</span>
+      <div class="row"><span class="bar" style="width:40px;height:14px;border-radius:999px;background:rgba(243,213,153,.55)"></span><span class="bar" style="width:52px;height:14px;border-radius:999px"></span><span class="bar" style="width:44px;height:14px;border-radius:999px"></span><span class="bar" style="width:58px;height:14px;border-radius:999px"></span></div>
+      <span class="tg b" style="top:42%;left:14px">фильтры</span>
+      <div class="row fill">
+        <div class="card fill"><div class="img fill"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+        <div class="card fill"><div class="img fill"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+        <div class="card fill"><div class="img fill"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+      </div>
+      <span class="tg" style="top:62%;left:14px">сетка карточек</span>
+    </div>
+    <div class="cap"><b>Страница раздела</b><small>Заголовок, фильтры-чипы, сетка карточек, кнопка «Показать ещё».</small></div>
+  </section>
+
+  <!-- 04 Статья -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Статья</span></div>
+    <div class="shot">
+      <b class="num">04</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="row fill" style="align-items:stretch">
+        <div class="col" style="flex:1.7;gap:5px">
+          <div class="ln g" style="width:24%"></div>
+          <div class="ln" style="height:12px;width:88%"></div>
+          <div class="img" style="height:34%"></div>
+          <div class="ln"></div><div class="ln"></div><div class="ln" style="width:72%"></div>
+        </div>
+        <div class="card" style="flex:1;gap:6px">
+          <div class="label">Читайте также</div>
+          <div class="ln b" style="width:80%"></div><div class="ln" style="width:60%"></div>
+          <div class="ln b" style="width:74%"></div><div class="ln" style="width:56%"></div>
+          <div class="ln b" style="width:82%"></div><div class="ln" style="width:52%"></div>
+        </div>
+      </div>
+      <span class="tg b" style="top:26%;left:14px">обложка · заголовок · текст</span>
+      <span class="tg" style="top:26%;right:14px">похожие новости</span>
+      <span class="tg s" style="bottom:12px;left:14px">источник и кнопка «Назад»</span>
+    </div>
+    <div class="cap"><b>Страница статьи</b><small>Обложка, заголовок, текст, блок источников, сайдбар с похожими новостями.</small></div>
+  </section>
+
+  <!-- 05 Лонгрид -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Лонгрид</span></div>
+    <div class="shot">
+      <b class="num">05</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="img" style="height:30%"></div>
+      <span class="tg b" style="top:26%;left:14px">большая обложка</span>
+      <div class="col" style="padding:4px 12px 0;gap:6px">
+        <div class="ln" style="height:10px;width:80%"></div>
+        <div class="ln"></div><div class="ln" style="width:92%"></div>
+        <div class="bar" style="height:24px;border-left:3px solid var(--gold);border-radius:0 6px 6px 0;background:#0d1729"></div>
+        <div class="ln"></div><div class="ln" style="width:66%"></div>
+      </div>
+      <span class="tg" style="top:56%;left:14px">текст в одну колонку</span>
+      <span class="tg b" style="top:74%;left:20px">цитата</span>
+      <span class="tg s" style="bottom:10px;right:14px">подзаголовки и картинки</span>
+    </div>
+    <div class="cap"><b>Лонгрид</b><small>Одна колонка, крупный текст, цитаты, подзаголовки, картинки по ходу.</small></div>
+  </section>
+
+  <!-- 06 Поиск -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Поиск</span></div>
+    <div class="shot">
+      <b class="num">06</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="bar" style="height:26px;display:flex;align-items:center;gap:6px;padding:0 8px"><span class="ln b" style="width:60px;height:8px"></span><span class="gold" style="margin-left:auto;width:34px;height:12px;border-radius:4px"></span></div>
+      <span class="tg" style="top:23%;left:14px">строка поиска</span>
+      <div class="label">Найдено 24 материала</div>
+      <div class="col fill">
+        <div class="card" style="flex-direction:row;gap:8px"><span class="img" style="width:46px;height:30px"></span><span class="col fill"><span class="ln"></span><span class="ln" style="width:64%"></span></span></div>
+        <div class="card" style="flex-direction:row;gap:8px"><span class="img" style="width:46px;height:30px"></span><span class="col fill"><span class="ln"></span><span class="ln" style="width:64%"></span></span></div>
+        <div class="card" style="flex-direction:row;gap:8px"><span class="img" style="width:46px;height:30px"></span><span class="col fill"><span class="ln"></span><span class="ln" style="width:64%"></span></span></div>
+      </div>
+      <span class="tg b" style="top:48%;left:14px">результаты</span>
+      <span class="tg s" style="bottom:10px;left:14px">счётчик и подсказки</span>
+    </div>
+    <div class="cap"><b>Результаты поиска</b><small>Строка запроса, счётчик, список совпадений и подсказки.</small></div>
+  </section>
+
+  <!-- 07 Теги и архив -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Теги · Архив</span></div>
+    <div class="shot">
+      <b class="num">07</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="row fill" style="align-items:stretch">
+        <div class="card" style="flex:1;gap:6px">
+          <div class="label">Теги</div>
+          <div class="row" style="flex-wrap:wrap;gap:5px">
+            <span class="bar" style="width:38px;height:12px;border-radius:999px"></span>
+            <span class="bar" style="width:52px;height:12px;border-radius:999px;background:rgba(243,213,153,.5)"></span>
+            <span class="bar" style="width:44px;height:12px;border-radius:999px"></span>
+            <span class="bar" style="width:60px;height:12px;border-radius:999px"></span>
+            <span class="bar" style="width:34px;height:12px;border-radius:999px"></span>
+          </div>
+        </div>
+        <div class="card" style="flex:1;gap:6px">
+          <div class="label">Архив</div>
+          <div class="col" style="gap:7px">
+            <span class="ln" style="width:80%"></span><span class="ln" style="width:64%"></span><span class="ln" style="width:72%"></span><span class="ln" style="width:56%"></span>
+          </div>
+        </div>
+      </div>
+      <span class="tg" style="top:26%;left:14px">облако тегов</span>
+      <span class="tg b" style="top:26%;left:52%">архив</span>
+      <span class="tg s" style="bottom:10px;right:14px">список материалов</span>
+    </div>
+    <div class="cap"><b>Теги и архив</b><small>Облако тегов и список материалов по месяцам — для старых новостей.</small></div>
+  </section>
+
+  <!-- 08 Автор -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Автор</span></div>
+    <div class="shot">
+      <b class="num">08</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="card" style="flex-direction:row;align-items:center;gap:9px">
+        <span class="img" style="width:40px;height:40px;border-radius:50%"></span>
+        <span class="col fill" style="gap:5px"><span class="ln g" style="width:34%"></span><span class="ln" style="width:60%"></span></span>
+      </div>
+      <span class="tg" style="top:25%;left:14px">фото · имя · роль автора</span>
+      <div class="label">Материалы автора</div>
+      <div class="col fill">
+        <div class="card" style="flex-direction:row;gap:8px"><span class="img" style="width:46px;height:30px"></span><span class="col fill"><span class="ln"></span><span class="ln" style="width:60%"></span></span></div>
+        <div class="card" style="flex-direction:row;gap:8px"><span class="img" style="width:46px;height:30px"></span><span class="col fill"><span class="ln"></span><span class="ln" style="width:60%"></span></span></div>
+      </div>
+      <span class="tg b" style="top:50%;left:14px">список публикаций</span>
+    </div>
+    <div class="cap"><b>Страница автора</b><small>Карточка автора с ролью и списком его публикаций.</small></div>
+  </section>
+
+  <!-- 09 Медиа -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Медиа</span></div>
+    <div class="shot">
+      <b class="num">09</b>
+      <div class="bar top"><u></u><u></u><u></u><b></b></div>
+      <span class="tg" style="top:12px;left:14px">шапка</span>
+      <div class="img" style="height:42%"></div>
+      <span class="tg b" style="top:25%;left:14px">главный кадр</span>
+      <div class="row fill">
+        <div class="img" style="flex:1;height:auto;align-self:stretch"></div><div class="img" style="flex:1;height:auto;align-self:stretch"></div><div class="img" style="flex:1;height:auto;align-self:stretch"></div><div class="img" style="flex:1;height:auto;align-self:stretch"></div>
+      </div>
+      <span class="tg" style="top:70%;left:14px">миниатюры галереи</span>
+      <span class="tg s" style="bottom:10px;left:14px">подпись и «открыть галерею»</span>
+    </div>
+    <div class="cap"><b>Медиа и скриншоты</b><small>Большая картинка, лента миниатюр, подпись и кнопка «Открыть галерею».</small></div>
+  </section>
+
+  <!-- 10 Мобильная -->
+  <section class="tpl">
+    <div class="tpl-bar"><i></i><i></i><i></i><span>Мобильная лента</span></div>
+    <div class="shot" style="align-items:center">
+      <b class="num">10</b>
+      <div class="phone">
+        <div class="bar" style="height:16px"></div>
+        <div class="img" style="height:52px"></div>
+        <div class="ln" style="width:80%"></div>
+        <div class="ln" style="width:60%"></div>
+        <div class="card" style="flex:1;gap:5px"><div class="img" style="height:40px"></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+        <div class="row" style="justify-content:space-between"><span class="ln b" style="width:16px;height:10px"></span><span class="ln" style="width:16px;height:10px"></span><span class="ln b" style="width:16px;height:10px"></span><span class="ln" style="width:16px;height:10px"></span></div>
+      </div>
+      <span class="tg" style="top:24%;left:14px">шапка</span>
+      <span class="tg b" style="top:46%;left:14px">главная новость</span>
+      <span class="tg" style="top:64%;left:14px">карточка новости</span>
+      <span class="tg b" style="bottom:12px;left:14px">нижняя панель</span>
+    </div>
+    <div class="cap"><b>Мобильная лента</b><small>Одна колонка, крупные картинки, нижняя панель навигации.</small></div>
+  </section>
+
+</div>
+
+</body>
+</html>
