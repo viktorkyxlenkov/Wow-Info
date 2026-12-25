@@ -65,60 +65,10 @@
   <section class="gate" data-active-world="0">
     <div class="gate-bg" aria-hidden="true"></div>
 
-    <svg class="gate-art" viewBox="0 0 760 700" aria-hidden="true">
-      <defs>
-        <radialGradient id="gaGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#8a6bff" stop-opacity=".85"/>
-          <stop offset=".5" stop-color="#315fd8" stop-opacity=".42"/>
-          <stop offset="1" stop-color="#315fd8" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="gaBeast" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3a2033"/>
-          <stop offset=".55" stop-color="#170f1f"/>
-          <stop offset="1" stop-color="#07070e"/>
-        </linearGradient>
-        <linearGradient id="gaRim" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffc27a"/>
-          <stop offset=".45" stop-color="#b54b3f"/>
-          <stop offset="1" stop-color="#4c1630"/>
-        </linearGradient>
-        <linearGradient id="gaFog" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#05080f" stop-opacity="0"/>
-          <stop offset="1" stop-color="#05080f" stop-opacity=".96"/>
-        </linearGradient>
-      </defs>
-      <ellipse class="glow-pulse" cx="400" cy="470" rx="330" ry="300" fill="url(#gaGlow)" opacity=".8"/>
-      <g transform="translate(400 592)" fill="none">
-        <ellipse rx="318" ry="78" stroke="#d9b878" stroke-opacity=".45" stroke-width="2"/>
-        <ellipse class="ring-dash" rx="286" ry="66" stroke="#8fb1ff" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="6 14"/>
-        <ellipse rx="236" ry="52" stroke="#b28cff" stroke-opacity=".55" stroke-width="1.5"/>
-        <ellipse rx="160" ry="34" fill="#2d58d8" fill-opacity=".22" stroke="#7fa6ff" stroke-opacity=".45"/>
-        <path d="M-318 0H318M0-78V78" stroke="#8fb1ff" stroke-opacity=".22"/>
-        <g fill="#ffd48a" opacity=".85">
-          <path d="M-286 0l8-8 8 8-8 8z"/>
-          <path d="M286 0l-8-8-8 8 8 8z"/>
-          <path d="M-160-34l6-6 6 6-6 6z"/>
-          <path d="M160 34l-6 6-6-6 6-6z"/>
-        </g>
-      </g>
-      <g fill="#070b16" stroke="#2c3654" stroke-width="1.5" opacity=".9">
-        <path d="M64 600V292l22-18 22 18v308z"/>
-        <path d="M82 274l12-14 12 14-12 10z"/>
-        <path d="M636 600V330l20-16 20 16v270z"/>
-        <path d="M656 314l10-12 10 12-10 9z"/>
-      </g>
-      <g class="beast">
-        <path d="M214 600C230 502 282 436 342 406C322 364 318 322 334 288C302 254 282 214 266 164C312 198 342 228 368 258C398 228 434 228 468 252C494 216 530 186 580 156C560 216 534 256 504 292C518 332 512 374 492 408C562 442 612 512 632 600Z" fill="url(#gaBeast)" stroke="url(#gaRim)" stroke-width="3"/>
-        <path d="M334 288C278 252 242 182 252 102C278 172 312 216 358 252" fill="url(#gaBeast)" stroke="url(#gaRim)" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M468 252C504 192 544 142 594 102C574 168 534 232 494 288" fill="url(#gaBeast)" stroke="url(#gaRim)" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M358 304l40 14-18 12z" fill="#ffd27a"/>
-        <path d="M472 304l-40 14 18 12z" fill="#ffd27a"/>
-        <path d="M402 362l-14 46 22 18-10 42M362 474l24-22M456 474l-26-18M312 520l18-34M528 520l-20-36" stroke="#ff9a4d" stroke-width="2.2" fill="none" opacity=".8" stroke-linecap="round"/>
-        <path d="M380 414l-34 16M432 414l34 16M390 450l-28 28M424 450l28 28" stroke="#8a4a3a" stroke-width="1.5" opacity=".7"/>
-        <path d="M242 540c-30-8-58-22-82-44M564 544c30-8 58-22 82-44" stroke="#e3b25f" stroke-width="2" stroke-dasharray="7 6" fill="none" opacity=".8"/>
-      </g>
-      <rect y="560" width="760" height="140" fill="url(#gaFog)"/>
-    </svg>
+    <!-- Официальный ключевой арт WoW: Midnight (Blizzard Entertainment) -->
+    <div class="gate-photo" aria-hidden="true">
+      <img src="Img/hero/wow-midnight-xalatath.jpg" alt="" width="1920" height="3312" fetchpriority="high" decoding="async">
+    </div>
 
     <div class="motes" aria-hidden="true"></div>
 

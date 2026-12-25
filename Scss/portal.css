@@ -312,14 +312,24 @@ ul,ol{margin:0;padding:0;list-style:none}
     linear-gradient(90deg,rgba(4,8,18,.94) 0%,rgba(4,8,18,.8) 32%,rgba(4,8,18,.24) 60%,rgba(4,8,18,0) 82%),
     linear-gradient(0deg,rgba(4,7,14,.97) 0%,rgba(4,7,14,.35) 18%,transparent 40%);
 }
-.gate-art{
-  position:absolute;right:-2%;bottom:0;z-index:1;
-  width:min(64vw,840px);height:auto;pointer-events:none;
-  filter:drop-shadow(0 0 70px rgba(92,80,230,.28));
+.gate-photo{
+  position:absolute;top:0;right:0;bottom:0;z-index:1;
+  width:min(58vw,780px);pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 26%);
 }
-.gate-art .beast{animation:beastFloat 7s ease-in-out infinite;transform-origin:center bottom}
-.gate-art .ring-dash{animation:dashSpin 26s linear infinite}
-.gate-art .glow-pulse{animation:glowPulse 6s ease-in-out infinite}
+.gate-photo img{
+  width:100%;height:100%;display:block;
+  object-fit:cover;object-position:50% 8%;
+  filter:saturate(1.04) contrast(1.02);
+}
+.gate-photo::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,#060a16 0%,rgba(6,10,22,.72) 14%,rgba(6,10,22,0) 40%),
+    linear-gradient(0deg,#05080f 0%,rgba(5,8,15,.35) 16%,transparent 38%),
+    linear-gradient(180deg,rgba(6,10,22,.35) 0%,transparent 16%);
+}
 .motes{
   position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;
 }
@@ -1132,7 +1142,7 @@ table.lad{width:100%;border-collapse:collapse;min-width:460px}
 }
 @media (max-width:960px){
   .intro{padding:52px 0 118px;max-width:560px}
-  .gate-art{width:78vw;right:-14%;opacity:.75}
+  .gate-photo{width:74vw;right:-6%;opacity:.8}
   .split,.start,.pv-atlas{grid-template-columns:1fr;gap:26px}
   .news{grid-template-columns:1fr}
   .news-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -1174,7 +1184,9 @@ table.lad{width:100%;border-collapse:collapse;min-width:460px}
   .gate{min-height:auto}
   .gate .wrap{padding-top:0}
   .intro{padding:40px 0 104px;max-width:100%}
-  .gate-art{width:128vw;right:-42%;bottom:-4%;opacity:.55}
+  .gate-photo{width:100vw;right:0;opacity:.55}
+  .gate-photo img{object-position:62% 7%}
+  .gate-photo::after{background:linear-gradient(180deg,rgba(5,8,15,.5) 0%,rgba(5,8,15,.35) 38%,rgba(5,8,15,.82) 76%,#05080f 100%),linear-gradient(90deg,rgba(5,8,15,.85) 0%,rgba(5,8,15,.38) 58%,rgba(5,8,15,.1) 100%)}
   .gate-bg::after{background:linear-gradient(180deg,rgba(4,8,18,.78) 0%,rgba(4,8,18,.62) 45%,rgba(4,8,18,.9) 100%),linear-gradient(0deg,#05080f 0%,transparent 30%)}
   .intro h1{font-size:clamp(46px,13.2vw,74px)}
   .motto{font-size:27px}
