@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Top Block 07</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0a0e1a;--bg2:#111827;--panel:#161d2e;--line:rgba(255,255,255,.08);--text:#e8ecf6;--muted:#9aa4bf;--accent:#f59e0b;--accent2:#fcd34d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 'Golos Text',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+.logo{font-family:'Cinzel',serif;font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#000;font-weight:900}
+.btn{display:inline-block;background:var(--accent);color:#000;font-weight:800;padding:10px 18px;border-radius:10px;font-size:14px}
+.tag{color:var(--accent);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.muted{color:var(--muted)}
+
+.hero{min-height:560px;position:relative;background:url('https://picsum.photos/seed/t7/1600/900') center/cover no-repeat;display:flex;flex-direction:column}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.85) 100%)}
+header{position:relative;z-index:2;padding:20px 0}
+header .container{display:flex;align-items:center;justify-content:space-between}
+nav{display:flex;gap:16px}
+nav a{color:#fff;font-weight:600;font-size:14px;text-shadow:0 1px 4px #000}
+.hero .content{position:relative;z-index:2;margin-top:auto;padding:0 0 40px}
+.hero h1{font-family:'Cinzel',serif;font-size:48px;margin:0 0 10px}
+.hero p{color:#e2e8f0;max-width:600px;margin:0 0 16px}
+</style></head><body>
+<section class="hero"><header><div class="container"><div class="logo" style="color:#fff"><span class="mark">W</span> WoW News</div><nav><a href="#">Главная</a><a href="#">Новости</a><a href="#">Рейды</a><a href="#">PvP</a></nav></div></header><div class="container content"><span class="tag" style="color:var(--accent2)">Главная новость</span><h1>Врата Бездны открыты</h1><p>Новый рейд, новые награды, новый сезон. Всё, что нужно знать перед стартом.</p><a class="btn" href="#">Читать →</a></div></section>
+<div class="container" style="padding:40px 20px;color:var(--muted)">…контент страницы ниже…</div>
+</body></html>

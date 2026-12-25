@@ -1,0 +1,707 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="utf-8">
+<base href="https://wow-prime.ru/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WoW Prime — приватный сервер WoW 3.3.5a: бесконечная прокачка, соло PvE, Mythic+</title><script>(function(){var hard=/^#hard(?:-[123])?$/.test(location.hash);try{if(!/^#(?:crazy|hard)(?:-[123])?$/.test(location.hash))hard=localStorage.getItem("portal.world")==="hard"}catch(e){}var list=[(hard?"Goldshire":"Akali")+"-cast.webp?v=10",hard?"InnClean.webp?v=2":"RitualClean.webp?v=2",(hard?"Goldshire":"Akali")+"-poses.webp?v=2"];if(!hard)list.push("BullParts.webp?v=2");list.forEach(function(s,i){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="assets/prime-1214a/stills/"+s;l.fetchPriority=i?"auto":"high";document.head.append(l)})})();</script>
+
+<meta name="description" content="Приватный сервер WoW 3.3.5a для соло-игры: старт на 110 в героическом T10, до 1000 доп. уровней, Mythic+, ранги до SSS. Реалмы CRAZY FUN и HARDMODE. Играть бесплатно.">
+<link rel="canonical" href="https://wow-prime.ru/"><!--i18n--><link rel="alternate" hreflang="ru" href="https://wow-prime.ru/"><link rel="alternate" hreflang="en" href="https://wow-prime.ru/?lang=en"><link rel="alternate" hreflang="x-default" href="https://wow-prime.ru/"><link rel="stylesheet" href="assets/css/i18n.css?v=20261205c"><script src="assets/js/i18n.js?v=20261205c" defer></script><!--/i18n-->
+<meta name="keywords" content="wow сервер 3.3.5a, приватный сервер wow, wotlk сервер, соло сервер wow, бесконечная прокачка, fun сервер wow, mythic+ 3.3.5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WoW Prime — Легенда без потолка">
+<meta name="twitter:image" content="https://wow-prime.ru/assets/art/og-01.jpg">
+<meta property="og:url" content="https://wow-prime.ru/">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#060914">
+<meta name="prime-status" content="/api/cab/status?population=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WoW Prime">
+<meta property="og:title" content="WoW Prime — Легенда без потолка">
+<meta property="og:description" content="Solo+ PvE на WotLK 3.3.5a: старт на 110 в героическом T10, доп. уровни до 1000, Mythic+ и ранги до SSS.">
+<meta property="og:image" content="https://wow-prime.ru/assets/art/og-01.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/ui/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/ui/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/ui/favicon-180.png">
+<link rel="preload" href="assets/fonts/cinzel-800-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="assets/fonts/forum-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="assets/css/main.css?v=20261114kb2">
+<link rel="stylesheet" href="assets/css/efir-live.css?v=20261103a">
+<script src="assets/js/efir-live.js?v=20261103a" defer=""></script>
+<script src="assets/prime-1214a/locale-c7853666-main.js" defer=""></script>
+<script src="assets/js/news.js?v=20261022a" defer=""></script>   <!-- WoW PRIME 16.11: «Хроники Prime» — свежие новости из API -->
+<link rel="stylesheet" href="assets/css/game-ui.css?v=20261203l">   <!-- WoW PRIME 03.12: «Загляни в игру», эфир, рулетка -->
+<script src="assets/prime-1214a/locale-95676800-game-ui.js" defer=""></script>
+<!-- Блоки без источника данных (data-need: босс, ивент, рекорд, статистика, предложение дня) скрыты атрибутом hidden,
+     main.js показывает их, только когда /api/cab/status прислал эти поля. main.css задаёт карточкам display:flex,
+     а он перебивает hidden — отсюда !important. Пока они скрыты, онлайн и кадастр делят ряд «Пульса мира» поровну.
+     Без босса и ивента (их API пока не шлёт) рекорд уходит в первый ряд, а статистика остаётся одна во втором —
+     растягиваем её полосой на всю ширину, а на планшете/телефоне рекорд — на оба столбца, иначе в сетке дыры. -->
+<style>
+[data-need][hidden]{display:none!important}
+@media (min-width:1041px){
+  .bento:not(:has(>[data-need]:not([hidden])))>.card{grid-column:span 6}
+  .b-boss[hidden]~.b-event[hidden]~.b-stats{grid-column:span 12}
+  .b-boss[hidden]~.b-event[hidden]~.b-stats .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:1040px){.b-event[hidden]~.b-record{grid-column:span 2}}
+</style>
+
+<script src="assets/js/track.js?v=20261128a" defer=""></script>
+<!-- Yandex.Metrika (WoW PRIME 12.11.2026: счётчик на всех страницах + цели registration / launcher_download) -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ym(113085945,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+var h=(a.getAttribute('href')||'').toLowerCase();if(h.indexOf('launcher')!==-1&&(h.indexOf('.exe')!==-1||h.indexOf('download')!==-1)){try{ym(113085945,'reachGoal','launcher_download');}catch(_){}}},true);
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/113085945" style="position:absolute;left:-9999px" alt=""></div></noscript>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://wow-prime.ru/#org","name":"WoW Prime","url":"https://wow-prime.ru/","logo":"https://wow-prime.ru/assets/ui/favicon-192.png","sameAs":["https://www.youtube.com/@wowprime_ru","https://www.twitch.tv/prime_wow","https://vk.com/wow_prime","https://discord.gg/Yq4yYGZ4k5","https://t.me/+SkL6bNzA0opkODEy"]},
+{"@type":"WebSite","@id":"https://wow-prime.ru/#site","url":"https://wow-prime.ru/","name":"WoW Prime","inLanguage":"ru","publisher":{"@id":"https://wow-prime.ru/#org"}},
+{"@type":"VideoGame","name":"WoW Prime","url":"https://wow-prime.ru/","description":"Приватный сервер World of Warcraft 3.3.5a (WotLK) для соло-игры: старт на 110 в героическом T10, до 1000 дополнительных уровней, Mythic+, ранги до SSS. Реалмы CRAZY FUN и HARDMODE.","genre":["MMORPG"],"gamePlatform":"Windows","inLanguage":"ru","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"publisher":{"@id":"https://wow-prime.ru/#org"},"image":"https://wow-prime.ru/assets/art/og-01.jpg"}
+]}
+</script>
+<link rel="stylesheet" href="assets/prime-1214a/home.css"><link rel="stylesheet" href="assets/prime-1214a/census-1215.css"><script defer src="assets/prime-desk-1214/home.js"></script></head>
+<body class="wpprime p-index"><div id="review"></div>
+<!-- Спрайт: иконки интерфейса -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><rect x="3" y="14" width="4" height="6" rx="1"></rect><rect x="17" y="14" width="4" height="6" rx="1"></rect></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path d="m22 3-9.5 18-2.5-8-8-2.5z"></path><path d="m22 3-12 10"></path></symbol>
+  <symbol id="i-forum" viewBox="0 0 24 24"><path d="M4 4h12v9H8l-4 3z"></path><path d="M8 16v1h8l4 3V8h-2"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"></path></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"></path></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M5 12v8h14v-8M12 8v12"></path><path d="M12 8S10.5 3 8 4s0 4 4 4zm0 0s1.5-5 4-4 0 4-4 4z"></path></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM12 4.3 21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z"></path></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"></path></symbol>
+</svg>
+
+<a class="skip-link" href="#main">К содержимому</a>
+
+<!-- ============ ШАПКА ============ -->
+<header class="nav" data-nav=""><div class="pv-bar"><a class="pv-brand" href="index.html" aria-label="WoW Prime"><img src="assets/ui/logo.webp" alt="">Prime</a>
+<nav class="pv-links" aria-label="Разделы">
+<a href="news.html">Новости</a>
+<div class="pv-drop"><button aria-expanded="false" type="button">Мир<span></span></button><div hidden=""><a href="world.html">Мир Prime</a><a href="index.html#realms">Сравнить реалмы</a><a href="crazy.html">Crazy Fun</a><a href="hardmode.html">Hardmode</a><a href="index.html#codex">Кодекс</a><a href="start.html">Как начать</a></div></div>
+<a href="ladder.html">Ладдер</a>
+<a href="shop.html">Магазин</a>
+<div class="pv-drop"><button aria-expanded="false" type="button">Сообщество<span></span></button><div hidden=""><a href="forum.html">Форум</a><a href="efir.html">Эфир</a><a href="ideas.html">Идеи</a><a href="bugs.html">Баг-трекер</a><a href="faq.html">FAQ</a></div></div>
+</nav><div class="pv-tools"><a class="pv-user" href="cabinet.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-2a8 7 0 0 1 16 0v2"></path></svg>Кабинет</a><button class="icon-btn burger" type="button" data-menu-open="" aria-label="Открыть меню" aria-controls="mmenu" aria-expanded="false"><svg width="20" height="20" aria-hidden="true"><use href="#i-menu"></use></svg></button></div></div></header>
+
+<main id="main">
+
+<!-- ============ ГЛАВНЫЙ ЭКРАН ============ -->
+<section class="gate">
+<div class="st-land"><img fetchpriority="high" alt=""></div><div class="motes old-fx" aria-hidden="true"></div>
+<div class="wrap"><div class="intro">
+<div class="edition">WORLD OF WARCRAFT<i></i><span>ЭПОХА СКВЕРНЫ</span></div>
+<h1>WoW <span>Prime</span></h1>
+<div class="motto">Два мира. Один аккаунт.</div>
+<div class="choices" role="group" aria-label="Выберите мир">
+<button data-world="0" aria-pressed="true"><img src="assets/ui/crest-crazy.webp" alt=""><span>Crazy Fun<small>110 уровень · T10</small></span></button><button data-world="1" aria-pressed="false"><img src="assets/ui/crest-hard.webp" alt=""><span>Hardmode<small>С 1 уровня · перки</small></span></button>
+</div>
+<div class="pitch" aria-live="polite"><p>Классы и таланты Легиона, охотник на демонов и ключи Mythic+. Начните в героическом T10 и доберитесь до ранга SSS.</p><p hidden="">Начните с первого уровня. Соберите свой набор перков, усиливайте героя поглощением предметов и испытайте себя в ключах.</p></div>
+<div class="enter"><a class="gold" href="start.html">Начать играть</a><a href="#realms">Сравнить миры ↓</a></div>
+</div></div></section>
+<section class="prime-hub" aria-label="Игровые миры и возможности">
+  <div class="census" role="group" aria-label="Число игроков и выбор мира">
+   <button class="census-world fel" data-pick="0" type="button" aria-pressed="true">
+  <img src="assets/ui/crest-crazy.webp" width="82" height="82" alt="">
+  <span class="world-name">Crazy Fun<small>110 уровень · T10</small></span>
+  <span class="world-count"><b data-bind="online.crazy">10</b><small>в игре</small></span>
+ </button>
+   <div class="census-core" data-mode="pending">
+    <span class="census-cap">Игроки</span>
+    <strong data-bind="online.total">51</strong>
+    <time class="census-time">—</time>
+    <span data-bind="populationAt" hidden></span><span data-bind="updatedAt" hidden>2026-12-25T21:40:00Z</span>
+   </div>
+   <button class="census-world ember" data-pick="1" type="button" aria-pressed="false">
+  <img src="assets/ui/crest-hard.webp" width="82" height="82" alt="">
+  <span class="world-name">Hardmode<small>С первого уровня</small></span>
+  <span class="world-count"><b data-bind="online.hardmode">41</b><small>в игре</small></span>
+ </button>
+  </div>
+  <div class="wrap relics">
+   <a class="relic legend" href="article.html?id=145">
+    <span class="relic-art"><img width="112" height="112" src="assets/art/feat-legend.webp" alt=""></span>
+    <strong>Классы Легиона</strong><span class="relic-desc">Специализации, таланты и искусность</span>
+    <span class="relic-action">Подробнее<svg viewBox="0 0 24 12" width="22" height="12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.3"/></svg></span>
+   </a>
+   <a class="relic mythic" href="ladder.html">
+    <span class="relic-art"><img width="112" height="112" src="assets/art/feat-mythic.webp" alt=""></span>
+    <strong>Mythic+ и ранги</strong><span class="relic-desc">Ранги от D до SSS<br>Рекорд ключа <b>+<span data-bind="record.key">666</span></b></span>
+    <span class="relic-action">Ладдер<svg viewBox="0 0 24 12" width="22" height="12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.3"/></svg></span>
+   </a>
+   <a class="relic estate" href="cadastre.html">
+    <span class="relic-art"><img width="112" height="112" src="assets/art/feat-estate.webp" alt=""></span>
+    <strong>Земельный кадастр</strong><span class="relic-desc">Фермы, шахты и таверны<br>На торгах <b data-bind="cadastre.auction">8</b></span>
+    <span class="relic-action">Кадастр<svg viewBox="0 0 24 12" width="22" height="12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.3"/></svg></span>
+   </a>
+   <a class="relic wardrobe" href="shop.html">
+    <span class="relic-art"><img width="112" height="112" src="assets/art/feat-wardrobe.webp" alt=""></span>
+    <strong>Примерочная</strong><span class="relic-desc">Доспехи, крылья и ездовые животные в 3D</span>
+    <span class="relic-action">Магазин<svg viewBox="0 0 24 12" width="22" height="12" aria-hidden="true"><path d="M1 6h21m-5-5 5 5-5 5" stroke="currentColor" fill="none" stroke-width="1.3"/></svg></span>
+   </a>
+  </div>
+  
+ </section>
+
+<!-- ============ ЗАГЛЯНИ В ИГРУ (WoW Prime 03.12.2026: окна клиента HARD/CRAZY; assets/css/game-ui.css, assets/js/game-ui.js) ============ -->
+<section class="section gx" id="game" data-gx="" data-realm="hard" hidden="">   <!-- 03.12: в разработке, виден только с ?gx=1 (см. game-ui.js) -->
+<div class="wrap">
+  <div class="sec-head">
+    <div class="sec-title"><p class="eyebrow">Без скачивания</p><h2 class="h2">Загляни <em>в игру</em></h2></div>
+    <div class="gx-switch" role="group" aria-label="Реалм">
+      <button type="button" data-realm-btn="hard" aria-pressed="true">HARDMODE</button>
+      <button type="button" data-realm-btn="crazy" aria-pressed="false">CRAZY FUN</button>
+    </div>
+  </div>
+
+  <div class="gx-screen">
+    <div class="gx-hud" aria-hidden="true">
+      <div class="gx-unit"><img src="/site/kb-icons/large/achievement_character_human_male.jpg" alt="" width="44" height="44" loading="lazy"><div><b>Ваш герой</b><div class="gx-hp"><i></i></div></div></div>
+      <div class="gx-zone">Мир: <b data-gx-realm-name="">HARDMODE</b> · <span data-gx-realm-tag="">с 1 уровня, бесконечная прокачка</span></div>
+    </div>
+
+    <div class="gx-stage">
+
+      <!-- HARD · Магазин (товары — из каталога /api/cab/catalog) -->
+      <div class="gw" data-win="shop" role="region" aria-label="Окно магазина">
+        <div class="gw-bar"><span>Магазин WoW Prime</span><small data-gs-realm="">HARDMODE</small></div>
+        <div class="gw-cols">
+          <div class="gw-side" data-gs-cats=""><button type="button" class="gw-tab is-on">Спец. предложения</button></div>
+          <div class="gw-main">
+            <div class="gs-grid" data-gs-items="">
+              <a class="gs-item" href="shop.html"><span class="gw-ico q-epic" style="background-image:url(/site/kb-icons/large/ability_mount_clockworkhorse.jpg)"></span><div><b class="t-epic">Боевой конь кошмаров</b><span>35 монет</span></div></a>
+              <a class="gs-item" href="shop.html"><span class="gw-ico q-epic" style="background-image:url(/site/kb-icons/large/inv_crate_02.jpg)"></span><div><b class="t-epic">Смена имени</b><span>14 монет</span></div></a>
+              <a class="gs-item" href="shop.html"><span class="gw-ico q-epic" style="background-image:url(/site/kb-icons/large/inv_cape_special_madscientist_d_01.jpg)"></span><div><b class="t-epic">Контейнер безумного алхимика</b><span>70 монет</span></div></a>
+            </div>
+            <p class="gw-note">Нажмите на товар — он появится в 3D справа. Весь каталог — в <a href="shop.html">магазине</a>.</p>
+          </div>
+          <div class="gx-stage3d gx-scene-shop"><span class="v3d-spin" aria-hidden="true"></span><div class="v3d-host" data-v3d="shop"></div><span class="v3d-badge" data-v3d-badge="shop">3D: выберите ездовое, питомца или вещь</span></div>
+        </div>
+      </div>
+
+      <!-- HARD · Перки (названия — из world_essentia.custom_perk_name) -->
+      <div class="gw" data-win="perks" role="region" aria-label="Окно перков" hidden="">
+        <div class="gw-bar"><span>Перки персонажа</span><small>около 400 перков</small></div>
+        <div class="gw-cols">
+          <div class="gw-side">
+            <button type="button" class="gw-tab is-on" data-pk="0">Атакующие</button>
+            <button type="button" class="gw-tab" data-pk="1">Защитные</button>
+            <button type="button" class="gw-tab" data-pk="2">Поддержка</button>
+            <button type="button" class="gw-tab" data-pk="3">Универсальные</button>
+            <button type="button" class="gw-tab" data-pk="4">Классовые ветки</button>
+          </div>
+          <div class="gw-main">
+            <div class="gp-list" data-pk-list=""></div>
+            <p class="gw-note">Перки открываются заданиями и растут рангами — персонаж сильнее с каждым днём.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HARD · Парикмахерская (3D-модель расы, причёски — геосеты модели) -->
+      <div class="gw" data-win="barber" role="region" aria-label="Окно парикмахерской" style="max-width:860px" hidden="">
+        <div class="gw-bar"><span>Парикмахерская</span><small>меняйте облик в любой момент</small></div>
+        <div class="gw-cols">
+          <div class="gx-stage3d gx-scene-barber"><span class="v3d-spin" aria-hidden="true"></span><div class="v3d-host" data-v3d="barber"></div><span class="v3d-badge" data-v3d-badge="barber">3D · загрузка</span></div>
+          <div class="gw-main" data-barber="">
+            <div class="gb-row"><span>Раса</span><span class="gb-pick"><button type="button" data-bb="race:-1" aria-label="Предыдущая раса">‹</button><span data-bb-v="race">Человек</span><button type="button" data-bb="race:1" aria-label="Следующая раса">›</button></span></div>
+            <div class="gb-row"><span>Пол</span><span class="gb-pick"><button type="button" data-bb="sex:-1" aria-label="Другой пол">‹</button><span data-bb-v="sex">Мужской</span><button type="button" data-bb="sex:1" aria-label="Другой пол">›</button></span></div>
+            <div class="gb-row"><span>Наряд</span><span class="gb-pick"><button type="button" data-bb="cls:-1" aria-label="Предыдущий наряд">‹</button><span data-bb-v="cls">Воин</span><button type="button" data-bb="cls:1" aria-label="Следующий наряд">›</button></span></div>
+            <div class="gb-row" data-bb-hair="" hidden=""><span>Причёска</span><span class="gb-pick"><button type="button" data-bb="hair:-1" aria-label="Предыдущая причёска">‹</button><span data-bb-v="hair">—</span><button type="button" data-bb="hair:1" aria-label="Следующая причёска">›</button></span></div>
+            <p class="gw-note">Модели и наряды — из клиента игры. Вращайте героя мышью, колесо — приближение.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HARD · Трансмогрификация (3D-примерка вещей из каталога) -->
+      <div class="gw" data-win="tmog" role="region" aria-label="Окно трансмогрификации" style="max-width:980px" hidden="">
+        <div class="gw-bar"><span>Трансмогрификация</span><small>как в Retail · примерка в 3D</small></div>
+        <div class="gw-cols">
+          <div class="gx-stage3d gx-scene-tmog"><span class="v3d-spin" aria-hidden="true"></span><div class="v3d-host" data-v3d="tmog"></div><span class="v3d-badge" data-v3d-badge="tmog">3D · загрузка</span></div>
+          <div class="gw-main">
+            <div class="gt-tabs" data-tm-cats=""><span>Облики</span></div>
+            <div class="gt-grid" data-tmog=""></div>
+            <p class="gw-note">Нажмите на облик — он наденется на героя. <button type="button" class="gt-reset" data-tm-reset="">Снять всё</button></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRAZY · Таланты -->
+      <div class="gw" data-win="talents" role="region" aria-label="Окно талантов" style="max-width:860px" hidden="">
+        <div class="gw-bar"><span>Таланты · классы Legion</span><small data-tl-spec="">Охотник на демонов · Истребление</small></div>
+        <div class="gw-cols">
+          <div class="gw-side" data-tl-classes=""></div>
+          <div class="gw-main" data-tl-rows=""></div>
+        </div>
+      </div>
+
+      <!-- CRAZY · Охотник на демонов -->
+      <div class="gw" data-win="dh" role="region" aria-label="Окно класса Охотник на демонов" style="max-width:840px" hidden="">
+        <div class="gw-bar"><span>Охотник на демонов</span><small>класс Legion на CRAZY FUN</small></div>
+        <div class="gw-cols">
+          <div class="gd-hero"><strong>Иллидари</strong><span style="font-size:15px;line-height:1.5;color:var(--body)">Двойной прыжок, планирование и метаморфоза — класса нет в обычном 3.3.5a.</span></div>
+          <div class="gw-main">
+            <div class="gd-specs"><div class="gd-spec is-on"><span class="lbl">Урон</span><b>Истребление</b></div><div class="gd-spec"><span class="lbl">Танк</span><b>Месть</b></div></div>
+            <div class="gd-skill"><span class="gw-ico" style="background-image:url(/site/kb-icons/large/ability_demonhunter_chaosstrike.jpg)"></span>Удар Хаоса</div>
+            <div class="gd-skill"><span class="gw-ico" style="background-image:url(/site/kb-icons/large/ability_demonhunter_eyebeam.jpg)"></span>Пронзающий взгляд</div>
+            <div class="gd-skill"><span class="gw-ico" style="background-image:url(/site/kb-icons/large/ability_demonhunter_felrush.jpg)"></span>Рывок Скверны</div>
+            <div class="gd-skill"><span class="gw-ico" style="background-image:url(/site/kb-icons/large/ability_demonhunter_doublejump.jpg)"></span>Двойной прыжок и планирование</div>
+            <div class="gd-skill"><span class="gw-ico" style="background-image:url(/site/kb-icons/large/ability_demonhunter_spectralsight.jpg)"></span>Призрачный взор</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRAZY · Артефакты (список — world2.lartifact) -->
+      <div class="gw" data-win="artifact" role="region" aria-label="Окно артефакта" hidden="">
+        <div class="gw-bar"><span>Артефакт</span><small data-ar-name="">Парные клинки Искусителя</small></div>
+        <div class="gw-cols">
+          <div class="gw-side" data-ar-list="" style="max-height:420px;overflow:auto"></div>
+          <div class="gw-main" style="background:radial-gradient(circle at 50% 40%,rgba(120,90,30,.35),transparent 65%)">
+            <div class="ga-web" data-ar-web=""></div>
+            <span class="lbl" style="color:var(--q-artifact)">Сила артефакта</span>
+            <div class="ga-bar" style="margin-top:8px"><i></i></div>
+            <p class="gw-note"><span data-ar-count="">36</span> артефактов Legion: у каждой специализации своё оружие с деревом особенностей.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRAZY · Боссы -->
+      <div class="gw" data-win="bosses" role="region" aria-label="Окно путеводителя по боссам" hidden="">
+        <div class="gw-bar"><span>Путеводитель по подземельям</span><small>CRAZY FUN</small></div>
+        <div class="gw-cols">
+          <div class="gw-side">
+            <button type="button" class="gw-tab is-on" data-boss="0">Падший Кенарий<br><small style="color:var(--muted)">испытание</small></button>
+            <button type="button" class="gw-tab" data-boss="1">Око Азшары<br><small style="color:var(--muted)">подземелье Legion</small></button>
+          </div>
+          <div class="gb-boss">
+            <strong data-boss-name="">Падший Кенарий</strong>
+            <span style="font-size:15px;line-height:1.55;color:var(--body)" data-boss-text="">Испытание в одиночку. Перезарядка — на аккаунт, её показывает Оракул.</span>
+            <span class="lbl">Добыча</span>
+            <div class="gb-loot"><span class="gw-ico q-epic" style="background-image:url(/site/kb-icons/large/inv_staff_2h_artifactnordrassil_d_01.jpg)"></span><span class="gw-ico q-epic" style="background-image:url(/site/kb-icons/large/spell_nature_starfall.jpg)"></span><span class="gw-ico q-rare" style="background-image:url(/site/kb-icons/large/trade_archaeology_titan_fragment.jpg)"></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <nav class="gx-bar" aria-label="Окна клиента">
+      <button type="button" data-open="shop" data-for="hard" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z M9 7a3 3 0 0 1 6 0"></path></svg>Магазин</button>
+      <button type="button" data-open="perks" data-for="hard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 6H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5z"></path></svg>Перки</button>
+      <button type="button" data-open="barber" data-for="hard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 14M18 6L6 20"></path><circle cx="6" cy="5" r="2"></circle><circle cx="18" cy="5" r="2"></circle></svg>Парикмахерская</button>
+      <button type="button" data-open="tmog" data-for="hard" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 3 4-3 5 4-3 4v10H6V11L3 7z"></path></svg>Трансмогрификация</button>
+      <button type="button" data-open="talents" data-for="crazy" aria-pressed="false" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v6M12 16v6M2 12h6M16 12h6"></path></svg>Таланты</button>
+      <button type="button" data-open="dh" data-for="crazy" aria-pressed="false" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c4 2 6 6 8 10 2-4 4-8 8-10M8 14l4 6 4-6"></path></svg>Охотник на демонов</button>
+      <button type="button" data-open="artifact" data-for="crazy" aria-pressed="false" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"></path></svg>Артефакты</button>
+      <button type="button" data-open="bosses" data-for="crazy" aria-pressed="false" hidden=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v4l-2 2v4H7v-4l-2-2z"></path><path d="M9 12h.01M15 12h.01"></path></svg>Боссы</button>
+    </nav>
+  </div>
+</div>
+</section>
+
+<!-- ============ ПУЛЬС МИРА ============ -->
+
+
+
+<!-- ============ ХРОНИКИ ============ -->
+<section class="section chronicles" id="chronicles">
+<div class="wrap">
+  <div class="sec-head">
+    <div class="sec-title"><p class="eyebrow">Новости</p><h2 class="h2">Хроники <em>Prime</em></h2></div>
+    <a class="link-more" href="news.html"><span>Все<span class="d-only"> новости</span></span><svg class="ico d-only" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+  </div>
+  <div class="news" data-news-home="">
+    <a class="news-main" href="article.html?id=249">
+      <div class="news-cover"><img src="/storage/images/news/upd-gu1225.jpg" alt="HARDMODE: общее обновление 25 декабря" width="900" height="600" loading="lazy" decoding="async"></div>
+      <span class="news-meta"><b>Новости</b> · 25.12.2026</span>
+      <span class="news-title">HARDMODE: общее обновление 25 декабря</span>
+      <span class="news-lead"><span class="d-only">Собственная арена для волн и мировых боссов, рубашки в трансмогрификации, новые настройки Кладбоши, бонусы Т8 для танков, обновлённый WIM и десятки исправлений по баг-репортам. Вступило в силу 25.12.2026 в 18:50 МСК.</span><span class="m-only">Собственная арена для волн и мировых боссов, рубашки в трансмогрификации, новые…</span></span>
+    </a>
+    <div class="news-list">
+      <a class="news-item" href="article.html?id=248"><span class="date-chip"><span class="num">25</span><small>дек</small></span><span class="news-item-body"><span class="realm-lbl c-neutral">Новости</span><span class="news-item-title">HARDMODE: пять новых подземелий открыты и уже в ключах</span></span></a>
+      <a class="news-item" href="article.html?id=247"><span class="date-chip"><span class="num">25</span><small>дек</small></span><span class="news-item-body"><span class="realm-lbl c-neutral">Новости</span><span class="news-item-title">HARDMODE: ещё три перка прокачиваются быстрее</span></span></a>
+      <a class="news-item d-only" href="article.html?id=246"><span class="date-chip"><span class="num">24</span><small>дек</small></span><span class="news-item-body"><span class="realm-lbl c-neutral">Новости</span><span class="news-item-title">HARDMODE: мировые боссы группой, Carnage и панель помощников</span></span></a>
+      <a class="news-item" href="article.html?id=245"><span class="date-chip"><span class="num">24</span><small>дек</small></span><span class="news-item-body"><span class="realm-lbl c-neutral">Новости</span><span class="news-item-title">HARDMODE: скоро — пять новых подземелий и новые награды</span></span></a>
+      <a class="news-item d-only" href="article.html?id=244"><span class="date-chip"><span class="num">24</span><small>дек</small></span><span class="news-item-body"><span class="realm-lbl c-neutral">Новости</span><span class="news-item-title">HARDMODE: исправлен перк «Восстанавливающий щит»</span></span></a>
+    </div>
+  </div>
+</div>
+</section><section class="section" id="realms">
+<div class="wrap">
+  <div class="sec-head">
+    <div class="sec-title"><p class="eyebrow">Реалмы</p><h2 class="h2">Два мира. <em>Один аккаунт.</em></h2></div>
+    <p class="sec-lead"><span class="d-only">Персонажи и прогресс у реалмов раздельные. Не знаете, что выбрать, — заведите героя на каждом, ограничений нет.</span><span class="m-only">Персонажи и прогресс раздельные — заведите героя на каждом.</span></p>
+  </div>
+
+  <!-- Десктоп: таблица сравнения -->
+  <div class="card compare d-only">
+    <div class="realm-movies"><button type="button" class="realm-preview compare-art" data-preview="crazy" aria-label="Смотреть · Бой с Акали"><video muted playsinline loop preload="none" data-poster="assets/prime-1214a/pov-arena.jpg"></video><span><b>Демо</b>Бой с Акали</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<button type="button" class="realm-preview compare-art" data-preview="hard" aria-label="Смотреть · Задание в Златоземье"><video muted playsinline loop preload="none" data-poster="assets/prime-1214a/pov-inn.jpg"></video><span><b>Демо</b>Задание в Златоземье</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+    <div class="compare-grid">
+      <div class="compare-corner"><span class="lbl">Сравнение</span><span class="compare-corner-title">Что отличает реалмы</span></div>
+      <div class="compare-head">
+        
+        <div class="compare-name"><img class="realm-crest realm-crest-v" src="assets/ui/crest-crazy.webp" alt="Герб реалма CRAZY FUN — фан-сервер WoW 3.3.5a со стартом на 110" width="160" height="160"><span><span>CRAZY FUN</span><small class="c-v-soft">комфорт и скорость</small></span></div>
+      </div>
+      <div class="compare-head">
+        
+        <div class="compare-name"><img class="realm-crest realm-crest-e" src="assets/ui/crest-hard.webp" alt="Герб реалма HARDMODE — сервер WoW 3.3.5a с бесконечной прокачкой" width="160" height="160"><span><span>HARDMODE</span><small class="c-e">сложность и эксперименты</small></span></div>
+      </div>
+
+      <div class="cmp-k">Старт персонажа</div><div class="cmp-v cv">Сразу 110 уровень в героическом T10</div><div class="cmp-v ce">Можно пройти прокачку с 1 уровня</div>
+      <div class="cmp-k">Квесты и добыча</div><div class="cmp-v cv">Облегчённые квесты, редкие предметы проще</div><div class="cmp-v ce">Собственный баланс и путь развития</div>
+      <div class="cmp-k">Главная система</div><div class="cmp-v cv">Mythic+, ранги D–SSS, заточка, хаб заданий у Медива</div><div class="cmp-v ce">400 перков, до 10 рангов</div>
+      <div class="cmp-k">Доход с владений</div><div class="cmp-v cv">Земельные марки: маунты, питомцы, звание</div><div class="cmp-v ce">Золото</div>
+      <div class="cmp-k">В магазине</div><div class="cmp-v cv">Экипировка и берсерки</div><div class="cmp-v ce">«Облики»</div>
+      <div class="cmp-k">Сейчас в игре</div><div class="cmp-v cv cmp-num"><span class="num c-v-soft" data-bind="online.crazy">10</span></div><div class="cmp-v ce cmp-num"><span class="num c-e" data-bind="online.hardmode">41</span></div>
+      <div class="cmp-k cmp-empty"></div><div class="cmp-v cv cmp-cta"><a class="btn-glass btn-md" href="start.html">Играть на CRAZY</a></div><div class="cmp-v ce cmp-cta"><a class="btn-glass btn-md" href="start.html">Играть на HARDMODE</a></div>
+    </div>
+  </div>
+
+  <!-- Мобильный: переключатель реалмов -->
+  <div class="realm-tabs m-only">
+    <div class="seg" role="tablist" aria-label="Реалм">
+      <button class="seg-btn is-on" type="button" role="tab" aria-selected="true" aria-controls="realm-crazy" data-realm-tab="crazy">CRAZY FUN</button>
+      <button class="seg-btn" type="button" role="tab" aria-selected="false" aria-controls="realm-hardmode" data-realm-tab="hardmode">HARDMODE</button>
+    </div>
+    <div class="card realm-card" id="realm-crazy" role="tabpanel">
+      <button type="button" class="realm-preview realm-card-art" data-preview="crazy" aria-label="Смотреть · Бой с Акали"><video muted playsinline loop preload="none" data-poster="assets/prime-1214a/pov-arena.jpg"></video><span><b>Демо</b>Бой с Акали</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      <div class="realm-card-head"><img class="realm-crest realm-crest-v" src="assets/ui/crest-crazy.webp" alt="Герб реалма CRAZY FUN — фан-сервер WoW 3.3.5a со стартом на 110" width="160" height="160"><span><span class="realm-card-name">CRAZY FUN</span><small class="c-v-soft">комфорт и скорость</small></span><span class="realm-card-online"><span class="num c-v-soft" data-bind="online.crazy">10</span><small>в игре</small></span></div>
+      <dl class="realm-card-rows">
+        <div><dt class="lbl">Старт</dt><dd>Сразу 110 уровень в героическом T10</dd></div>
+        <div><dt class="lbl">Квесты и добыча</dt><dd>Облегчённые квесты, редкие предметы проще</dd></div>
+        <div><dt class="lbl">Главная система</dt><dd>Mythic+, ранги D–SSS, заточка, хаб у Медива</dd></div>
+        <div><dt class="lbl">Доход с владений</dt><dd>Земельные марки: маунты, питомцы, звание</dd></div>
+        <div><dt class="lbl">В магазине</dt><dd>Экипировка и берсерки</dd></div>
+      </dl>
+      <div class="realm-card-cta"><a class="btn-glass btn-md btn-block" href="start.html">Играть на CRAZY</a></div>
+    </div>
+    <div class="card realm-card" id="realm-hardmode" role="tabpanel" hidden="">
+      <button type="button" class="realm-preview realm-card-art" data-preview="hard" aria-label="Смотреть · Задание в Златоземье"><video muted playsinline loop preload="none" data-poster="assets/prime-1214a/pov-inn.jpg"></video><span><b>Демо</b>Задание в Златоземье</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+      <div class="realm-card-head"><img class="realm-crest realm-crest-e" src="assets/ui/crest-hard.webp" alt="Герб реалма HARDMODE — сервер WoW 3.3.5a с бесконечной прокачкой" width="160" height="160"><span><span class="realm-card-name">HARDMODE</span><small class="c-e">сложность и эксперименты</small></span><span class="realm-card-online"><span class="num c-e" data-bind="online.hardmode">41</span><small>в игре</small></span></div>
+      <dl class="realm-card-rows">
+        <div><dt class="lbl">Старт</dt><dd>Можно пройти прокачку с 1 уровня</dd></div>
+        <div><dt class="lbl">Квесты и добыча</dt><dd>Собственный баланс и путь развития</dd></div>
+        <div><dt class="lbl">Главная система</dt><dd>400 перков, до 10 рангов</dd></div>
+        <div><dt class="lbl">Доход с владений</dt><dd>Золото</dd></div>
+        <div><dt class="lbl">В магазине</dt><dd>«Облики»</dd></div>
+      </dl>
+      <div class="realm-card-cta"><a class="btn-glass btn-md btn-block" href="start.html">Играть на HARDMODE</a></div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ============ ЭФИР (стримы — /api/cab/efir/live; полоса в «Пульсе» убрана, чтобы не дублировать) ============ -->
+<section class="section gx" data-realm="hard" data-gx-follow="" hidden="">   <!-- 03.12: в разработке, виден только с ?gx=1 -->
+<div class="wrap">
+  <div class="ef-row">
+    <div class="ef-main">
+      <div class="sec-head sec-head-tight"><div class="sec-title"><p class="eyebrow">Эфир Prime</p><h2 class="h2">В прямом <em>эфире</em></h2></div><a class="link-more" href="efir.html"><span>Все стримы</span><svg class="ico d-only" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      <div class="ef-grid" data-ef-grid=""><div class="ef-empty">Сейчас никто не в эфире. Загляните позже — или начните свой стрим.</div></div>
+      <div class="ef-invite">
+        <div><strong>Стримишь WoW? Играй с нами</strong><p>Твой эфир на сайте и в лаунчере, личная ссылка для зрителей и ступени за новобранцев — вплоть до процента от пожертвований.</p></div>
+        <a class="btn-glass btn-md" href="efir.html#program">Путь голоса</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ============ ДВА МИРА: СРАВНЕНИЕ ============ -->
+
+
+
+<!-- ============ КОДЕКС PRIME ============ -->
+<section class="section pv-codex" id="codex">
+<div class="wrap">
+  <div class="sec-head">
+    <div class="sec-title"><p class="eyebrow">Мир Prime</p><h2 class="h2">Кодекс <em>Prime</em></h2></div>
+    
+  </div>
+  <div class="pv-atlas">
+<a class="pv-focus" href="cadastre.html"><div class="pv-screen pv-art" data-scene="0"></div><div class="pv-caption"><span class="pv-place">01 / 08</span><h3>Земельный кадастр</h3><span class="pv-lead">Фермы, шахты, лесопилки и таверны — на торгах</span></div><span class="pv-go">↗</span></a>
+<div class="pv-list" role="group" aria-label="Разделы Кодекса"><button type="button" data-choice="0" aria-pressed="true" data-about="Фермы, шахты, лесопилки и таверны — на торгах" data-to="cadastre.html"><span class="pv-thumb pv-art" data-scene="0"></span><span>Земельный кадастр</span><b>›</b></button><button type="button" data-choice="1" aria-pressed="false" data-about="Звание, кольцо для переноса и +5% опыта рядом" data-to="world.html#marriage"><span class="pv-thumb pv-art" data-scene="1"></span><span>Свадьбы</span><b>›</b></button><button type="button" data-choice="2" aria-pressed="false" data-about="Ранги, Mythic+, заточка, перки и время в игре" data-to="ladder.html"><span class="pv-thumb pv-art" data-scene="2"></span><span>Ладдер</span><b>›</b></button><button type="button" data-choice="3" aria-pressed="false" data-about="Предметы, НПС, задания и заклинания сервера" data-to="https://wow-prime.ru/db"><span class="pv-thumb pv-art" data-scene="3"></span><span>База знаний</span><b>›</b></button><button type="button" data-choice="4" aria-pressed="false" data-about="26 000+ реплик полной русской озвучки" data-to="article.html?id=95"><span class="pv-thumb pv-art" data-scene="4"></span><span>Голоса Азерота</span><b>›</b></button><button type="button" data-choice="5" aria-pressed="false" data-about="22 задания для новичков на HARDMODE" data-to="article.html?id=90"><span class="pv-thumb pv-art" data-scene="5"></span><span>Путь Прайма</span><b>›</b></button><button type="button" data-choice="6" aria-pressed="false" data-about="Сезонные испытания и награды" data-to="article.html?id=129"><span class="pv-thumb pv-art" data-scene="6"></span><span>Горнило</span><b>›</b></button><button type="button" data-choice="7" aria-pressed="false" data-about="ElvUI, Details!, Bartender4 под Prime" data-to="addons.html"><span class="pv-thumb pv-art" data-scene="7"></span><span>Аддоны</span><b>›</b></button></div></div>
+</div>
+</section><section class="section pulse">
+<div class="wrap">
+  
+  <div class="bento">
+
+    
+
+    <!-- босс, ивент, рекорд и статистика: источника данных пока нет — main.js покажет карточки, когда поля появятся в статусе -->
+    <div class="card b-boss" data-need="boss.name" hidden="" hidden>
+      <div class="boss-portrait art art-e" data-art="b-01"><span class="tag tag-c">B-01</span></div>
+      <div class="b-boss-body">
+        <span class="lbl c-e">Мировой босс</span>
+        <span class="b-boss-name" data-bind="boss.name">—</span>
+        <span class="b-boss-loc d-only" data-bind="boss.location">—</span>
+        <span class="b-boss-status" data-boss-status=""><span class="dot"></span><span data-bind="boss.status">—</span></span>
+        <button class="btn-glass btn-xs d-only" type="button" data-remind=""><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-bell"></use></svg>Напомнить</button>
+      </div>
+    </div>
+
+    <div class="card b-event" data-need="event.name" hidden="" hidden>
+      <span class="lbl">Ивент через</span>
+      <div class="timer d-only" data-countdown="event">
+        <span><span class="num" data-t="d">00</span><small>дн</small></span>
+        <span><span class="num" data-t="h">00</span><small>ч</small></span>
+        <span><span class="num" data-t="m">00</span><small>мин</small></span>
+        <span><span class="num" data-t="s">00</span><small>сек</small></span>
+      </div>
+      <span class="num num-timer m-only" data-bind="event.countdown">00:00:00</span>
+      <span class="card-title" data-bind="event.name">—</span>
+      <span class="card-note"><span class="d-only">Ивент-монеты меняются у NPC на комплекты T12.</span><span class="m-only">монеты → T12</span></span>
+    </div>
+
+    
+
+    
+
+    <div class="visually-hidden" hidden=""></div>
+
+  </div>
+  
+  <!-- «Эфир Prime»: полоса видна, только пока кто-то из стримеров в эфире (assets/js/efir-live.js) -->
+  <a class="card efir-strip" href="efir.html" data-efir-strip="" hidden="">
+    <span class="efs-live">В эфире</span>
+    <span class="efs-avas" data-efs-avas=""></span>
+    <span class="efs-text"><b data-efs-name="">—</b><small data-efs-title=""></small></span>
+    <span class="efs-go"><span>Смотреть</span><svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+  </a>
+</div>
+</section>
+
+
+<!-- ============ РАНГИ И ЗАЛ СЛАВЫ ============ -->
+<section class="section">
+<div class="wrap split">
+  <div class="ranks">
+    <p class="eyebrow">Эпохальные ключи · CRAZY</p>
+    <h2 class="h2">Ранги <em>до SSS</em></h2>
+    <p class="text d-only">Снаряжение добывается в подземельях Mythic+, а личный прогресс закрепляется рангами. Ранг забирается у Медива после выполнения всех условий.</p>
+    <p class="text d-only">В Ранг-шопе у Хранителя наград Прайма — рецепты самоцветов, символы для всех классов и ранговые диадемы. Валюта — Эмблема Мифика.</p>
+    <p class="text m-only">Снаряжение добывается в Mythic+, а прогресс закрепляется рангами. Ранг забирается у Медива после выполнения условий; в Ранг-шопе — самоцветы, символы и диадемы.</p>
+    <div class="rank-row" role="img" aria-label="Ранги от D до SSS">
+      <span class="rank-emb re-d" style="--s:52px"><img src="assets/ui/ranks/d.webp" alt="" width="200" height="200"><b>D</b></span><span class="rank-emb re-c" style="--s:56px"><img src="assets/ui/ranks/c.webp" alt="" width="200" height="200"><b>C</b></span><span class="rank-emb re-b" style="--s:60px"><img src="assets/ui/ranks/b.webp" alt="" width="200" height="200"><b>B</b></span><span class="rank-emb re-a" style="--s:64px"><img src="assets/ui/ranks/a.webp" alt="" width="200" height="200"><b>A</b></span><span class="rank-emb re-s" style="--s:70px"><img src="assets/ui/ranks/s.webp" alt="" width="200" height="200"><b>S</b></span><span class="rank-emb re-ss" style="--s:76px"><img src="assets/ui/ranks/ss.webp" alt="" width="200" height="200"><b>SS</b></span><span class="rank-emb re-sss" style="--s:84px"><img src="assets/ui/ranks/sss.webp" alt="" width="200" height="200"><b>SSS</b></span>
+    </div>
+    <span class="rank-legend d-only">C Боец · B Ветеран · A Эксперт · S Гроссмейстер · SS Грандмастер · SSS Легенда</span>
+    <div class="d-only"><a class="btn-glass" href="ladder.html">Открыть ладдер</a></div>
+  </div>
+
+  <div class="card hall">
+    <div class="hall-head">
+      <div class="hall-title"><span class="lbl lbl-g d-only">Ладдер · соло-прогресс</span><span class="hall-name">Зал славы</span></div>
+      <div class="pill-switch" role="tablist" aria-label="Реалм ладдера">
+        <button type="button" role="tab" aria-selected="true" class="is-on" data-ladder-realm="crazy">CRAZY</button>
+        <button type="button" role="tab" aria-selected="false" data-ladder-realm="hardmode">HARDMODE</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="lad">
+        <thead><tr><th class="lad-pos">#</th><th>Персонаж</th><th class="lad-rank">Ранг</th><th class="lad-key">Лучший ключ</th><th class="lad-extra">Доп. ур.</th></tr></thead>
+        <tbody data-ladder="">
+          <tr class="top"><td class="lad-pos">1</td><td><span class="lad-who"><span class="lad-ava c-paladin"><img class="la-race" src="assets/ui/race/bloodelf-m.jpg" alt="" title="Кровавый эльф" width="56" height="56" loading="lazy"><img class="la-cls" src="assets/ui/class/paladin.jpg" alt="" title="Паладин" width="56" height="56" loading="lazy"></span><span class="lad-char"><b class="c-paladin">Sinapsis</b><small>Паладин<span class="d-only"> · Орда</span><span class="m-only"> · ключ +275</span></small></span></span></td><td class="lad-rank"><span class="rank-chip rank-chip-sss"><img class="rc-ico" src="assets/ui/ranks/sss.webp" alt="" width="200" height="200">SSS</span> <span class="lad-rank-name">Легенда</span></td><td class="lad-key">+275</td><td class="lad-extra">1 000</td></tr>
+          <tr class="top"><td class="lad-pos">2</td><td><span class="lad-who"><span class="lad-ava c-paladin"><img class="la-race" src="assets/ui/race/human-m.jpg" alt="" title="Человек" width="56" height="56" loading="lazy"><img class="la-cls" src="assets/ui/class/paladin.jpg" alt="" title="Паладин" width="56" height="56" loading="lazy"></span><span class="lad-char"><b class="c-paladin">Бустерок</b><small>Паладин<span class="d-only"> · Альянс</span><span class="m-only"> · ключ +254</span></small></span></span></td><td class="lad-rank"><span class="rank-chip rank-chip-sss"><img class="rc-ico" src="assets/ui/ranks/sss.webp" alt="" width="200" height="200">SSS</span> <span class="lad-rank-name">Легенда</span></td><td class="lad-key">+254</td><td class="lad-extra">346</td></tr>
+          <tr class="top"><td class="lad-pos">3</td><td><span class="lad-who"><span class="lad-ava c-paladin"><img class="la-race" src="assets/ui/race/bloodelf-m.jpg" alt="" title="Кровавый эльф" width="56" height="56" loading="lazy"><img class="la-cls" src="assets/ui/class/paladin.jpg" alt="" title="Паладин" width="56" height="56" loading="lazy"></span><span class="lad-char"><b class="c-paladin">Нескофе</b><small>Паладин<span class="d-only"> · Орда</span><span class="m-only"> · ключ +273</span></small></span></span></td><td class="lad-rank"><span class="rank-chip rank-chip-ss"><img class="rc-ico" src="assets/ui/ranks/ss.webp" alt="" width="200" height="200">SS</span> <span class="lad-rank-name">Грандмастер</span></td><td class="lad-key">+273</td><td class="lad-extra">1 000</td></tr>
+          <tr><td class="lad-pos">4</td><td><span class="lad-who"><span class="lad-ava c-warrior"><img class="la-race" src="assets/ui/race/dwarf-m.jpg" alt="" title="Дворф" width="56" height="56" loading="lazy"><img class="la-cls" src="assets/ui/class/warrior.jpg" alt="" title="Воин" width="56" height="56" loading="lazy"></span><span class="lad-char"><b class="c-warrior">Козя</b><small>Воин<span class="d-only"> · Альянс</span><span class="m-only"> · ключ +273</span></small></span></span></td><td class="lad-rank"><span class="rank-chip rank-chip-ss"><img class="rc-ico" src="assets/ui/ranks/ss.webp" alt="" width="200" height="200">SS</span> <span class="lad-rank-name">Грандмастер</span></td><td class="lad-key">+273</td><td class="lad-extra">163</td></tr>
+          <tr><td class="lad-pos">5</td><td><span class="lad-who"><span class="lad-ava c-paladin"><img class="la-race" src="assets/ui/race/draenei-f.jpg" alt="" title="Дренейка" width="56" height="56" loading="lazy"><img class="la-cls" src="assets/ui/class/paladin.jpg" alt="" title="Паладин" width="56" height="56" loading="lazy"></span><span class="lad-char"><b class="c-paladin">Клубника</b><small>Паладин<span class="d-only"> · Альянс</span><span class="m-only"> · ключ +191</span></small></span></span></td><td class="lad-rank"><span class="rank-chip rank-chip-ss"><img class="rc-ico" src="assets/ui/ranks/ss.webp" alt="" width="200" height="200">SS</span> <span class="lad-rank-name">Грандмастер</span></td><td class="lad-key">+191</td><td class="lad-extra">43</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hall-foot d-only"><span>Сортировка — по рангу, затем по очкам M+</span><a href="ladder.html">Весь ладдер →</a></div>
+  </div>
+  <a class="btn-glass btn-md btn-block m-only" href="ladder.html">Весь ладдер</a>
+</div>
+</section>
+
+
+<!-- ============ НАГРАДЫ ЗА ВЕРНОСТЬ ============ -->
+<section class="section">
+<div class="wrap">
+  <div class="sec-head"><div class="sec-title"><p class="eyebrow">Бонусы</p><h2 class="h2">Награды <em>за верность</em></h2></div></div>
+  <div class="tickets">
+    <div class="card ticket">
+      <div class="ticket-art rl-reel" data-rl-demo="" aria-hidden="true"></div>
+      <span class="notch notch-a" aria-hidden="true"></span><span class="notch notch-b" aria-hidden="true"></span>
+      <div class="ticket-body">
+        <span class="lbl c-v-soft">Голосование · MMOTOP</span>
+        <span class="ticket-title">Рулетка за голоса</span>
+        <ul class="ticket-list ticket-list-v">
+          <li>Один голос — один прокрут, копится до 7</li>
+          <li>7 дней подряд — сверху Токен мастерства ×3</li>
+          <li>Камни заточки и удачи, осколки, эмблемы льда</li>
+          <li>Редкий приз на CRAZY FUN — Шар дракона ур. 7</li>
+        </ul>
+        <div class="ticket-cta"><a class="etched etched-sun" href="vote.html"><img src="assets/ui/coin-vote.webp" alt="" width="23" height="23" loading="lazy">Голосовать</a><span class="muted2 fs-12">раз в сутки</span></div>
+      </div>
+    </div>
+    <div class="card ticket">
+      <div class="art ticket-art" data-art="t-02"><span class="tag">T-02</span></div>
+      <span class="notch notch-a" aria-hidden="true"></span><span class="notch notch-b" aria-hidden="true"></span>
+      <div class="ticket-body">
+        <span class="lbl lbl-g">Личный кабинет · Лояльность</span>
+        <span class="ticket-title">Путь покровителя</span>
+        <ul class="ticket-list">
+          <li>Каждый рубль пополнения — очко лояльности</li>
+          <li>15 уровней наград за сезон, сезон до 31 декабря</li>
+          <li>Вечный ранг от Бронзы до Легенды: +2…+10% донат-монет</li>
+          <li>Знаки покровителя — на редкости из Витрины</li>
+        </ul>
+        <div class="ticket-cta"><a class="etched" href="article.html?id=84"><img src="assets/ui/ico-help.webp" alt="" width="22" height="22" loading="lazy">Подробнее</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ============ ПУТЬ В ИГРУ ============ -->
+<section class="section" id="start">
+<div class="wrap">
+  <div class="start">
+<div class="steps-col">
+<div class="sec-head"><div class="sec-title"><p class="eyebrow">Начать играть</p><h2 class="h2">Путь <em>в игру</em></h2></div></div>
+  <ol class="voy-path">
+<li class="voy-step"><span class="voy-art" aria-hidden="true"><img src="assets/art/fi-rules.webp" width="72" height="72" alt="" loading="lazy"><b>1</b></span><div><h3>Создайте аккаунт</h3><p>Один логин для Crazy Fun и Hardmode.</p><a class="etched etched-sun" href="register.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" width="19" height="19" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-14v6m-3-3h6"/></svg>Регистрация</a></div></li>
+<li class="voy-step"><span class="voy-art" aria-hidden="true"><img src="assets/art/feat-mythic.webp" width="72" height="72" alt="" loading="lazy"><b>2</b></span><div><h3>Установите лаунчер</h3><p>Укажите папку с игрой 3.3.5a или выберите пустую папку для установки.</p></div></li>
+<li class="voy-step"><span class="voy-art" aria-hidden="true"><img src="assets/art/fi-questions.webp" width="72" height="72" alt="" loading="lazy"><b>3</b></span><div><h3>Выберите мир</h3><p>После входа в игру выберите реалм. У каждого мира свои герои и прогресс.</p></div></li>
+</ol>
+<nav class="voy-help" aria-label="Помощь игрокам"><a href="start.html"><img loading="lazy" src="assets/ui/ico-help.webp" alt="" width="21" height="21">Инструкция</a><a href="faq.html"><img loading="lazy" src="assets/ui/ico-news.webp" alt="" width="21" height="21">Вопросы и ответы</a><a href="addons.html"><img loading="lazy" src="assets/ui/ico-more.webp" alt="" width="21" height="21">Аддоны</a></nav>
+</div>
+<div class="card launcher">
+<div class="mini-mount"><a href="start.html#launcher"><img loading="lazy" src="assets/art/efir/hero.webp" alt="Лаунчер WoW Prime" width="720" height="300"></a></div>
+<div class="voy-download"><div><h3>Лаунчер <em>WoW Prime</em></h3><p>Windows 10 и 11 · Lite для Windows 7</p></div><a class="etched etched-sun" href="start.html#launcher"><svg class="ico" width="17" height="17" aria-hidden="true"><use href="#i-download"></use></svg>К загрузке</a></div>
+<details class="requirements"><summary>Системные требования</summary><div class="reqs">
+        <span class="lbl">Минимальные требования</span>
+        <dl>
+          <div><dt>Система</dt><dd>Windows 7 (32-бит)</dd></div>
+          <div><dt>Процессор</dt><dd>Intel Core i5-3450 / AMD FX-8300</dd></div>
+          <div><dt>Память</dt><dd>4 GB</dd></div>
+          <div><dt>Видеокарта</dt><dd>GTX 760 2 GB / RX 560 2 GB / UHD 630</dd></div>
+          <div><dt>Место</dt><dd>Около 40 ГБ для установки</dd></div>
+        </dl>
+      </div></details>
+    </div>
+  </div>
+</div>
+</section>
+
+
+<!-- ============ СООБЩЕСТВО ============ -->
+<section class="section section-last" id="community">
+<div class="wrap">
+  <div class="card community">
+    <div class="community-copy"><h2 class="h2 h2-sm">Сообщество <em>Prime</em></h2><p class="muted d-only">Почти всё проходится соло — но вместе быстрее и веселее.</p></div>
+    <div class="socials">
+      <a class="social" href="https://discord.gg/Yq4yYGZ4k5" rel="noopener"><span class="social-ico s-discord"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-discord"></use></svg></span><span><b>Discord</b><small>игроки и команда</small></span></a>
+      <a class="social" href="https://t.me/+SkL6bNzA0opkODEy" rel="noopener"><span class="social-ico s-telegram"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-telegram"></use></svg></span><span><b>Telegram</b><small>анонсы и обновления</small></span></a>
+      <a class="social" href="https://vk.com/wow_prime" rel="noopener"><span class="social-ico s-vk">VK</span><span><b>ВКонтакте</b><small>гайды, конкурсы, розыгрыши</small></span></a>
+      <a class="social" href="forum.html"><span class="social-ico s-forum"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-forum"></use></svg></span><span><b>Форум</b><small>обсуждения и баг-репорты</small></span></a>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="foot">
+<div class="wrap">
+  <div class="foot-mark" aria-hidden="true" data-foot-mark="">
+    <span class="fm-glow"></span>
+    <span class="fm-word"><span class="fm-l" style="--i:0">W<span class="fm-glint" style="--gd:0s"></span></span><span class="fm-l" style="--i:1">O</span><span class="fm-l" style="--i:2">W</span></span>
+    <span class="fm-word"><span class="fm-l" style="--i:3">P</span><span class="fm-l" style="--i:4">R</span><span class="fm-l" style="--i:5">I<span class="fm-glint" style="--gd:2.6s"></span></span><span class="fm-l" style="--i:6">M</span><span class="fm-l" style="--i:7">E<span class="fm-glint" style="--gd:4.4s"></span></span></span>
+    <span class="fm-line"></span>
+  </div>
+  <div class="foot-cols">
+    <div class="foot-col d-only"><span class="lbl lbl-g">Сервер</span><p>Solo+ PvE на World of Warcraft 3.3.5a. Реалмы CRAZY FUN и HARDMODE.</p></div>
+    <nav class="foot-col" aria-label="Игра"><span class="lbl lbl-g">Игра</span><a href="start.html">Как начать</a><a href="crazy.html">CRAZY FUN</a><a href="hardmode.html">HARDMODE</a><a href="solo.html">Соло-игра</a><a href="klass-dlya-solo.html">Кем играть соло</a><a href="klient-64.html">64-битный клиент</a><a href="world.html">О проекте</a><a href="addons.html">Аддоны</a><a href="news.html">Новости</a></nav>
+    <nav class="foot-col" aria-label="Мир"><span class="lbl lbl-g">Мир</span><a href="world.html">Мир Prime</a><a href="ladder.html">Ладдер</a><a href="cadastre.html">Земельный кадастр</a><a class="d-only" href="world.html#marriage">Свадьбы</a><a href="https://wow-prime.ru/db">База знаний</a></nav>
+    <nav class="foot-col" aria-label="Сообщество"><span class="lbl lbl-g">Сообщество</span><a href="https://discord.gg/Yq4yYGZ4k5" rel="noopener">Discord</a><a href="https://t.me/+SkL6bNzA0opkODEy" rel="noopener">Telegram</a><a href="https://vk.com/wow_prime" rel="noopener">ВКонтакте</a><a href="https://www.youtube.com/@wowprime_ru" rel="noopener">YouTube</a><a href="https://www.twitch.tv/prime_wow" rel="noopener">Twitch</a><a href="https://wow.mmotop.ru/servers/39165/votes/new" rel="noopener" target="_blank">Голосовать на MMOTOP</a><a href="forum.html">Форум</a><a href="efir.html">Эфир Prime</a><a href="faq.html">Вопросы и ответы</a><a href="ideas.html">Идеи и предложения</a><a href="bugs.html">Известные баги</a></nav>
+    <nav class="foot-col" aria-label="Документы"><span class="lbl lbl-g">Документы</span><a href="https://wow-prime.ru/rules" rel="noopener">Правила сервера</a><a href="https://wow-prime.ru/punishments" rel="noopener">Наказания</a><a href="https://wow-prime.ru/term" rel="noopener">Договор оферты</a><a href="https://wow-prime.ru/policy" rel="noopener">Политика конфиденциальности</a></nav>
+  </div>
+  <div class="foot-bottom"><span>© 2026 WoW Prime · фанатский проект</span><span>World of Warcraft® и Blizzard Entertainment® — товарные знаки Blizzard Entertainment, Inc.</span></div>
+</div>
+</footer>
+
+
+
+<!-- ============ НИЖНЯЯ ПАНЕЛЬ (мобильный) ============ -->
+<nav class="tabbar" aria-label="Нижняя панель">
+  <a class="tab is-on" href="index.html" aria-current="page"><img class="gico" src="assets/ui/ico-home.webp" alt="" width="26" height="26">Главная</a>
+  <a class="tab" href="news.html"><img class="gico" src="assets/ui/ico-news.webp" alt="" width="26" height="26">Новости</a>
+  <a class="tab-play" href="start.html" aria-label="Начать играть"><svg width="22" height="22" aria-hidden="true"><use href="#i-play"></use></svg></a>
+  <a class="tab" href="ladder.html"><img class="gico" src="assets/ui/ico-ladder.webp" alt="" width="26" height="26">Ладдер</a>
+  <button class="tab" type="button" data-menu-open="" aria-controls="mmenu" aria-expanded="false"><img class="gico" src="assets/ui/ico-more.webp" alt="" width="26" height="26">Ещё</button>
+</nav>
+
+<!-- ============ МОБИЛЬНОЕ МЕНЮ ============ -->
+<div class="mmenu" id="mmenu" role="dialog" aria-modal="true" aria-label="Меню" hidden="">
+  <div class="mmenu-head">
+    <span class="mmenu-logo"><img src="assets/ui/logo.webp" alt="WoW Prime — приватный сервер WoW 3.3.5a" width="36" height="36">PRIME</span><div class="lang-sw lang-sw-m" data-i18n-sw role="group" aria-label="Язык сайта"><svg class="lang-sw-ico" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><a href="?lang=ru" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">RU</a><a href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></div>
+    <button class="icon-btn" type="button" data-menu-close="" aria-label="Закрыть меню"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  </div>
+  <nav class="mmenu-body" aria-label="Меню">
+    <div class="tiles">
+      <a class="tile" href="news.html"><img class="gico" src="assets/ui/ico-news.webp" alt="" width="26" height="26">Новости</a>
+      <a class="tile" href="world.html"><img class="gico" src="assets/ui/ico-world.webp" alt="" width="26" height="26">Мир Prime</a>
+      <a class="tile" href="ladder.html"><img class="gico" src="assets/ui/ico-ladder.webp" alt="" width="26" height="26">Ладдер</a>
+      <a class="tile" href="shop.html"><img class="gico" src="assets/ui/ico-shop.webp" alt="" width="26" height="26">Магазин</a>
+      <a class="tile" href="vote.html"><img class="gico" src="assets/ui/ico-roulette.webp" alt="" width="26" height="26">Рулетка</a>
+      <a class="tile" href="faq.html"><img class="gico" src="assets/ui/ico-help.webp" alt="" width="26" height="26">Справка</a>
+      <a class="tile tile-wide" href="cabinet.html"><img class="gico" src="assets/ui/ico-community.webp" alt="" width="26" height="26">Личный кабинет</a>
+    </div>
+    <div class="mmenu-group">
+      <span class="mmenu-label">Мир Prime</span>
+      <a class="sub" href="cadastre.html">Земельный кадастр<small><span data-bind="cadastre.auction">8</span> на торгах</small></a>
+      <a class="sub" href="world.html#marriage">Свадьбы</a>
+      <a class="sub" href="https://wow-prime.ru/db">База знаний</a>
+      <a class="sub" href="addons.html">Аддоны</a>
+    </div>
+    <div class="mmenu-group">
+      <span class="mmenu-label">Сообщество</span>
+      <a class="sub mm-efir" href="efir.html">Эфир Prime<small data-efir-mm="">стримы игроков</small></a>
+      <a class="sub" href="ideas.html">Идеи и предложения</a>
+      <a class="sub" href="bugs.html">Известные баги</a>
+      <div class="mmenu-socials">
+        <a class="s-discord" href="https://discord.gg/Yq4yYGZ4k5" rel="noopener" aria-label="Discord"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-discord"></use></svg></a>
+        <a class="s-telegram" href="https://t.me/+SkL6bNzA0opkODEy" rel="noopener" aria-label="Telegram"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-telegram"></use></svg></a>
+        <a class="s-vk" href="https://vk.com/wow_prime" rel="noopener" aria-label="ВКонтакте">VK</a>
+        <a class="s-forum" href="forum.html" aria-label="Форум"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#i-forum"></use></svg></a>
+      </div>
+    </div>
+    <button class="music-row" type="button" data-music="" aria-pressed="false" aria-label="Музыка: Legends of Azeroth"><img class="gico" src="assets/ui/ico-music.webp" alt="" width="26" height="26"><span>Legends of Azeroth</span><small data-music-volume="">30%</small></button>
+  </nav>
+  <div class="mmenu-foot">
+    <div class="row-between fs-12 muted"><span><span class="c-ok">●</span> <span data-bind="online.total">51</span> в игре</span><span>CRAZY <b class="c-v-soft" data-bind="online.crazy">10</b> · HARDMODE <b class="c-e" data-bind="online.hardmode">41</b></span></div>
+    <a class="btn-prime btn-block" href="start.html">Начать играть</a>
+    <div class="mmenu-auth"><a class="btn-glass btn-md" href="login.html">Вход</a><a class="btn-glass btn-md" href="register.html">Регистрация</a></div>
+  </div>
+</div>
+
+</body></html>
