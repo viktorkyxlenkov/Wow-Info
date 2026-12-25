@@ -500,6 +500,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .realm-lbl.c-crazy{color:var(--crazy-2)}
 .realm-lbl.c-hard{color:var(--hard-2)}
+.realm-lbl.c-classic{color:#8ee6a8}
+.realm-lbl.c-shop{color:#d0b3ff}
+.realm-lbl.c-neutral{color:var(--gold)}
 
 /* ===== Сравнение реалмов ===== */
 .compare{overflow:hidden;border-radius:14px}
@@ -933,6 +936,10 @@ table.lad{width:100%;border-collapse:collapse;min-width:460px}
 .article-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .article-meta time{color:var(--muted-2)}
 .article-lead{font-size:17px;line-height:1.7;color:#e9e4d8;padding-left:16px;border-left:2px solid var(--gold-3)}
+.article-source{font-size:12.5px;line-height:1.6;color:var(--muted-2)}
+.article-source a{display:inline-flex;align-items:center;gap:5px;color:var(--gold);border-bottom:1px dashed rgba(233,201,138,.4);transition:color .2s,border-color .2s}
+.article-source a:hover{color:var(--gold-2);border-color:var(--gold-2)}
+.article-source svg{width:13px;height:13px;flex:none}
 .article-body{display:flex;flex-direction:column;gap:16px;margin-top:24px;font-size:16px;line-height:1.8;color:var(--body)}
 .article-body h2{font:400 26px/1.25 var(--serif);color:#f7f1e3;margin-top:10px}
 .article-body ul{display:flex;flex-direction:column;gap:8px;margin:2px 0}

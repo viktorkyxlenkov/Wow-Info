@@ -64,6 +64,14 @@
       .replace(/"/g, '&quot;');
   }
 
+  function newsTagClass(cat) {
+    if (cat === 'update') return 'c-crazy';
+    if (cat === 'patch') return 'c-hard';
+    if (cat === 'classic') return 'c-classic';
+    if (cat === 'shop') return 'c-shop';
+    return 'c-neutral';
+  }
+
   /* ===== Тост ===== */
   let toastTimer = null;
   function toast(message) {
@@ -359,8 +367,8 @@
       const q = (search ? search.value : '').trim().toLowerCase();
       let visible = 0;
       cards.forEach((card) => {
-        const realm = card.getAttribute('data-realm') || '';
-        const matchFilter = activeFilter === 'all' || realm === activeFilter;
+        const cat = card.getAttribute('data-cat') || card.getAttribute('data-realm') || '';
+        const matchFilter = activeFilter === 'all' || cat === activeFilter;
         const matchSearch = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
         const show = matchFilter && matchSearch;
         card.hidden = !show;
@@ -391,7 +399,7 @@
     const id = Number(params.get('id'));
     const item = news.find((n) => n.id === id) || news[0];
 
-    const realmLbl = item.tag === 'CRAZY FUN' ? 'c-crazy' : item.tag === 'HARDMODE' ? 'c-hard' : 'c-neutral';
+    const tagLbl = newsTagClass(item.cat);
     document.title = item.title + ' — WoW-Info';
 
     const cover = $('#articleCover');
@@ -402,13 +410,23 @@
 
     const meta = $('#articleMeta');
     if (meta) {
-      meta.innerHTML = '<span class="realm-lbl ' + realmLbl + '">' + escapeHtml(item.tag) + '</span>' +
+      meta.innerHTML = '<span class="realm-lbl ' + tagLbl + '">' + escapeHtml(item.tag) + '</span>' +
         '<i>·</i><time>' + escapeHtml(item.date) + '</time>';
     }
     const title = $('#articleTitle');
     if (title) title.textContent = item.title;
     const lead = $('#articleLead');
     if (lead) lead.textContent = item.lead;
+
+    const source = $('#articleSource');
+    if (source) {
+      if (item.source && item.source.url) {
+        source.innerHTML = 'Источник: <a href="' + escapeHtml(item.source.url) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(item.source.name) + '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-external"></use></svg></a>';
+      } else {
+        source.hidden = true;
+      }
+    }
 
     const body = $('#articleBody');
     if (body) {
@@ -427,7 +445,7 @@
     if (related) {
       const others = news.filter((n) => n.id !== item.id).slice(0, 3);
       related.innerHTML = others.map((n) => {
-        const lbl = n.tag === 'CRAZY FUN' ? 'c-crazy' : n.tag === 'HARDMODE' ? 'c-hard' : 'c-neutral';
+        const lbl = newsTagClass(n.cat);
         return '<a class="related-item" href="article.html?id=' + n.id + '">' +
           '<span class="rel-art art scene-' + n.scene + '"></span>' +
           '<span><span class="realm-lbl ' + lbl + '">' + escapeHtml(n.tag) + '</span>' +
