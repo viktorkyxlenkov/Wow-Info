@@ -353,6 +353,62 @@
     setInterval(tick, 1000);
   }
 
+  /* ===== Слайдер главной ===== */
+  function initHeroSlider() {
+    const section = $('.s1');
+    if (!section) return;
+    const slides = $$('.s1-slide', section);
+    const thumbs = $$('.s1-thumb', section);
+    if (!slides.length) return;
+    const counter = $('.s1-count b', section);
+    const DELAY = 5600;
+    let current = 0;
+    let timer = null;
+
+    function restart() {
+      clearInterval(timer);
+      if (section.classList.contains('is-paused')) return;
+      timer = setInterval(() => show(current + 1), DELAY);
+    }
+
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+      thumbs.forEach((thumb, i) => {
+        const on = i === current;
+        if (on && thumb.classList.contains('is-active')) {
+          thumb.classList.remove('is-active');
+          void thumb.offsetWidth;
+        }
+        thumb.classList.toggle('is-active', on);
+      });
+      if (counter) counter.textContent = String(current + 1).padStart(2, '0');
+      restart();
+    }
+
+    const prev = $('.s1-arrow.prev', section);
+    const next = $('.s1-arrow.next', section);
+    if (prev) prev.addEventListener('click', () => show(current - 1));
+    if (next) next.addEventListener('click', () => show(current + 1));
+    thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => show(i)));
+
+    section.addEventListener('mouseenter', () => {
+      section.classList.add('is-paused');
+      clearInterval(timer);
+    });
+    section.addEventListener('mouseleave', () => {
+      section.classList.remove('is-paused');
+      show(current);
+    });
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    restart();
+  }
+
   /* ===== Новости: фильтры и поиск ===== */
   function initNewsPage() {
     const grid = $('#newsGrid');
@@ -665,6 +721,7 @@
     initLadder();
     initRealmTabs();
     initCountdown();
+    initHeroSlider();
     initNewsPage();
     initArticlePage();
     initShop();

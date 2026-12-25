@@ -45,95 +45,86 @@
 <main>
   <h1 class="tl-sr">Новости World of Warcraft — WoW-Info</h1>
 
-  <!-- ============ ЛЕНТА НОВОСТЕЙ ============ -->
-  <section class="tl-board" aria-label="Лента новостей World of Warcraft">
-    <div class="wrap tl-layout">
-      <div class="tl-feed">
-        <div class="tl-feed-head">
-          <h2>Лента новостей</h2>
-          <span>Декабрь 2026 · все рубрики</span>
-        </div>
-        <div class="tl-items">
-          <a class="tl-item is-patch" href="article.html?id=248">
-            <span class="tl-date"><b>22</b><small>дек</small></span>
-            <span class="tl-axis"><i></i></span>
-            <span class="tl-body">
-              <small>Патчи</small>
-              <b>Горячие исправления 21 декабря: Midnight, Classic и Hardcore</b>
-              <span>Правки PvP, подземелий и классов — одним списком</span>
-            </span>
-          </a>
-          <a class="tl-item" href="article.html?id=247">
-            <span class="tl-date"><b>18</b><small>дек</small></span>
-            <span class="tl-axis"><i></i></span>
-            <span class="tl-body">
-              <small>Обновления</small>
-              <b>WoW Weekly: Hardcore, финал сезона Midnight и Торговый пост</b>
-              <span>Дайджест недели: даты, события и награды января</span>
-            </span>
-          </a>
-          <a class="tl-item is-classic" href="article.html?id=244">
-            <span class="tl-date"><b>16</b><small>дек</small></span>
-            <span class="tl-axis"><i></i></span>
-            <span class="tl-body">
-              <small>Классика</small>
-              <b>Hardcore в WoW: Forever стартует 4 февраля</b>
-              <span>Одна жизнь на персонажа — правила и награды сезона</span>
-            </span>
-          </a>
-          <a class="tl-item is-event" href="article.html?id=243">
-            <span class="tl-date"><b>15</b><small>дек</small></span>
-            <span class="tl-axis"><i></i></span>
-            <span class="tl-body">
-              <small>События</small>
-              <b>Зимний Покров: подарки под деревом с 25 декабря</b>
-              <span>Праздничные квесты, игрушки и награды до 2 января</span>
-            </span>
-          </a>
-          <a class="tl-item" href="article.html?id=242">
-            <span class="tl-date"><b>14</b><small>дек</small></span>
-            <span class="tl-axis"><i></i></span>
-            <span class="tl-body">
-              <small>Обновления</small>
-              <b>Eclipse перенесён на середину февраля</b>
-              <span>Обращение команды WoW и новые сроки патча 12.2</span>
-            </span>
-          </a>
-        </div>
-        <div class="tl-more">
-          <a href="news.html">Показать ещё 7 материалов →</a>
-          <span>Стр. 1 из 3</span>
-        </div>
+  <!-- ============ СЛАЙДЕР ГЛАВНЫХ ТЕМ ============ -->
+  <section class="s1" aria-label="Главные новости World of Warcraft">
+    <div class="wrap">
+      <div class="s1-stage">
+        <article class="s1-slide is-active">
+          <img src="Img/hero/wow-midnight-keyart.jpg" alt="World of Warcraft: Midnight" width="1600" height="1000" fetchpriority="high">
+          <div class="s1-shade" aria-hidden="true"></div>
+          <div class="s1-top"><span class="s1-chip">Обновления</span><span class="s1-date">14.12.2026</span></div>
+          <div class="s1-copy">
+            <span class="s1-kicker">Главная история</span>
+            <h2>Eclipse перенесён на середину февраля — обращение команды WoW</h2>
+            <p>Ион Хаззикостас объяснил перенос патча 12.2 и рассказал, как команда будет менять график обновлений.</p>
+            <a class="s1-btn" href="article.html?id=242">Читать материал →</a>
+          </div>
+        </article>
+
+        <article class="s1-slide">
+          <img class="s1-pos-top" src="Img/hero/wow-midnight-xalatath.jpg" alt="World of Warcraft: Midnight — Ксалатат" width="1920" height="3312">
+          <div class="s1-shade" aria-hidden="true"></div>
+          <div class="s1-top"><span class="s1-chip">Патчи</span><span class="s1-date">22.12.2026</span></div>
+          <div class="s1-copy">
+            <span class="s1-kicker">Свежий патч</span>
+            <h2>Горячие исправления 21 декабря: Midnight, Classic и Hardcore</h2>
+            <p>Правки PvP, подземелий и классов для Midnight и классических версий игры — одним списком.</p>
+            <a class="s1-btn" href="article.html?id=248">Читать материал →</a>
+          </div>
+        </article>
+
+        <article class="s1-slide">
+          <img src="Img/news/eversong.jpg" alt="World of Warcraft: Forever" width="1600" height="900">
+          <div class="s1-shade" aria-hidden="true"></div>
+          <div class="s1-top"><span class="s1-chip">Классика</span><span class="s1-date">16.12.2026</span></div>
+          <div class="s1-copy">
+            <span class="s1-kicker">Сезон стартует</span>
+            <h2>Hardcore в WoW: Forever стартует 4 февраля</h2>
+            <p>Одна жизнь на персонажа, новые правила сезона и награды, которые можно забрать до финала.</p>
+            <a class="s1-btn" href="article.html?id=244">Читать материал →</a>
+          </div>
+        </article>
+
+        <article class="s1-slide">
+          <img src="Img/news/quelthalas.jpg" alt="Луносвет в World of Warcraft" width="1600" height="900">
+          <div class="s1-shade" aria-hidden="true"></div>
+          <div class="s1-top"><span class="s1-chip">События</span><span class="s1-date">15.12.2026</span></div>
+          <div class="s1-copy">
+            <span class="s1-kicker">Праздник в Азероте</span>
+            <h2>Зимний Покров: подарки под деревом с 25 декабря</h2>
+            <p>Праздничные квесты, игрушки и награды до 2 января — что успеть забрать в этом году.</p>
+            <a class="s1-btn" href="article.html?id=243">Читать материал →</a>
+          </div>
+        </article>
+
+        <article class="s1-slide">
+          <img src="Img/news/wow-weekly.jpg" alt="WoW Weekly" width="800" height="800">
+          <div class="s1-shade" aria-hidden="true"></div>
+          <div class="s1-top"><span class="s1-chip">Дайджест</span><span class="s1-date">18.12.2026</span></div>
+          <div class="s1-copy">
+            <span class="s1-kicker">WoW Weekly № 51</span>
+            <h2>Главное за неделю: Hardcore, финал сезона Midnight и Торговый пост</h2>
+            <p>Коротко о датах января, событиях и наградах, которые нельзя пропустить.</p>
+            <a class="s1-btn" href="article.html?id=247">Читать материал →</a>
+          </div>
+        </article>
+
+        <div class="s1-count" aria-live="polite"><b>01</b> / 05</div>
+        <button class="s1-arrow prev" type="button" aria-label="Предыдущий слайд">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+        </button>
+        <button class="s1-arrow next" type="button" aria-label="Следующий слайд">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg>
+        </button>
       </div>
 
-      <aside class="tl-side" aria-label="Популярное и темы">
-        <a class="tl-side-search" href="news.html">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="Img/icons.svg#i-search"></use></svg>Найти новость или гайд
-        </a>
-        <div class="tl-box">
-          <h3>Популярное за неделю</h3>
-          <div class="tl-pop">
-            <a href="article.html?id=242"><b>01</b><span>Eclipse перенесён на середину февраля</span></a>
-            <a href="article.html?id=244"><b>02</b><span>Hardcore в WoW: Forever — правила сезона</span></a>
-            <a href="article.html?id=245"><b>03</b><span>Зимние скидки до 50% до 5 января</span></a>
-          </div>
-        </div>
-        <a class="tl-box tl-patchday" href="article.html?id=242">
-          <h3>Патч-день</h3>
-          <b class="tl-pd-name">Eclipse · 12.2</b>
-          <p>Середина февраля 2027 — новая дата выхода обновления.</p>
-          <span class="tl-bar"><i></i></span>
-          <small>Готовность пути: 68%</small>
-        </a>
-        <div class="tl-tags">
-          <a class="is-hot" href="news.html?q=Midnight">Midnight</a>
-          <a href="news.html?q=Hardcore">Hardcore</a>
-          <a href="news.html?q=12.2">Патч 12.2</a>
-          <a href="news.html?q=Зимний">Зимний Покров</a>
-          <a href="news.html?q=Forever">WoW: Forever</a>
-          <a href="news.html?q=Торговый">Торговый пост</a>
-        </div>
-      </aside>
+      <div class="s1-thumbs">
+        <button class="s1-thumb is-active" type="button"><img src="Img/hero/wow-midnight-keyart.jpg" alt="" width="52" height="38" loading="lazy"><span>Eclipse перенесён на середину февраля</span><i></i></button>
+        <button class="s1-thumb" type="button"><img class="s1-pos-top" src="Img/hero/wow-midnight-xalatath.jpg" alt="" width="52" height="38" loading="lazy"><span>Горячие исправления 21 декабря</span><i></i></button>
+        <button class="s1-thumb" type="button"><img src="Img/news/eversong.jpg" alt="" width="52" height="38" loading="lazy"><span>Hardcore в WoW: Forever — 4 февраля</span><i></i></button>
+        <button class="s1-thumb" type="button"><img src="Img/news/quelthalas.jpg" alt="" width="52" height="38" loading="lazy"><span>Зимний Покров: подарки с 25 декабря</span><i></i></button>
+        <button class="s1-thumb" type="button"><img src="Img/news/wow-weekly.jpg" alt="" width="52" height="38" loading="lazy"><span>WoW Weekly № 51</span><i></i></button>
+      </div>
     </div>
   </section>
 
