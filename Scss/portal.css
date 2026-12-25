@@ -1294,8 +1294,7 @@ table.lad{width:100%;border-collapse:collapse;min-width:460px}
 .s1{padding:16px 0 26px;border-bottom:1px solid var(--line)}
 .s1-stage{
   position:relative;height:412px;border-radius:16px;overflow:hidden;
-  border:1px solid rgba(255,255,255,.11);background:#0b1222;
-  box-shadow:0 28px 70px rgba(0,0,0,.4);
+  background:transparent;
 }
 .s1-slide{
   position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;
@@ -1305,6 +1304,8 @@ table.lad{width:100%;border-collapse:collapse;min-width:460px}
 .s1-slide img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
   transform:scale(1.06);transition:transform 6s ease;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.28) 5%,rgba(0,0,0,.68) 12%,rgba(0,0,0,.95) 20%,#000 26%,#000 74%,rgba(0,0,0,.95) 80%,rgba(0,0,0,.68) 88%,rgba(0,0,0,.28) 95%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.28) 5%,rgba(0,0,0,.68) 12%,rgba(0,0,0,.95) 20%,#000 26%,#000 74%,rgba(0,0,0,.95) 80%,rgba(0,0,0,.68) 88%,rgba(0,0,0,.28) 95%,rgba(0,0,0,0) 100%);
 }
 .s1-slide img.s1-pos-top{object-position:50% 10%}
 .s1-slide.is-active img{transform:scale(1)}
@@ -1313,6 +1314,8 @@ table.lad{width:100%;border-collapse:collapse;min-width:460px}
   background:
     linear-gradient(90deg,rgba(5,8,16,.92) 0%,rgba(5,8,16,.66) 42%,rgba(5,8,16,.12) 78%),
     linear-gradient(180deg,rgba(5,8,16,.42) 0%,transparent 34%,rgba(5,8,16,.72) 100%);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.3) 5%,rgba(0,0,0,.72) 12%,rgba(0,0,0,.96) 20%,#000 26%,#000 74%,rgba(0,0,0,.96) 80%,rgba(0,0,0,.72) 88%,rgba(0,0,0,.3) 95%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.3) 5%,rgba(0,0,0,.72) 12%,rgba(0,0,0,.96) 20%,#000 26%,#000 74%,rgba(0,0,0,.96) 80%,rgba(0,0,0,.72) 88%,rgba(0,0,0,.3) 95%,rgba(0,0,0,0) 100%);
 }
 .s1-top{position:absolute;top:20px;left:24px;right:24px;z-index:2;display:flex;align-items:center;gap:10px}
 .s1-chip{
@@ -1351,7 +1354,11 @@ table.lad{width:100%;border-collapse:collapse;min-width:460px}
 .s1-arrow.next{right:20px}
 .s1-arrow svg{width:17px;height:17px}
 
-.s1-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.s1-thumbs{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 2.5%,#000 7%,#000 93%,rgba(0,0,0,.45) 97.5%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 2.5%,#000 7%,#000 93%,rgba(0,0,0,.45) 97.5%,rgba(0,0,0,0) 100%);
+}
 .s1-thumb{
   position:relative;display:flex;align-items:center;gap:9px;padding:7px 9px;text-align:left;
   border-radius:10px;border:1px solid rgba(255,255,255,.08);background:#0b1220;color:#b9c4d9;
