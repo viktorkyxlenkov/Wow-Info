@@ -1,0 +1,145 @@
+/* WoW-Info — базовые стили и шапка сайта */
+
+:root{
+  --bg:#070c18;
+  --panel:#0b1220;
+  --line:rgba(255,255,255,.1);
+  --gold:#f3d599;
+  --gold-2:#dcb374;
+  --text:#eef1f7;
+  --soft:#b9c4d9;
+  --muted:#7c8aa5;
+  --sans:'Golos Text',system-ui,sans-serif;
+  --serif:'Forum',serif;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.6 var(--sans);
+}
+
+a{text-decoration:none;color:inherit}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* ===== Шапка ===== */
+.hd{
+  background:radial-gradient(70% 140% at 50% 0%,#12203a,#090f1c 72%);
+  border-bottom:1px solid var(--line);
+}
+
+.hd-in{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:20px;
+  height:78px;
+}
+
+.hd-nav{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font:600 13px var(--sans);
+  color:var(--soft);
+  white-space:nowrap;
+}
+
+.hd-nav.l{justify-content:flex-end}
+.hd-nav.r{justify-content:flex-start}
+.hd-nav a:hover{color:var(--gold)}
+
+.hd-crest{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  border:1px solid rgba(243,213,153,.35);
+  border-radius:50%;
+  background:#0b1526;
+}
+
+.hd-crest svg{width:23px;height:23px}
+
+.hd-btn{
+  padding:8px 14px;
+  border-radius:8px;
+  background:linear-gradient(180deg,#f7e3b4,var(--gold-2));
+  color:#17130b;
+  font:700 12px var(--sans);
+  white-space:nowrap;
+}
+
+.hd-btn:hover{filter:brightness(1.07)}
+
+.hd-live{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font:700 10.5px var(--sans);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#8ee6a8;
+  white-space:nowrap;
+}
+
+.hd-live i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#8ee6a8;
+  box-shadow:0 0 0 3px rgba(142,230,168,.16);
+}
+
+/* ===== Главный блок ===== */
+.hero{padding:78px 0 96px}
+
+.hero p.k{
+  margin:0 0 10px;
+  font:700 11px var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+.hero h1{
+  margin:0 0 16px;
+  font:400 clamp(32px,5vw,54px)/1.08 var(--serif);
+  color:#fbf5e7;
+  max-width:720px;
+}
+
+.hero p.lead{
+  margin:0 0 26px;
+  max-width:560px;
+  color:var(--soft);
+}
+
+.hero-btn{
+  display:inline-block;
+  padding:11px 18px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:#0d1629;
+  font:600 13px var(--sans);
+  color:var(--soft);
+}
+
+/* ===== Телефон ===== */
+@media (max-width:820px){
+  .hd-in{
+    grid-template-columns:1fr;
+    height:auto;
+    padding:14px 0;
+    gap:12px;
+    justify-items:center;
+  }
+  .hd-nav{flex-wrap:wrap;justify-content:center;gap:14px}
+  .hd-crest{order:-1}
+  .hero{padding:48px 0 64px}
+}

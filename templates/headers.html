@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 вариантов шапки — WoW-Info</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Forum&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070c18;--panel:#0b1220;--panel-2:#0e1729;--line:rgba(255,255,255,.1);
+    --gold:#f3d599;--gold-2:#dcb374;--text:#eef1f7;--soft:#b9c4d9;--muted:#7c8aa5;--ok:#8ee6a8;
+    --sans:'Golos Text',system-ui,sans-serif;--serif:'Forum',serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--sans);padding:36px 16px 80px}
+  .head{max-width:1120px;margin:0 auto 30px}
+  .head p.k{margin:0 0 6px;font:700 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  h1{margin:0 0 8px;font:400 38px/1.12 var(--serif);color:#fbf5e7}
+  .head p{margin:0;max-width:620px;color:var(--soft);font-size:14px}
+  .list{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+  .item{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+  .frame{padding:0;background:#060a14}
+  .note{display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-top:1px solid var(--line)}
+  .note b{font:800 22px var(--sans);color:rgba(243,213,153,.5);min-width:34px}
+  .note span{font:600 14px var(--sans)}
+  .note small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+
+  /* ---------- общая основа шапок ---------- */
+  .hd{font:600 13px var(--sans);color:var(--soft)}
+  .hd a{text-decoration:none;color:inherit}
+  .in{display:flex;align-items:center;gap:20px;padding:0 22px;height:62px}
+  .lg{display:flex;align-items:center;gap:9px;font:800 17px var(--sans);letter-spacing:.06em;color:#f7f1e1;white-space:nowrap}
+  .lg b{color:var(--gold);font-weight:800}
+  .lg svg{width:26px;height:22px;color:var(--gold)}
+  .nv{display:flex;align-items:center;gap:18px;white-space:nowrap}
+  .nv a:hover{color:var(--gold)}
+  .rt{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .ic{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#0d1629;display:grid;place-items:center;color:var(--muted)}
+  .ic svg{width:15px;height:15px}
+  .btn{padding:8px 14px;border-radius:8px;background:linear-gradient(180deg,#f7e3b4,#dcb374);color:#17130b;font:700 12px var(--sans);white-space:nowrap}
+  .ghost{padding:8px 13px;border-radius:8px;border:1px solid var(--line);color:var(--soft);font:600 12px var(--sans);white-space:nowrap}
+  .live{display:flex;align-items:center;gap:6px;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ok);white-space:nowrap}
+  .live i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(142,230,168,.16)}
+
+  /* 01 Классика */
+  .v1{background:#0b1220;border-bottom:1px solid var(--line)}
+  .v1 .in{height:66px}
+  .v1 .nv{margin:0 auto}
+  .v1 .nv a.is-on{color:var(--gold)}
+
+  /* 02 Пилюли */
+  .v2{background:linear-gradient(180deg,#0d1729,#0a111f);border-bottom:1px solid var(--line)}
+  .v2 .nv{gap:4px;padding:5px;border-radius:999px;background:#0a1220;border:1px solid var(--line)}
+  .v2 .nv a{padding:7px 14px;border-radius:999px}
+  .v2 .nv a.is-on{background:rgba(243,213,153,.14);color:var(--gold)}
+
+  /* 03 Золотая линия */
+  .v3{background:#080e1a;border-bottom:2px solid rgba(243,213,153,.35)}
+  .v3 .in{height:70px}
+  .v3 .nv a{position:relative;padding:24px 0}
+  .v3 .nv a.is-on{color:#fbf5e7}
+  .v3 .nv a.is-on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold)}
+
+  /* 04 Строка новостей */
+  .v4{background:#0b1220}
+  .v4 .tick{display:flex;align-items:center;gap:10px;height:30px;padding:0 22px;background:#0e1729;border-bottom:1px solid var(--line);font:600 11px var(--sans);color:var(--muted)}
+  .v4 .tick b{padding:2px 8px;border-radius:999px;background:var(--gold);color:#17130b;font:800 9.5px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+  .v4 .tick span{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v4 .in{border-bottom:1px solid var(--line)}
+  .v4 .nv{margin-left:auto}
+
+  /* 05 Герб по центру */
+  .v5{background:radial-gradient(60% 120% at 50% 0%,#12203a,#090f1c 70%);border-bottom:1px solid var(--line)}
+  .v5 .in{height:74px;justify-content:space-between}
+  .v5 .nv{flex:1}
+  .v5 .nv.l{justify-content:flex-end}
+  .v5 .nv.r{justify-content:flex-start}
+  .v5 .crest{width:44px;height:44px;display:grid;place-items:center;color:var(--gold);border:1px solid rgba(243,213,153,.35);border-radius:50%;background:#0b1526}
+
+  /* 06 Стекло */
+  .v6{padding:12px 16px;background:#060a14}
+  .v6 .in{height:58px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(16,26,46,.6);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  .v6 .nv a.is-on{color:var(--gold)}
+
+  /* 07 Две строки */
+  .v7{background:#0b1220;border-bottom:1px solid var(--line)}
+  .v7 .top{display:flex;align-items:center;gap:16px;height:32px;padding:0 22px;border-bottom:1px solid var(--line);font:500 11.5px var(--sans);color:var(--muted)}
+  .v7 .top a:hover{color:var(--gold)}
+  .v7 .top .rt{gap:14px}
+  .v7 .in{height:62px}
+  .v7 .nv a.is-on{color:var(--gold)}
+
+  /* 08 Поиск всегда открыт */
+  .v8{background:#0b1220;border-bottom:1px solid var(--line)}
+  .v8 .in{height:66px;gap:16px}
+  .v8 .sr{flex:1;max-width:320px;margin-left:auto;display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px;background:#0a1220;border:1px solid var(--line);color:var(--muted);font:500 12px var(--sans)}
+  .v8 .sr svg{width:14px;height:14px;flex:none}
+
+  /* 09 Реалмы */
+  .v9{background:linear-gradient(180deg,#101b2e,#0a111f);border-bottom:1px solid var(--line)}
+  .v9 .in{height:68px}
+  .v9 .seg{display:flex;padding:4px;border-radius:10px;background:#080e1a;border:1px solid var(--line)}
+  .v9 .seg span{padding:6px 12px;border-radius:7px;font:700 11.5px var(--sans);color:var(--muted)}
+  .v9 .seg span.on{background:rgba(139,198,255,.16);color:#bfe0ff}
+
+  /* 10 Минимал */
+  .v10{background:#080e1a;border-bottom:1px solid var(--line)}
+  .v10 .in{height:58px;gap:14px}
+  .v10 .mini{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#0d1629;color:var(--soft);font:600 12px var(--sans)}
+  .v10 .mini svg{width:15px;height:15px}
+  .v10 .rt .ic{border-radius:999px}
+  @media(max-width:760px){
+    .in{gap:12px;padding:0 14px}
+    .nv{display:none}
+    .live{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <p class="k">Шапка сайта</p>
+  <h1>10 вариантов шапки для WoW-Info</h1>
+  <p>Один и тот же набор: логотип WOW INFO, меню, поиск, вход. Меняются форма, порядок и акценты. Выберите номер.</p>
+</div>
+
+<div class="list">
+
+  <!-- 01 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v1">
+        <div class="in">
+          <a class="lg" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/></svg>WOW<b>INFO</b></a>
+          <nav class="nv"><a class="is-on" href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a><a href="#">Магазин</a><a href="#">Помощь</a></nav>
+          <div class="rt"><span class="live"><i></i>66 в игре</span><a class="ic" href="#" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>01</b><span>Классика<small>Логотип слева, меню по центру, справа поиск и вход. Спокойно и привычно.</small></span></div>
+  </section>
+
+  <!-- 02 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v2">
+        <div class="in">
+          <a class="lg" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/></svg>WOW<b>INFO</b></a>
+          <nav class="nv"><a class="is-on" href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a><a href="#">Магазин</a></nav>
+          <div class="rt"><a class="ic" href="#" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>02</b><span>Пилюли<small>Меню в одной капсуле, активный раздел подсвечен. Похоже на приложение.</small></span></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v3">
+        <div class="in">
+          <a class="lg" href="#">WOW<b>INFO</b></a>
+          <nav class="nv"><a class="is-on" href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a><a href="#">Магазин</a><a href="#">Помощь</a></nav>
+          <div class="rt"><span class="live"><i></i>66 в игре</span><a class="ghost" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>03</b><span>Золотая линия<small>Активный раздел отмечен линией во всю высоту шапки. Строгий вид.</small></span></div>
+  </section>
+
+  <!-- 04 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v4">
+        <div class="tick"><b>сейчас</b><span>Горячие исправления 21 декабря: Midnight, Classic и Hardcore · Зимний Покров до 2 января</span></div>
+        <div class="in">
+          <a class="lg" href="#">WOW<b>INFO</b></a>
+          <div class="rt"><span class="live"><i></i>66 в игре</span><a class="ghost" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>04</b><span>Строка новостей<small>Сверху бегущая строка с главной новостью. Сразу видно, что происходит.</small></span></div>
+  </section>
+
+  <!-- 05 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v5">
+        <div class="in">
+          <nav class="nv l"><a href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a></nav>
+          <span class="crest"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/></svg></span>
+          <nav class="nv r"><a href="#">Магазин</a><a href="#">Помощь</a><a class="btn" href="#">Войти</a></nav>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>05</b><span>Герб по центру<small>Симметрия: меню слева и справа, эмблема посередине. Торжественный вид.</small></span></div>
+  </section>
+
+  <!-- 06 -->
+  <section class="item">
+    <div class="frame" style="padding:0">
+      <header class="hd v6">
+        <div class="in">
+          <a class="lg" href="#">WOW<b>INFO</b></a>
+          <nav class="nv"><a class="is-on" href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a><a href="#">Магазин</a></nav>
+          <div class="rt"><span class="live"><i></i>66</span><a class="ic" href="#" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>06</b><span>Стекло<small>Плавающая плашка с размытием. Хорошо смотрится поверх картинки.</small></span></div>
+  </section>
+
+  <!-- 07 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v7">
+        <div class="top">
+          <a href="#">Правила</a><a href="#">Поддержка</a><a href="#">Discord</a>
+          <div class="rt"><span>RU</span><a href="#">Регистрация</a></div>
+        </div>
+        <div class="in">
+          <a class="lg" href="#">WOW<b>INFO</b></a>
+          <nav class="nv"><a class="is-on" href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a><a href="#">Магазин</a></nav>
+          <div class="rt"><a class="ic" href="#" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="btn" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>07</b><span>Две строки<small>Сверху мелкие ссылки, снизу основное меню. Места хватает на всё.</small></span></div>
+  </section>
+
+  <!-- 08 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v8">
+        <div class="in">
+          <a class="lg" href="#">WOW<b>INFO</b></a>
+          <nav class="nv"><a class="is-on" href="#">Новости</a><a href="#">Мир</a><a href="#">Ладдер</a></nav>
+          <div class="sr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Поиск по новостям</div>
+          <a class="btn" href="#">Войти</a>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>08</b><span>Поиск всегда открыт<small>Поле поиска видно сразу, без клика по иконке. Удобно для больших сайтов.</small></span></div>
+  </section>
+
+  <!-- 09 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v9">
+        <div class="in">
+          <a class="lg" href="#">WOW<b>INFO</b></a>
+          <div class="seg"><span class="on">CRAZY FUN</span><span>HARDMODE</span></div>
+          <nav class="nv"><a href="#">Новости</a><a href="#">Ладдер</a><a href="#">Магазин</a></nav>
+          <div class="rt"><a class="ghost" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>09</b><span>Реалмы<small>Переключатель CRAZY FUN / HARDMODE прямо в шапке. Для сервера с двумя мирами.</small></span></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="item">
+    <div class="frame">
+      <header class="hd v10">
+        <div class="in">
+          <a class="lg" href="#">WOW<b>INFO</b></a>
+          <a class="mini" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Меню</a>
+          <div class="rt"><a class="ic" href="#" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="ic" href="#" aria-label="Кабинет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a><a class="btn" href="#">Войти</a></div>
+        </div>
+      </header>
+    </div>
+    <div class="note"><b>10</b><span>Минимал<small>Логотип, одна кнопка меню, две иконки. Максимум места под контент.</small></span></div>
+  </section>
+
+</div>
+
+</body>
+</html>
