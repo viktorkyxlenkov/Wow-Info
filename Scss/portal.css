@@ -57,7 +57,7 @@ a{text-decoration:none;color:inherit}
 
 .hd-logo img{
   display:block;
-  height:78px;
+  height:116px;
   width:auto;
 }
 
@@ -136,6 +136,6 @@ a{text-decoration:none;color:inherit}
   }
   .hd-nav{flex-wrap:wrap;justify-content:center;gap:14px}
   .hd-logo{order:-1}
-  .hd-logo img{height:62px}
+  .hd-logo img{height:88px}
   .hero{padding:48px 0 64px}
 }
