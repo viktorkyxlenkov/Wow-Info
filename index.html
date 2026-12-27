@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOW-INFO — новости World of Warcraft: Midnight, Forever и Hardcore</title>
-<meta name="description" content="Новостной портал о World of Warcraft: Midnight, Forever и Hardcore. Патчи, хотфиксы, события, атлас рубрик и рейтинг материалов.">
+<title>WoW-Info — приватный сервер WoW 3.3.5a: бесконечная прокачка, Solo+ PvE, Mythic+</title>
+<meta name="description" content="WoW-Info — фанатский сервер World of Warcraft 3.3.5a. Два реалма: CRAZY FUN (110 уровень, T10, Mythic+ и ранги D–SSS) и HARDMODE (с 1 уровня, 400 перков). Один аккаунт для обоих миров.">
 <link rel="icon" href="Img/icons/wow-midnight.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,11 +20,11 @@
       <span class="lang"><b>RU</b><span>EN</span></span>
       <nav class="pnav-links" aria-label="Разделы">
         <a class="on" href="#news">Новости</a>
-        <a href="#epochs">Эпохи<i>▾</i></a>
-        <a href="#atlas">Рубрики</a>
+        <a href="#codex">Мир<i>▾</i></a>
+        <a href="#realms">Реалмы</a>
       </nav>
     </div>
-    <a class="crest" href="#" aria-label="WOW-INFO">
+    <a class="crest" href="#" aria-label="WoW-Info">
       <svg viewBox="0 0 140 62" aria-hidden="true">
         <defs>
           <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d2"/><stop offset=".5" stop-color="#e3bb77"/><stop offset="1" stop-color="#8f6a36"/></linearGradient>
@@ -48,11 +48,11 @@
     </a>
     <div class="pnav-side right">
       <nav class="pnav-links" aria-label="Навигация">
-        <a href="#pulse">Рейтинг</a>
-        <a href="#patches">Патч-день</a>
-        <a href="#forum">Сообщество</a>
+        <a href="#ladder">Ладдер</a>
+        <a href="#rewards">Награды</a>
+        <a href="#community">Сообщество<i>▾</i></a>
       </nav>
-      <button class="ic-link" type="button" id="searchBtn" aria-label="Поиск по новостям">
+      <button class="ic-link" type="button" id="searchBtn" aria-label="Перейти к новостям">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
       <a class="cab" href="#cab"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 7 0 0 1 16 0v2"/></svg>Кабинет</span></a>
@@ -65,39 +65,40 @@
 
 <nav class="mnav" id="mnav" aria-label="Мобильное меню">
   <a class="on" href="#news">Новости</a>
-  <a href="#epochs">Эпохи</a>
-  <a href="#atlas">Рубрики</a>
-  <a href="#pulse">Рейтинг</a>
-  <a href="#patches">Патч-день</a>
-  <a href="#forum">Сообщество</a>
+  <a href="#codex">Мир</a>
+  <a href="#realms">Реалмы</a>
+  <a href="#ladder">Ладдер</a>
+  <a href="#rewards">Награды</a>
+  <a href="#start">Путь в игру</a>
+  <a href="#community">Сообщество</a>
   <a class="cab" href="#cab"><span>Кабинет</span></a>
 </nav>
 
 <!-- ============ ГЕРОЙ ============ -->
 <section class="hero">
-  <div class="hero-bg"><img src="Img/home/keyart-midnight.jpg" alt="World of Warcraft: Midnight"></div>
+  <div class="hero-bg"><img src="Img/home/keyart-midnight.jpg" alt="World of Warcraft: Wrath of the Lich King"></div>
   <span class="hero-orb" aria-hidden="true"></span>
   <div class="wrap">
     <div class="hero-copy">
-      <p class="edition">World of Warcraft <i></i> <span>новостной портал</span></p>
+      <p class="edition">World of Warcraft <i></i> <span>эпоха Ледяной Короны</span></p>
       <h1>WOW INFO</h1>
-      <p class="motto">Новости Азерота. Один портал.</p>
+      <p class="motto">Два мира. Один аккаунт.</p>
 
-      <div class="choices" role="group" aria-label="Главные темы">
-        <button class="choice up is-on" type="button" data-story="midnight">
+      <div class="choices" role="group" aria-label="Реалмы">
+        <button class="choice up is-on" type="button" data-story="crazy">
           <span class="ci"><img src="Img/icons/wow-midnight.svg" alt=""></span>
-          <span><b>Midnight</b><small>Патч 12.2 · Eclipse</small></span>
+          <span><b>Crazy Fun</b><small>110 уровень · T10</small></span>
         </button>
-        <button class="choice cl" type="button" data-story="forever">
+        <button class="choice cl" type="button" data-story="hardmode">
           <span class="ci"><img src="Img/icons/wow-forever.svg" alt=""></span>
-          <span><b>Forever</b><small>Hardcore · 4 февраля</small></span>
+          <span><b>Hardmode</b><small>С 1 уровня · перки</small></span>
         </button>
       </div>
 
-      <p class="pitch" id="heroPitch">Команда WoW объяснила перенос патча 12.2: Eclipse выйдет в середине февраля, а сезон 1 продлится до 2 февраля. Подробности и новые сроки — в обращении разработчиков.</p>
+      <p class="pitch" id="heroPitch">Классы и таланты Легиона, охотник на демонов и ключи Mythic+. Начните в героическом T10 и доберитесь до ранга SSS.</p>
       <div class="enter">
-        <a class="btn-gold" href="#news"><span>Читать материал <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <a class="ghost-link" href="#news">Все новости ↓</a>
+        <a class="btn-gold" href="#start"><span>Начать играть <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="ghost-link" href="#realms">Сравнить реалмы ↓</a>
       </div>
     </div>
   </div>
@@ -106,18 +107,18 @@
     <div class="census-in">
       <div class="cside">
         <span class="ci"><img src="Img/icons/wow-midnight.svg" alt=""></span>
-        <span class="nm"><b>Midnight</b><span>Обновления · Eclipse</span></span>
-        <span class="cnt"><b>32</b><span>материала</span></span>
+        <span class="nm"><b>Crazy Fun</b><span>110 уровень · T10</span></span>
+        <span class="cnt"><b>24</b><span>в игре</span></span>
       </div>
       <div class="medal">
-        <small>Всего</small>
-        <b>248</b>
-        <em>материалов</em>
+        <small>Онлайн</small>
+        <b>66</b>
+        <em>в игре</em>
       </div>
       <div class="cside r">
-        <span class="cnt"><b>48</b><span>материалов</span></span>
-        <span class="nm"><b>Патчи</b><span>Hotfixes 21 декабря</span></span>
-        <span class="ci"><img src="Img/icons/trade-engineering.jpg" alt=""></span>
+        <span class="cnt"><b>42</b><span>в игре</span></span>
+        <span class="nm"><b>Hardmode</b><span>С 1 уровня · перки</span></span>
+        <span class="ci"><img src="Img/icons/wow-forever.svg" alt=""></span>
       </div>
     </div>
   </div>
@@ -126,29 +127,29 @@
 <!-- ===== РЕЛИКВИИ-ФУНКЦИИ ===== -->
 <div class="wrap">
   <div class="relics reveal">
-    <a class="relic gold" href="#news">
+    <a class="relic gold" href="#codex">
       <span class="art"><img src="Img/icons/inv-misc-book-09.jpg" alt=""></span>
-      <h3>Хроники Азерота</h3>
-      <p>Главные новости, патчи, события и разборы — каждый день</p>
-      <span class="go">Читать</span>
+      <h3>Классы Легиона</h3>
+      <p>Специализации, таланты и артефакты</p>
+      <span class="go">Подробнее</span>
     </a>
-    <a class="relic blue" href="#epochs">
-      <span class="art"><img src="Img/icons/wow-midnight.svg" alt=""></span>
-      <h3>Две эпохи</h3>
-      <p>Midnight и Forever: чем отличаются и с чего начать</p>
-      <span class="go">Сравнить</span>
-    </a>
-    <a class="relic amber" href="#atlas">
+    <a class="relic blue" href="#ladder">
       <span class="art"><img src="Img/icons/inv-misc-rune-01.jpg" alt=""></span>
-      <h3>Атлас рубрик</h3>
-      <p>Пять разделов вместо бесконечной ленты новостей</p>
-      <span class="go">Открыть</span>
+      <h3>Mythic+ и ранги</h3>
+      <p>Ранги от D до SSS<br>Лучший ключ <b>+666</b></p>
+      <span class="go">Ладдер</span>
     </a>
-    <a class="relic violet" href="#pulse">
+    <a class="relic amber" href="#codex">
       <span class="art"><img src="Img/icons/inv-misc-coin-01.jpg" alt=""></span>
-      <h3>Рейтинг недели</h3>
-      <p>Что читают сейчас и Зал славы самых популярных тем</p>
-      <span class="go">Смотреть</span>
+      <h3>Земельный кадастр</h3>
+      <p>Фермы, шахты и таверны<br>На торгах <b>6</b></p>
+      <span class="go">Кадастр</span>
+    </a>
+    <a class="relic violet" href="#codex">
+      <span class="art"><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span>
+      <h3>Примерочная</h3>
+      <p>Броня, крылья и маунты в примерочной</p>
+      <span class="go">Магазин</span>
     </a>
   </div>
 </div>
@@ -160,53 +161,51 @@
     <div class="sec-head reveal">
       <div>
         <p class="eyebrow">Новости</p>
-        <h2>Хроники <em>Азерота</em></h2>
+        <h2>Хроники <em>WoW-Info</em></h2>
       </div>
-      <a class="link-more" href="#pulse">Все новости →</a>
+      <a class="link-more" href="#news">Все новости →</a>
     </div>
 
     <div class="news-wrap reveal">
-      <a class="news-main" href="#epochs">
+      <a class="news-main" href="#news">
         <figure>
-          <img src="Img/home/keyart-midnight.jpg" alt="World of Warcraft: Midnight">
+          <img src="Img/home/keyart-midnight.jpg" alt="WoW-Info — Hardmode">
           <span class="fig-lbl"><b>WOW INFO</b><span>wow-info.ru</span></span>
-          <span class="fig-tag">Главная история</span>
+          <span class="fig-tag">Главная новость</span>
         </figure>
-        <div class="nm-meta"><b>Обновления</b><span>·</span><span>14.12.2026</span><span>·</span><span>6 мин чтения</span></div>
-        <h3>Eclipse перенесён на середину февраля — обращение команды WoW</h3>
-        <p>Ион Хаззикостас объяснил перенос патча 12.2, рассказал о новых сроках и о том, как команда будет менять график обновлений. Сезон 1 продлится до 2 февраля.</p>
-        <span class="read">Читать материал →</span>
+        <div class="nm-meta"><b>Hardmode</b><span>·</span><span>25.12.2026</span><span>·</span><span>3 мин чтения</span></div>
+        <h3>HARDMODE: пять новых подземелий открыты и уже в ключах</h3>
+        <p>Пять подземелий из более поздних дополнений, которые мы обещали вчера, открыты и уже добавлены в Mythic-ключи. Внутри — обновлённые наборы добычи и новые испытания.</p>
+        <span class="read">Читать новость →</span>
       </a>
 
       <div class="news-side">
-        <div class="nday"><span>22 декабря 2026</span><i></i></div>
-        <a class="nitem" href="#patches">
+        <div class="nday"><span>25 декабря 2026</span><i></i></div>
+        <a class="nitem" href="#ladder">
           <span class="ni-ico"><img src="Img/icons/trade-engineering.jpg" alt=""></span>
-          <span class="ni-tx"><em class="c-pa">Патчи</em><b>Горячие исправления 21 декабря: Midnight, Classic и Hardcore</b></span>
+          <span class="ni-tx"><em class="c-pa">Hardmode</em><b>HARDMODE: три перка получают ранги быстрее</b></span>
           <span class="ni-arr">›</span>
         </a>
-        <div class="nday"><span>18 декабря 2026</span><i></i></div>
-        <a class="nitem" href="#atlas">
-          <span class="ni-ico"><img src="Img/icons/inv-misc-book-09.jpg" alt=""></span>
-          <span class="ni-tx"><em class="c-dg">Дайджест</em><b>WoW Weekly № 51: Hardcore, финал сезона Midnight и Торговый пост</b></span>
-          <span class="ni-arr">›</span>
-        </a>
-        <div class="nday"><span>16 декабря 2026</span><i></i></div>
-        <a class="nitem" href="#epochs">
+        <div class="nday"><span>24 декабря 2026</span><i></i></div>
+        <a class="nitem" href="#codex">
           <span class="ni-ico"><img src="Img/icons/wow-forever.svg" alt=""></span>
-          <span class="ni-tx"><em class="c-cl">Forever</em><b>Hardcore в WoW: Forever стартует 4 февраля</b></span>
+          <span class="ni-tx"><em class="c-cl">Hardmode</em><b>Мировые боссы в группе, Carnage и одна панель помощника</b></span>
           <span class="ni-arr">›</span>
         </a>
-        <div class="nday"><span>15 декабря 2026</span><i></i></div>
-        <a class="nitem" href="#atlas">
+        <a class="nitem" href="#codex">
           <span class="ni-ico"><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span>
-          <span class="ni-tx"><em class="c-ev">События</em><b>Зимний Покров: подарки под деревом с 25 декабря</b></span>
+          <span class="ni-tx"><em class="c-cl">Hardmode</em><b>Скоро — пять новых подземелий и новые награды</b></span>
           <span class="ni-arr">›</span>
         </a>
-        <div class="nday"><span>14 декабря 2026</span><i></i></div>
-        <a class="nitem" href="#news">
-          <span class="ni-ico"><img src="Img/icons/wow-midnight.svg" alt=""></span>
-          <span class="ni-tx"><em class="c-up">Обновления</em><b>Eclipse — обращение команды WoW и новые сроки патча 12.2</b></span>
+        <div class="nday"><span>23 декабря 2026</span><i></i></div>
+        <a class="nitem" href="#ladder">
+          <span class="ni-ico"><img src="Img/icons/trade-engineering.jpg" alt=""></span>
+          <span class="ni-tx"><em class="c-pa">Hardmode</em><b>Исправлен перк «Восстановление щита»</b></span>
+          <span class="ni-arr">›</span>
+        </a>
+        <a class="nitem" href="#ladder">
+          <span class="ni-ico"><img src="Img/icons/inv-misc-rune-01.jpg" alt=""></span>
+          <span class="ni-tx"><em class="c-up">Crazy Fun</em><b>Ранги Титана теперь сохраняются после сезона</b></span>
           <span class="ni-arr">›</span>
         </a>
       </div>
@@ -216,85 +215,90 @@
 
 <div class="orn" aria-hidden="true"><i>◆</i></div>
 
-<!-- ============ ДВЕ ЭПОХИ ============ -->
-<section class="sec" id="epochs">
+<!-- ============ РЕАЛМЫ ============ -->
+<section class="sec" id="realms">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <p class="eyebrow">Эпохи</p>
-        <h2>Две эпохи. <em>Один портал.</em></h2>
+        <p class="eyebrow">Реалмы</p>
+        <h2>Два мира. <em>Один аккаунт.</em></h2>
       </div>
-      <p class="lead">Midnight и Forever идут параллельно: у каждой эпохи свои патчи, события и материалы — выбирайте, что читать, или следите за обеими сразу.</p>
+      <p class="lead">Персонажи и прогресс на каждом реалме отдельные. Не можете выбрать? Создайте героя на обоих — ограничений нет.</p>
     </div>
 
     <div class="compare reveal">
       <div class="ep-previews">
-        <a class="eview" href="#news">
-          <img src="Img/home/keyart-midnight.jpg" alt="World of Warcraft: Midnight">
+        <a class="eview" href="#ladder">
+          <img src="Img/home/keyart-midnight.jpg" alt="CRAZY FUN">
           <span class="ec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
-          <span class="el"><em>Обзор</em><b>Midnight · патч 12.2 Eclipse</b></span>
+          <span class="el"><em>Обзор</em><b>Crazy Fun · 110 уровень · T10</b></span>
         </a>
-        <a class="eview" href="#atlas">
-          <img src="Img/home/eversong.jpg" alt="World of Warcraft: Forever">
+        <a class="eview" href="#codex">
+          <img src="Img/home/eversong.jpg" alt="HARDMODE">
           <span class="ec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
-          <span class="el"><em>Обзор</em><b>Forever · Hardcore с 4 февраля</b></span>
+          <span class="el"><em>Обзор</em><b>Hardmode · с 1 уровня · перки</b></span>
         </a>
       </div>
 
       <div class="cmp">
         <div class="cmp-row head">
-          <div class="cmp-corner"><span>Сравнение</span><b>Чем отличаются эпохи</b></div>
+          <div class="cmp-corner"><span>Сравнение</span><b>Чем реалмы отличаются</b></div>
           <div class="cmp-name mid">
             <span class="cr"><img src="Img/icons/wow-midnight.svg" alt=""></span>
-            <span><b>MIDNIGHT</b><small>обновления и сезоны</small></span>
+            <span><b>CRAZY FUN</b><small>комфорт и скорость</small></span>
           </div>
           <div class="cmp-name for">
             <span class="cr"><img src="Img/icons/wow-forever.svg" alt=""></span>
-            <span><b>FOREVER</b><small>hardcore и классика</small></span>
+            <span><b>HARDMODE</b><small>сложность и эксперименты</small></span>
           </div>
         </div>
 
         <div class="cmp-row">
           <div></div>
           <div class="cbox">
-            <span class="ci"><img src="Img/icons/wow-midnight.svg" alt=""></span>
-            <div><h5>Eclipse · патч 12.2</h5><p>Перенесён на середину февраля: сезон 1 до 2 февраля, новые рейды и Mythic+.</p><a href="#news">ОТКРЫТЬ РАЗДЕЛ →</a></div>
+            <span class="ci"><img src="Img/icons/inv-misc-book-09.jpg" alt=""></span>
+            <div><h5>Таланты Легиона</h5><p>11 классов со специализациями Легиона. Выберите свою сборку.</p><a href="#codex">ОТКРЫТЬ РАЗДЕЛ →</a></div>
           </div>
           <div class="cbox for">
             <span class="ci"><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span>
-            <div><h5>Hardcore: WoW Forever</h5><p>Одна жизнь на персонажа, новые правила сезона и награды до финала.</p><a href="#news">ОТКРЫТЬ РАЗДЕЛ →</a></div>
+            <div><h5>400 перков</h5><p>Изучите эффекты по рангам и условия заданий.</p><a href="#codex">ОТКРЫТЬ РАЗДЕЛ →</a></div>
           </div>
         </div>
 
         <div class="cmp-tr">
-          <div class="cmp-k">Старт контента</div>
-          <div class="cmp-v" data-l="Midnight">Патч 12.2 Eclipse — <b>середина февраля</b></div>
-          <div class="cmp-v" data-l="Forever">Сезон стартует <b>4 февраля 2027</b></div>
+          <div class="cmp-k">Старт персонажа</div>
+          <div class="cmp-v" data-l="Crazy Fun">Сразу <b>110 уровень</b> в героическом T10</div>
+          <div class="cmp-v" data-l="Hardmode">Можно пройти прокачку с <b>1 уровня</b></div>
         </div>
         <div class="cmp-tr">
-          <div class="cmp-k">Патчи и хотфиксы</div>
-          <div class="cmp-v" data-l="Midnight">Hotfixes 21 декабря: PvP, подземелья и классы</div>
-          <div class="cmp-v" data-l="Forever">Правила сезона, этапы и награды</div>
+          <div class="cmp-k">Квесты и добыча</div>
+          <div class="cmp-v" data-l="Crazy Fun">Облегчённые квесты, редкие предметы проще</div>
+          <div class="cmp-v" data-l="Hardmode">Собственный баланс и путь развития</div>
         </div>
         <div class="cmp-tr">
-          <div class="cmp-k">Ближайшие события</div>
-          <div class="cmp-v" data-l="Midnight">Зимний Покров с 25 декабря по 2 января</div>
-          <div class="cmp-v" data-l="Forever">Fury of the Sunwell — 14 января</div>
+          <div class="cmp-k">Главная система</div>
+          <div class="cmp-v" data-l="Crazy Fun">Mythic+, ранги D–SSS, заточка, хаб заданий у Медива</div>
+          <div class="cmp-v" data-l="Hardmode">400 перков, до 10 рангов</div>
         </div>
         <div class="cmp-tr">
-          <div class="cmp-k">Наша рубрика</div>
-          <div class="cmp-v" data-l="Midnight"><b>Обновления Midnight</b> · 32 материала</div>
-          <div class="cmp-v" data-l="Forever"><b>Forever и Hardcore</b> · 26 материалов</div>
+          <div class="cmp-k">Доход с владений</div>
+          <div class="cmp-v" data-l="Crazy Fun">Земельные метки: маунты, питомцы, звание</div>
+          <div class="cmp-v" data-l="Hardmode">Золото</div>
         </div>
         <div class="cmp-tr">
-          <div class="cmp-k">Материалов за неделю</div>
-          <div class="cmp-v" data-l="Midnight"><b>12</b> новых публикаций</div>
-          <div class="cmp-v" data-l="Forever"><b>8</b> новых публикаций</div>
+          <div class="cmp-k">В магазине</div>
+          <div class="cmp-v" data-l="Crazy Fun">Экипировка и берсерки</div>
+          <div class="cmp-v" data-l="Hardmode">Косметика и «Образы»</div>
+        </div>
+        <div class="cmp-tr">
+          <div class="cmp-k">Онлайн сейчас</div>
+          <div class="cmp-v" data-l="Crazy Fun"><b>24</b> игрока в игре</div>
+          <div class="cmp-v" data-l="Hardmode"><b>42</b> игрока в игре</div>
         </div>
         <div class="cmp-tr cta">
           <div class="cmp-k"></div>
-          <div><a class="btn-line" href="#atlas">Все материалы Midnight <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-          <div><a class="btn-line" href="#atlas">Все материалы Forever <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div><a class="btn-line" href="#start">Играть на CRAZY <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <div><a class="btn-line" href="#start">Играть на HARDMODE <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
       </div>
     </div>
@@ -303,52 +307,67 @@
 
 <div class="orn" aria-hidden="true"><i>◆</i></div>
 
-<!-- ============ АТЛАС РУБРИК ============ -->
-<section class="sec" id="atlas">
+<!-- ============ КОДЕКС МИРА ============ -->
+<section class="sec" id="codex">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <p class="eyebrow">Навигация по порталу</p>
-        <h2>Атлас <em>рубрик</em></h2>
+        <p class="eyebrow">Мир WoW-Info</p>
+        <h2>Кодекс <em>мира</em></h2>
       </div>
-      <p class="lead">Пять рубрик вместо бесконечной ленты. Нажмите на раздел справа — превью слева обновится.</p>
+      <p class="lead">Восемь глав о том, что ждёт за пределами рейдов и подземелий. Нажмите на главу справа — превью слева обновится.</p>
     </div>
 
     <div class="atlas reveal">
       <article class="atlas-view">
-        <div class="av-bg"><img id="avImg" src="Img/home/keyart-midnight.jpg" alt=""></div>
+        <div class="av-bg"><img id="avImg" src="Img/home/silvermoon.jpg" alt=""></div>
         <div class="av-copy">
-          <span class="num" id="avNum">01 / 05 · 32 материала</span>
-          <h3 id="avTitle">Обновления Midnight</h3>
-          <p id="avText">Eclipse, сезон 1, рейды и Mythic+: всё, что происходит с актуальной версией игры — с датами и ссылками на первоисточники.</p>
+          <span class="num" id="avNum">01 / 08 · Земельный кадастр</span>
+          <h3 id="avTitle">Земельный кадастр</h3>
+          <p id="avText">Фермы, шахты, лесопилки и таверны — на торгах. Доход с владений приносит земельные метки, маунтов, питомцев и звание.</p>
         </div>
-        <a class="av-go" href="#news" id="avLink" aria-label="Открыть рубрику">↗</a>
+        <a class="av-go" href="#news" id="avLink" aria-label="Открыть главу">↗</a>
       </article>
 
-      <div class="atlas-list" role="tablist" aria-label="Рубрики">
-        <button class="ai is-on" type="button" data-key="up">
-          <span class="th"><img src="Img/home/keyart-midnight.jpg" alt=""><span class="ib"><img src="Img/icons/wow-midnight.svg" alt=""></span></span>
-          <span class="tx"><b>Обновления Midnight</b><small>Eclipse, сезон 1, рейды и Mythic+</small></span>
+      <div class="atlas-list" role="tablist" aria-label="Главы кодекса">
+        <button class="ai is-on" type="button" data-key="cadastre">
+          <span class="th"><img src="Img/home/silvermoon.jpg" alt=""><span class="ib"><img src="Img/icons/inv-misc-coin-01.jpg" alt=""></span></span>
+          <span class="tx"><b>Земельный кадастр</b></span>
           <span class="ar">›</span>
         </button>
-        <button class="ai" type="button" data-key="pa">
-          <span class="th"><img src="Img/home/xalatath.jpg" alt="" style="object-position:50% 14%"><span class="ib"><img src="Img/icons/trade-engineering.jpg" alt=""></span></span>
-          <span class="tx"><b>Патчи и хотфиксы</b><small>21 декабря: PvP, подземелья и классы</small></span>
+        <button class="ai" type="button" data-key="wedding">
+          <span class="th"><img src="Img/home/wow-weekly.jpg" alt=""><span class="ib"><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span></span>
+          <span class="tx"><b>Свадьбы</b></span>
           <span class="ar">›</span>
         </button>
-        <button class="ai" type="button" data-key="cl">
-          <span class="th"><img src="Img/home/eversong.jpg" alt=""><span class="ib"><img src="Img/icons/wow-forever.svg" alt=""></span></span>
-          <span class="tx"><b>Forever и Hardcore</b><small>WoW: Forever — сезон стартует 4 февраля</small></span>
+        <button class="ai" type="button" data-key="ladder">
+          <span class="th"><img src="Img/home/keyart-midnight.jpg" alt=""><span class="ib"><img src="Img/icons/inv-misc-rune-01.jpg" alt=""></span></span>
+          <span class="tx"><b>Ладдер</b></span>
           <span class="ar">›</span>
         </button>
-        <button class="ai" type="button" data-key="ev">
-          <span class="th"><img src="Img/home/silvermoon.jpg" alt=""><span class="ib"><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span></span>
-          <span class="tx"><b>События и праздники</b><small>Зимний Покров, Торговый пост, распродажи</small></span>
+        <button class="ai" type="button" data-key="db">
+          <span class="th"><img src="Img/home/xalatath.jpg" alt="" style="object-position:50% 14%"><span class="ib"><img src="Img/icons/inv-misc-book-09.jpg" alt=""></span></span>
+          <span class="tx"><b>База знаний</b></span>
           <span class="ar">›</span>
         </button>
-        <button class="ai" type="button" data-key="dg">
-          <span class="th"><img src="Img/home/wow-weekly.jpg" alt=""><span class="ib"><img src="Img/icons/inv-misc-book-09.jpg" alt=""></span></span>
-          <span class="tx"><b>Дайджест недели</b><small>WoW Weekly № 51: коротко о главном</small></span>
+        <button class="ai" type="button" data-key="voices">
+          <span class="th"><img src="Img/home/eversong.jpg" alt=""><span class="ib"><img src="Img/icons/inv-letter-01.jpg" alt=""></span></span>
+          <span class="tx"><b>Голоса Азерота</b></span>
+          <span class="ar">›</span>
+        </button>
+        <button class="ai" type="button" data-key="newbie">
+          <span class="th"><img src="Img/home/silvermoon.jpg" alt=""><span class="ib"><img src="Img/icons/wow-forever.svg" alt=""></span></span>
+          <span class="tx"><b>Путь новичка</b></span>
+          <span class="ar">›</span>
+        </button>
+        <button class="ai" type="button" data-key="crucible">
+          <span class="th"><img src="Img/home/xalatath.jpg" alt="" style="object-position:50% 14%"><span class="ib"><img src="Img/icons/wow-midnight.svg" alt=""></span></span>
+          <span class="tx"><b>Горнило</b></span>
+          <span class="ar">›</span>
+        </button>
+        <button class="ai" type="button" data-key="addons">
+          <span class="th"><img src="Img/home/keyart-midnight.jpg" alt=""><span class="ib"><img src="Img/icons/trade-engineering.jpg" alt=""></span></span>
+          <span class="tx"><b>Аддоны</b></span>
           <span class="ar">›</span>
         </button>
       </div>
@@ -358,39 +377,82 @@
 
 <div class="orn" aria-hidden="true"><i>◆</i></div>
 
-<!-- ============ РЕЙТИНГ И ЗАЛ СЛАВЫ ============ -->
+<!-- ============ ПУЛЬС МИРА ============ -->
 <section class="sec" id="pulse">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">Жизнь сервера</p>
+        <h2>Пульс <em>мира</em></h2>
+      </div>
+      <a class="link-more" href="#ladder">Смотреть ладдер →</a>
+    </div>
+
+    <div class="pulse-bento reveal">
+      <div class="bcard">
+        <span class="lbl">Онлайн сейчас</span>
+        <div class="brow"><b>66</b><span class="bsub">игроков в игре</span></div>
+        <div class="bline"><i></i><span>CRAZY FUN — <b>24</b></span><span class="dot">·</span><span>HARDMODE — <b>42</b></span></div>
+      </div>
+      <div class="bcard">
+        <span class="lbl">Рекорд Mythic+</span>
+        <div class="brow"><b>+666</b><span class="bicon"><img src="Img/icons/inv-misc-rune-01.jpg" alt=""></span></div>
+        <div class="bline"><span>лучший ключ сезона · <b>CRAZY FUN</b></span></div>
+      </div>
+      <div class="bcard">
+        <span class="lbl">Земельный кадастр</span>
+        <div class="brow"><b>6</b><span class="bicon"><img src="Img/icons/inv-misc-coin-01.jpg" alt=""></span></div>
+        <div class="bline"><span>лотов на торгах · <b>обновляется</b></span></div>
+      </div>
+      <div class="bcard bcard-timer">
+        <span class="lbl">До мирового события недели</span>
+        <div class="btimer" aria-live="polite">
+          <span><b id="evD">00</b><small>дн</small></span>
+          <span><b id="evH">00</b><small>ч</small></span>
+          <span><b id="evM">00</b><small>мин</small></span>
+          <span><b id="evS">00</b><small>сек</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orn" aria-hidden="true"><i>◆</i></div>
+
+<!-- ============ РАНГИ И ЗАЛ СЛАВЫ ============ -->
+<section class="sec" id="ladder">
   <div class="wrap">
     <div class="rank-grid">
       <div class="rank-left reveal">
-        <p class="eyebrow blue">Читают сейчас · Топ-5</p>
-        <h2 style="margin:0 0 10px;font:400 clamp(28px,3.2vw,38px)/1.08 var(--serif);color:#f6f2e7">Рейтинг <em style="font-style:italic;color:var(--gold)">недели</em></h2>
-        <p>Самые читаемые материалы портала за последние семь дней. Рейтинг обновляется каждый вечер, а в «Зале славы» можно переключить период и посмотреть итоги месяца.</p>
-        <p>Под каждым материалом — рубрика, дата и число просмотров: удобно выбрать, что почитать сегодня.</p>
-        <div class="medals" aria-hidden="true">
-          <span class="medal-c"><img src="Img/icons/wow-midnight.svg" alt=""></span>
-          <span class="medal-c jpg b"><img src="Img/icons/trade-engineering.jpg" alt=""></span>
-          <span class="medal-c o"><img src="Img/icons/wow-forever.svg" alt=""></span>
-          <span class="medal-c jpg g"><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span>
-          <span class="medal-c jpg v"><img src="Img/icons/inv-misc-book-09.jpg" alt=""></span>
-          <span class="medal-c jpg p"><img src="Img/icons/inv-misc-coin-01.jpg" alt=""></span>
+        <p class="eyebrow blue">Mythic Keystones · CRAZY</p>
+        <h2 style="margin:0 0 10px;font:400 clamp(30px,3.4vw,40px)/1.08 var(--serif);color:#f6f2e7">Ранги <em style="font-style:italic;color:var(--gold)">до SSS</em></h2>
+        <p>Экипировка добывается в подземельях Mythic+, а личный прогресс закрепляется рангами. Ранг можно забрать у Медива, когда выполнены все требования.</p>
+        <p>В магазине рангов у Хранителя наград: рецепты самоцветов, глифы для всех классов и диадемы рангов. Валюта — эмблема Mythic.</p>
+        <div class="ranks-row" role="img" aria-label="Ранги от D до SSS">
+          <span class="rk rk-d">D</span>
+          <span class="rk rk-c">C</span>
+          <span class="rk rk-b">B</span>
+          <span class="rk rk-a">A</span>
+          <span class="rk rk-s">S</span>
+          <span class="rk rk-ss">SS</span>
+          <span class="rk rk-sss">SSS</span>
         </div>
-        <p class="rank-legend">Midnight · Патчи · Forever · События · Дайджест · Магазин — шесть рубрик портала</p>
-        <a class="btn-line" href="#news" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:6px;border:1px solid rgba(233,201,138,.55);background:linear-gradient(180deg,rgba(37,49,82,.9),rgba(16,25,48,.95));color:var(--gold2);font:700 11px var(--sans)">Смотреть все новости →</a>
+        <p class="rank-legend">C Боец · B Ветеран · A Эксперт · S Гроссмейстер · SS Гранд-мастер · SSS Легенда</p>
+        <a class="btn-line" href="#ladder" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:6px;border:1px solid rgba(233,201,138,.55);background:linear-gradient(180deg,rgba(37,49,82,.9),rgba(16,25,48,.95));color:var(--gold2);font:700 11px var(--sans)">Открыть ладдер →</a>
       </div>
 
       <div class="hall reveal">
         <div class="hall-head">
-          <div class="hall-title"><span>Рейтинг · топ-5 за период</span><b>Зал славы</b></div>
-          <div class="pills" role="tablist" aria-label="Период рейтинга">
-            <button class="pill is-on" type="button" data-period="week">За неделю</button>
-            <button class="pill" type="button" data-period="month">За месяц</button>
+          <div class="hall-title"><span>Ладдер · личный прогресс</span><b>Зал славы</b></div>
+          <div class="pills" role="tablist" aria-label="Реалм ладдера">
+            <button class="pill is-on" type="button" data-ladder="crazy">CRAZY</button>
+            <button class="pill" type="button" data-ladder="hardmode">HARDMODE</button>
           </div>
         </div>
         <div class="lad-wrap">
           <table class="lad">
             <thead>
-              <tr><th>#</th><th>Материал</th><th>Рубрика</th><th>Читают</th></tr>
+              <tr><th>#</th><th>Персонаж</th><th>Ранг</th><th>Лучший ключ</th><th>Доп. ур.</th></tr>
             </thead>
             <tbody id="ladBody"></tbody>
           </table>
@@ -402,68 +464,67 @@
 
 <div class="orn" aria-hidden="true"><i>◆</i></div>
 
-<!-- ============ ВОЗМОЖНОСТИ И ПАТЧ-ДЕНЬ ============ -->
-<section class="sec" id="patches">
+<!-- ============ НАГРАДЫ ЗА ВЕРНОСТЬ ============ -->
+<section class="sec" id="rewards">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <p class="eyebrow">Функции портала</p>
-        <h2>Портал <em>в деталях</em></h2>
+        <p class="eyebrow">Бонусы</p>
+        <h2>Награды <em>за верность</em></h2>
       </div>
-      <p class="lead">Наши рубрики, поиск, кабинет и форум — и отдельная карточка патч-дня с обратным отсчётом до Eclipse.</p>
+      <p class="lead">Голосуйте за сервер, копите очки верности и забирайте награды сезона — от жетонов мастерства до редких питомцев.</p>
     </div>
 
     <div class="feat-grid reveal">
       <section class="fcard">
-        <div class="tabs" role="tablist" aria-label="Возможности">
-          <button class="tab is-on" type="button" data-feat="search"><span class="tbi"><img src="Img/icons/wow-midnight.svg" alt=""></span><span>Поиск</span></button>
-          <button class="tab" type="button" data-feat="cabinet"><span class="tbi"><img src="Img/icons/wow-forever.svg" alt=""></span><span>Кабинет</span></button>
-          <button class="tab" type="button" data-feat="forum"><span class="tbi"><img src="Img/icons/inv-letter-01.jpg" alt=""></span><span>Форум</span></button>
-          <button class="tab" type="button" data-feat="rubrics"><span class="tbi"><img src="Img/icons/inv-misc-rune-01.jpg" alt=""></span><span>Рубрики</span></button>
-          <button class="tab" type="button" data-feat="tags"><span class="tbi"><img src="Img/icons/inv-misc-book-09.jpg" alt=""></span><span>Теги</span></button>
+        <div class="tabs" role="tablist" aria-label="Награды">
+          <button class="tab is-on" type="button" data-feat="vote"><span class="tbi"><img src="Img/icons/inv-misc-coin-01.jpg" alt=""></span><span>Голоса</span></button>
+          <button class="tab" type="button" data-feat="chest"><span class="tbi"><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span><span>Сундук</span></button>
+          <button class="tab" type="button" data-feat="shards"><span class="tbi"><img src="Img/icons/inv-misc-rune-01.jpg" alt=""></span><span>Осколки</span></button>
+          <button class="tab" type="button" data-feat="badges"><span class="tbi"><img src="Img/icons/wow-midnight.svg" alt=""></span><span>Эмблемы</span></button>
+          <button class="tab" type="button" data-feat="orb"><span class="tbi"><img src="Img/icons/wow-forever.svg" alt=""></span><span>Dragon Orb</span></button>
         </div>
         <div class="fbody">
-          <span class="flbl" id="fLbl">Поиск по новостям</span>
-          <h3 id="fTitle">Найдите материал за секунду</h3>
+          <span class="flbl" id="fLbl">Голосование · MMOTOP</span>
+          <h3 id="fTitle">Рулетка за голоса</h3>
           <ul id="fList">
-            <li>Поиск по заголовку, рубрике и дате публикации</li>
-            <li>Подсветка совпадений прямо в ленте новостей</li>
-            <li>История запросов сохраняется в кабинете читателя</li>
+            <li>Один голос — одно вращение, копится до семи</li>
+            <li>7 дней подряд — плюсом тройной жетон мастерства</li>
+            <li>Камни улучшения и удачи, осколки, эмблемы льда</li>
+            <li>Редкий приз на CRAZY FUN — Dragon Orb 7 уровня</li>
           </ul>
-          <a class="btn-line" href="#news" id="fBtn">Открыть поиск</a>
+          <a class="btn-line" href="#community" id="fBtn">Голосовать</a>
         </div>
       </section>
 
       <section class="fcard" id="cab">
         <div class="patch-media">
-          <img src="Img/home/keyart-midnight.jpg" alt="Eclipse — патч 12.2">
-          <span class="pm"><em>Патч-день · 12.2</em><b>Eclipse — середина февраля</b></span>
+          <img src="Img/home/silvermoon.jpg" alt="Путь покровителя">
+          <span class="pm"><em>Личный кабинет · Лояльность</em><b>Путь покровителя</b></span>
         </div>
         <div class="fbody">
-          <span class="flbl">До патча Eclipse осталось</span>
-          <h3>Сезон 1 идёт до 2 февраля</h3>
-          <div class="timer" aria-live="polite">
-            <div><b id="cdD">00</b><span>дней</span></div>
-            <div><b id="cdH">00</b><span>часов</span></div>
-            <div><b id="cdM">00</b><span>минут</span></div>
-            <div><b id="cdS">00</b><span>секунд</span></div>
-          </div>
-          <div class="prog"><b></b></div>
-          <div class="pl"><span>Готовность патча: <b>68%</b></span><span>Перенесён с января</span></div>
-          <a class="btn-line" href="#epochs">Все даты патчей</a>
+          <span class="flbl">Аккаунт · Верность</span>
+          <h3>Путь покровителя</h3>
+          <ul>
+            <li>Каждый рубль пополнения — одно очко верности</li>
+            <li>15 ступеней наград за сезон, сезон заканчивается 31 декабря</li>
+            <li>Постоянный ранг от Бронзы до Легенды: +2…+10% к монетам</li>
+            <li>Метки покровителя — для редких предметов из витрины</li>
+          </ul>
+          <a class="btn-line" href="#cab">Подробнее</a>
         </div>
       </section>
     </div>
   </div>
 </section>
 
-<!-- ============ ПУТЬ ЧИТАТЕЛЯ ============ -->
+<!-- ============ ПУТЬ В ИГРУ ============ -->
 <section class="sec" id="start">
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
         <p class="eyebrow">С чего начать</p>
-        <h2>Путь <em>читателя</em></h2>
+        <h2>Путь <em>в игру</em></h2>
       </div>
     </div>
 
@@ -472,29 +533,29 @@
         <div class="step">
           <span class="st-ico"><img src="Img/icons/wow-midnight.svg" alt=""><i>1</i></span>
           <div class="st-tx">
-            <h3>Выберите эпоху</h3>
-            <p>Midnight или Forever — обе идут параллельно. В разделе «Две эпохи» видно, чем они отличаются и с чего начать.</p>
-            <a class="btn-gold" href="#epochs"><span>Открыть эпохи <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <h3>Создайте аккаунт</h3>
+            <p>Один логин для Crazy Fun и Hardmode.</p>
+            <a class="btn-gold" href="#cab"><span>Регистрация <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           </div>
         </div>
         <div class="step">
-          <span class="st-ico"><img src="Img/icons/inv-misc-book-09.jpg" alt=""><i>2</i></span>
+          <span class="st-ico"><img src="Img/icons/trade-engineering.jpg" alt=""><i>2</i></span>
           <div class="st-tx">
-            <h3>Сохраните любимые рубрики</h3>
-            <p>Кабинет запомнит материалы в закладки и пришлёт уведомление, когда выйдет патч или откроется событие.</p>
+            <h3>Установите лаунчер</h3>
+            <p>Выберите папку с игрой 3.3.5a или пустую папку для новой установки.</p>
           </div>
         </div>
         <div class="step">
-          <span class="st-ico"><img src="Img/icons/inv-misc-rune-01.jpg" alt=""><i>3</i></span>
+          <span class="st-ico"><img src="Img/icons/wow-forever.svg" alt=""><i>3</i></span>
           <div class="st-tx">
-            <h3>Следите за патч-днями</h3>
-            <p>Календарь патчей и обратный отсчёт до Eclipse — в разделе «Патч-день», чтобы не пропустить важные даты.</p>
+            <h3>Выберите реалм</h3>
+            <p>Выберите мир после входа. У каждого мира свои персонажи и прогресс.</p>
           </div>
         </div>
         <div class="path-links">
-          <a href="#atlas"><img src="Img/icons/wow-midnight.svg" alt="">Атлас рубрик</a>
-          <a href="#pulse"><img src="Img/icons/inv-misc-book-09.jpg" alt="">Рейтинг недели</a>
-          <a href="#patches"><img src="Img/icons/inv-misc-rune-01.jpg" alt="">Патч-день</a>
+          <a href="#codex"><img src="Img/icons/inv-misc-book-09.jpg" alt="">Инструкция</a>
+          <a href="#community"><img src="Img/icons/inv-letter-01.jpg" alt="">Вопросы и ответы</a>
+          <a href="#codex"><img src="Img/icons/inv-misc-rune-01.jpg" alt="">Аддоны</a>
         </div>
       </div>
 
@@ -504,24 +565,24 @@
             <span class="is-on"><img src="Img/icons/wow-midnight.svg" alt=""></span>
             <span><img src="Img/icons/trade-engineering.jpg" alt=""></span>
             <span><img src="Img/icons/wow-forever.svg" alt=""></span>
-            <span><img src="Img/icons/inv-misc-gift-01.jpg" alt=""></span>
+            <span><img src="Img/icons/inv-misc-rune-01.jpg" alt=""></span>
           </div>
           <div class="pv-shot">
-            <img src="Img/home/silvermoon.jpg" alt="Портал WoW-Info — предпросмотр">
+            <img src="Img/home/keyart-midnight.jpg" alt="WoW-Info — предпросмотр лаунчера">
             <div class="pv-overlay">
               <div class="pv-toprow">
                 <span>Предпросмотр</span>
-                <span class="onl"><i></i>248 материалов</span>
+                <span class="onl"><i></i>Онлайн · 66</span>
                 <span class="fs">⛶</span>
               </div>
               <div class="pv-brand">
-                <small>World of Warcraft</small>
+                <small>World of Warcraft 3.3.5a</small>
                 <b>WOW INFO</b>
-                <span>6 рубрик · 24/7 · без регистрации</span>
+                <span>110 уровень · T10 · Легион</span>
               </div>
               <div class="pv-chips">
-                <span class="chip"><img src="Img/icons/wow-midnight.svg" alt=""><span><b>MIDNIGHT</b><small>32 материала</small></span></span>
-                <span class="chip for"><img src="Img/icons/wow-forever.svg" alt=""><span><b>FOREVER</b><small>26 материалов</small></span></span>
+                <span class="chip"><img src="Img/icons/wow-midnight.svg" alt=""><span><b>CRAZY FUN</b><small>24 в игре</small></span></span>
+                <span class="chip for"><img src="Img/icons/wow-forever.svg" alt=""><span><b>HARDMODE</b><small>42 в игре</small></span></span>
               </div>
             </div>
           </div>
@@ -529,19 +590,19 @@
         <div class="pv-body">
           <div class="pv-row">
             <div>
-              <h3>Портал WoW-Info</h3>
-              <p>Работает в браузере · Windows, macOS, Android, iOS</p>
+              <h3>Лаунчер WoW-Info</h3>
+              <p>Windows 10 и 11 · облегчённая версия для Windows 7</p>
             </div>
-            <a class="btn-gold" href="#news"><span>Читать новости <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="btn-gold" href="#start"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>К загрузке</span></a>
           </div>
           <details class="pv-more">
-            <summary>Что внутри портала <span>⌄</span></summary>
+            <summary>Системные требования <span>⌄</span></summary>
             <ul>
-              <li>Хроники Азерота — главные новости каждый день</li>
-              <li>Две эпохи: Midnight и Forever в одном месте</li>
-              <li>Атлас из шести рубрик вместо бесконечной ленты</li>
-              <li>Зал славы и рейтинг самых читаемых материалов</li>
-              <li>Обратный отсчёт до патча Eclipse и календарь дат</li>
+              <li>ОС: Windows 7 (32-бит) и новее</li>
+              <li>Процессор: Intel Core i5-3450 / AMD FX-8300</li>
+              <li>Память: 4 ГБ</li>
+              <li>Видеокарта: GTX 760 2 ГБ / RX 560 2 ГБ / UHD 630</li>
+              <li>Диск: около 40 ГБ для установки</li>
             </ul>
           </details>
         </div>
@@ -552,25 +613,25 @@
 
 <!-- ============ СООБЩЕСТВО ============ -->
 <div class="wrap">
-  <section class="community reveal" id="forum">
+  <section class="community reveal" id="community">
     <h2>Сообщество <em>WoW-Info</em></h2>
-    <p class="sub">Почти всё можно читать без регистрации — а с аккаунтом удобнее следить за патчами и обсуждать новости.</p>
+    <p class="sub">Почти всё можно сделать соло — но вместе быстрее и интереснее.</p>
     <div class="comm-grid">
-      <a class="comm" href="#cab">
-        <span class="ci fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
-        <span><b>Форум</b><span>обсуждения, гайды и патч-дни</span></span>
-      </a>
-      <a class="comm" href="#cab">
-        <span class="ci tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m21 4-9 16-2.4-6.6L3 11z"/><path d="m21 4-11.4 9.4"/></svg></span>
-        <span><b>Telegram</b><span>анонсы и главное за день</span></span>
-      </a>
-      <a class="comm" href="#cab">
-        <span class="ci vk">VK</span>
-        <span><b>ВКонтакте</b><span>новости, подборки и конкурсы</span></span>
-      </a>
-      <a class="comm" href="#cab">
+      <a class="comm" href="#community">
         <span class="ci ds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>
-        <span><b>Discord</b><span>игроки, голосовые и события</span></span>
+        <span><b>Discord</b><span>игроки и команда сервера</span></span>
+      </a>
+      <a class="comm" href="#community">
+        <span class="ci tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m21 4-9 16-2.4-6.6L3 11z"/><path d="m21 4-11.4 9.4"/></svg></span>
+        <span><b>Telegram</b><span>анонсы и обновления</span></span>
+      </a>
+      <a class="comm" href="#community">
+        <span class="ci vk">VK</span>
+        <span><b>ВКонтакте</b><span>гайды, конкурсы и розыгрыши</span></span>
+      </a>
+      <a class="comm" href="#community">
+        <span class="ci fm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+        <span><b>Форум и FAQ</b><span>обсуждения и ответы на вопросы</span></span>
       </a>
     </div>
   </section>
@@ -586,28 +647,28 @@
     </div>
     <div class="foot-top">
       <div class="fcol about">
-        <h5>Портал</h5>
-        <p>Новости World of Warcraft: Midnight, Forever и Hardcore. Патчи, хотфиксы, события и разборы — без лишнего шума.</p>
+        <h5>Сервер</h5>
+        <p>Solo+ PvE на World of Warcraft 3.3.5a. Реалмы CRAZY FUN и HARDMODE. Один аккаунт для обоих миров.</p>
       </div>
       <div class="fcol">
         <h5>Игра</h5>
-        <ul><li><a href="#news">Обновления Midnight</a></li><li><a href="#news">Патчи и хотфиксы</a></li><li><a href="#epochs">Forever и Hardcore</a></li><li><a href="#atlas">События и праздники</a></li><li><a href="#atlas">Магазин</a></li><li><a href="#atlas">Дайджест недели</a></li></ul>
+        <ul><li><a href="#start">С чего начать</a></li><li><a href="#realms">CRAZY FUN</a></li><li><a href="#realms">HARDMODE</a></li><li><a href="#codex">О мире</a></li><li><a href="#codex">Кодекс</a></li><li><a href="#news">Новости</a></li></ul>
       </div>
       <div class="fcol">
-        <h5>Мир</h5>
-        <ul><li><a href="#news">Хроники Азерота</a></li><li><a href="#epochs">Две эпохи</a></li><li><a href="#atlas">Атлас рубрик</a></li><li><a href="#pulse">Рейтинг недели</a></li><li><a href="#patches">Патч-день</a></li><li><a href="#start">Путь читателя</a></li></ul>
+        <h5>Прогресс</h5>
+        <ul><li><a href="#ladder">Ладдер</a></li><li><a href="#ladder">Ранги и зал славы</a></li><li><a href="#rewards">Магазин</a></li><li><a href="#rewards">Награды за верность</a></li><li><a href="#cab">Личный кабинет</a></li></ul>
       </div>
       <div class="fcol">
         <h5>Сообщество</h5>
-        <ul><li><a href="#forum">Форум</a></li><li><a href="#forum">Telegram</a></li><li><a href="#forum">ВКонтакте</a></li><li><a href="#forum">Discord</a></li><li><a href="#cab">Кабинет</a></li><li><a href="#news">Поиск по новостям</a></li></ul>
+        <ul><li><a href="#community">Соцсети и чаты</a></li><li><a href="#community">Вопросы и ответы</a></li><li><a href="#start">Лаунчер</a></li><li><a href="#codex">Возможности мира</a></li></ul>
       </div>
     </div>
     <div class="foot-docs">
       <h5>Документы</h5>
-      <ul><li><a href="#">Правила портала</a></li><li><a href="#">Политика конфиденциальности</a></li><li><a href="#">Использование материалов</a></li><li><a href="#">Обратная связь</a></li></ul>
+      <ul><li><a href="#">Правила сервера</a></li><li><a href="#">Правила общения</a></li><li><a href="#">Конфиденциальность</a></li><li><a href="#">Поддержка</a></li></ul>
     </div>
     <div class="foot-bot">
-      <span>© 2026 WoW-Info · новостной портал</span>
+      <span>© 2026 WoW-Info · фанатский проект</span>
       <span>World of Warcraft® и Blizzard Entertainment® — товарные знаки Blizzard Entertainment, Inc.</span>
     </div>
   </div>
