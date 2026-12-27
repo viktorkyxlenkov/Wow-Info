@@ -12,10 +12,10 @@ if (crestTime) {
   setInterval(tickClock, 20000);
 }
 
-/* ===== Герой: переключатель реалмов ===== */
+/* ===== Герой: переключатель эпох ===== */
 const HERO = {
-  crazy: 'Классы и таланты Легиона, охотник на демонов и ключи Mythic+. Начните в героическом T10 и доберитесь до ранга SSS.',
-  hardmode: 'Начните с первого уровня. Собирайте перки, впитывайте экипировку, становитесь сильнее и проверяйте сборку в подземельях Mythic+.'
+  midnight: 'Команда WoW объяснила перенос патча 12.2: Eclipse выйдет в середине февраля, а сезон 1 продлится до 2 февраля. Подробности и новые сроки — в обращении разработчиков.',
+  forever: 'Blizzard анонсировала WoW: Forever — Hardcore стартует 4 февраля. Одна жизнь на персонажа, новые правила сезона и награды, которые можно забрать до финала. А 14 января — Fury of the Sunwell.'
 };
 const storyBtns = Array.from(document.querySelectorAll('.choice'));
 const heroPitch = document.getElementById('heroPitch');
@@ -24,24 +24,18 @@ storyBtns.forEach((b) => b.addEventListener('click', () => {
   if (HERO[b.dataset.story]) heroPitch.textContent = HERO[b.dataset.story];
 }));
 
-/* ===== Кодекс мира: 8 глав ===== */
+/* ===== Атлас рубрик ===== */
 const ATLAS = {
-  cadastre: { img: 'Img/home/silvermoon.jpg', pos: '50% 50%', num: '01 / 08 · Земельный кадастр', title: 'Земельный кадастр',
-    text: 'Фермы, шахты, лесопилки и таверны — на торгах. Доход с владений приносит земельные метки, маунтов, питомцев и звание.' },
-  wedding: { img: 'Img/home/wow-weekly.jpg', pos: '50% 45%', num: '02 / 08 · Свадьбы', title: 'Свадьбы',
-    text: 'Свадьбы персонажей: звание, кольцо для переноса и +5% опыта тому, кто рядом с молодожёнами.' },
-  ladder: { img: 'Img/home/keyart-midnight.jpg', pos: '50% 38%', num: '03 / 08 · Ладдер', title: 'Ладдер',
-    text: 'Ранги от D до SSS, Mythic+, заточка, перки и время в игре — весь личный прогресс в одной таблице.' },
-  db: { img: 'Img/home/xalatath.jpg', pos: '50% 16%', num: '04 / 08 · База знаний', title: 'База знаний',
-    text: 'Предметы, НПС, задания и заклинания сервера — быстрый поиск по миру WoW-Info.' },
-  voices: { img: 'Img/home/eversong.jpg', pos: '50% 50%', num: '05 / 08 · Голоса Азерота', title: 'Голоса Азерота',
-    text: '26 000+ реплик полной русской озвучки ключевых персонажей и событий.' },
-  newbie: { img: 'Img/home/silvermoon.jpg', pos: '50% 45%', num: '06 / 08 · Путь новичка', title: 'Путь новичка',
-    text: '22 задания для старта на HARDMODE — знакомство с перками, экономикой и механиками сезона.' },
-  crucible: { img: 'Img/home/xalatath.jpg', pos: '50% 24%', num: '07 / 08 · Горнило', title: 'Горнило',
-    text: 'Сезонные испытания, рейтинги и награды для сильнейших игроков обоих реалмов.' },
-  addons: { img: 'Img/home/keyart-midnight.jpg', pos: '50% 50%', num: '08 / 08 · Аддоны', title: 'Аддоны',
-    text: 'ElvUI, Details!, Bartender4 и другие сборки, адаптированные под WoW-Info.' }
+  up: { img: 'Img/home/keyart-midnight.jpg', pos: '50% 38%', num: '01 / 05 · 32 материала', title: 'Обновления Midnight',
+    text: 'Eclipse, сезон 1, рейды и Mythic+: всё, что происходит с актуальной версией игры — с датами и ссылками на первоисточники.' },
+  pa: { img: 'Img/home/xalatath.jpg', pos: '50% 16%', num: '02 / 05 · 48 материалов', title: 'Патчи и хотфиксы',
+    text: 'Горячие исправления 21 декабря для Midnight, Mists of Pandaria, Season of Discovery и Hardcore — коротко о главном.' },
+  cl: { img: 'Img/home/eversong.jpg', pos: '50% 50%', num: '03 / 05 · 26 материалов', title: 'Forever и Hardcore',
+    text: 'WoW: Forever стартует 4 февраля: одна жизнь на персонажа, правила сезона и награды. Плюс Fury of the Sunwell 14 января.' },
+  ev: { img: 'Img/home/silvermoon.jpg', pos: '50% 50%', num: '04 / 05 · 18 материалов', title: 'События и праздники',
+    text: 'Зимний Покров с 25 декабря по 2 января, Торговый пост нового месяца и праздничные скидки до 50%.' },
+  dg: { img: 'Img/home/wow-weekly.jpg', pos: '50% 45%', num: '05 / 05 · 12 выпусков', title: 'Дайджест недели',
+    text: 'WoW Weekly № 51: Hardcore, финал сезона Midnight и Торговый пост. Коротко о датах января и наградах.' }
 };
 const aiBtns = Array.from(document.querySelectorAll('.ai'));
 aiBtns.forEach((b) => b.addEventListener('click', () => {
@@ -56,93 +50,84 @@ aiBtns.forEach((b) => b.addEventListener('click', () => {
   document.getElementById('avText').textContent = d.text;
 }));
 
-/* ===== Зал славы: переключатель реалма ===== */
+/* ===== Зал славы: переключатель периода ===== */
 const LADDER = {
-  crazy: [
-    { pos: 1, icon: 'Img/icons/wow-midnight.svg', name: 'Арктанис', sub: 'Паладин · Орда', rank: 'sss', rankName: 'Легенда', key: '+275', extra: '1 000' },
-    { pos: 2, icon: 'Img/icons/wow-forever.svg', name: 'Лунарис', sub: 'Друид · Альянс', rank: 'sss', rankName: 'Легенда', key: '+254', extra: '1 000' },
-    { pos: 3, icon: 'Img/icons/inv-misc-rune-01.jpg', name: 'Ксалата', sub: 'Жрица · Орда', rank: 'ss', rankName: 'Гранд-мастер', key: '+231', extra: '870' },
-    { pos: 4, icon: 'Img/icons/trade-engineering.jpg', name: 'Громобой', sub: 'Воин · Орда', rank: 'ss', rankName: 'Гранд-мастер', key: '+218', extra: '640' },
-    { pos: 5, icon: 'Img/icons/inv-misc-book-09.jpg', name: 'Тихий_Клинок', sub: 'Разбойник · Альянс', rank: 's', rankName: 'Гроссмейстер', key: '+196', extra: '512' }
+  week: [
+    { pos: 1, icon: 'Img/icons/wow-midnight.svg', title: 'Eclipse перенесён на середину февраля — обращение команды WoW', sub: 'Обновления · 6 мин', rub: 'up', rubName: 'Midnight', views: '2 480' },
+    { pos: 2, icon: 'Img/icons/trade-engineering.jpg', title: 'Горячие исправления 21 декабря: Midnight, Classic и Hardcore', sub: 'Патчи · 3 мин', rub: 'pa', rubName: 'Патчи', views: '1 510' },
+    { pos: 3, icon: 'Img/icons/wow-forever.svg', title: 'Hardcore в WoW: Forever стартует 4 февраля', sub: 'Forever · 5 мин', rub: 'cl', rubName: 'Forever', views: '860' },
+    { pos: 4, icon: 'Img/icons/inv-misc-gift-01.jpg', title: 'Зимний Покров: подарки под деревом с 25 декабря', sub: 'События · 4 мин', rub: 'ev', rubName: 'События', views: '380' },
+    { pos: 5, icon: 'Img/icons/inv-misc-coin-01.jpg', title: 'Скидки до 50% до 5 января: питомцы, маунты и услуги', sub: 'Магазин · 2 мин', rub: 'sh', rubName: 'Магазин', views: '160' }
   ],
-  hardmode: [
-    { pos: 1, icon: 'Img/icons/wow-forever.svg', name: 'Ветеран', sub: 'Охотник · Орда', rank: 'sss', rankName: 'Легенда', key: '+240', extra: '10' },
-    { pos: 2, icon: 'Img/icons/inv-misc-rune-01.jpg', name: 'Скиталец', sub: 'Шаман · Альянс', rank: 'ss', rankName: 'Гранд-мастер', key: '+222', extra: '10' },
-    { pos: 3, icon: 'Img/icons/trade-engineering.jpg', name: 'Кровавый_Рёв', sub: 'Воин · Орда', rank: 'ss', rankName: 'Гранд-мастер', key: '+205', extra: '9' },
-    { pos: 4, icon: 'Img/icons/wow-midnight.svg', name: 'Тень_Луны', sub: 'Друид · Альянс', rank: 's', rankName: 'Гроссмейстер', key: '+188', extra: '8' },
-    { pos: 5, icon: 'Img/icons/inv-misc-gift-01.jpg', name: 'Уголёк', sub: 'Маг · Орда', rank: 'a', rankName: 'Эксперт', key: '+164', extra: '7' }
+  month: [
+    { pos: 1, icon: 'Img/icons/wow-forever.svg', title: 'Hardcore в WoW: Forever стартует 4 февраля', sub: 'Forever · 5 мин', rub: 'cl', rubName: 'Forever', views: '6 840' },
+    { pos: 2, icon: 'Img/icons/wow-midnight.svg', title: 'Eclipse перенесён на середину февраля — обращение команды WoW', sub: 'Обновления · 6 мин', rub: 'up', rubName: 'Midnight', views: '5 920' },
+    { pos: 3, icon: 'Img/icons/trade-engineering.jpg', title: 'Горячие исправления 21 декабря: Midnight, Classic и Hardcore', sub: 'Патчи · 3 мин', rub: 'pa', rubName: 'Патчи', views: '4 310' },
+    { pos: 4, icon: 'Img/icons/inv-misc-book-09.jpg', title: 'WoW Weekly № 51: Hardcore, финал сезона Midnight и Торговый пост', sub: 'Дайджест · 7 мин', rub: 'dg', rubName: 'Дайджест', views: '2 050' },
+    { pos: 5, icon: 'Img/icons/inv-misc-gift-01.jpg', title: 'Зимний Покров: подарки под деревом с 25 декабря', sub: 'События · 4 мин', rub: 'ev', rubName: 'События', views: '1 180' }
   ]
 };
+const RUBCOL = { up: 'c-up', pa: 'c-pa', cl: 'c-cl', ev: 'c-ev', sh: 'c-sh', dg: 'c-dg' };
 const ladBody = document.getElementById('ladBody');
-function renderLadder(realm) {
-  const rows = LADDER[realm] || LADDER.crazy;
-  ladBody.innerHTML = rows.map((r) => (
-    '<tr' + (r.pos <= 3 ? ' class="top"' : '') + '>' +
-    '<td class="pos">' + r.pos + '</td>' +
-    '<td><span class="who"><img src="' + r.icon + '" alt="">' +
-    '<span><b>' + r.name + '</b><small>' + r.sub + '</small></span></span></td>' +
-    '<td><span class="rk-chip ' + r.rank + '">' + r.rank.toUpperCase() + '</span><small class="rkn">' + r.rankName + '</small></td>' +
-    '<td class="key">' + r.key + '</td>' +
-    '<td class="extra">' + r.extra + '</td></tr>'
-  )).join('');
+function renderLadder(period) {
+  const rows = LADDER[period] || LADDER.week;
+  ladBody.innerHTML = rows.map((r) => {
+    const ic = r.icon.endsWith('.svg') ? '' : '';
+    return '<tr' + (r.pos <= 3 ? ' class="top"' : '') + '>' +
+      '<td class="pos">' + r.pos + '</td>' +
+      '<td><span class="who"><img src="' + r.icon + '" alt="">' +
+      '<span><b>' + r.title + '</b><small>' + r.sub + '</small></span></span></td>' +
+      '<td><span class="rb ' + RUBCOL[r.rub] + '">' + r.rubName + '</span></td>' +
+      '<td class="views">' + r.views + '</td></tr>';
+  }).join('');
 }
-renderLadder('crazy');
-const ladderBtns = Array.from(document.querySelectorAll('.pill'));
-ladderBtns.forEach((b) => b.addEventListener('click', () => {
-  ladderBtns.forEach((x) => x.classList.toggle('is-on', x === b));
-  renderLadder(b.dataset.ladder);
+renderLadder('week');
+const periodBtns = Array.from(document.querySelectorAll('.pill'));
+periodBtns.forEach((b) => b.addEventListener('click', () => {
+  periodBtns.forEach((x) => x.classList.toggle('is-on', x === b));
+  renderLadder(b.dataset.period);
 }));
 
-/* ===== Награды за верность (табы) ===== */
-const REWARDS = {
-  vote: { lbl: 'Голосование · MMOTOP', title: 'Рулетка за голоса',
-    list: ['Один голос — одно вращение, копится до семи', '7 дней подряд — плюсом тройной жетон мастерства', 'Камни улучшения и удачи, осколки, эмблемы льда', 'Редкий приз на CRAZY FUN — Dragon Orb 7 уровня'],
-    btn: 'Голосовать', href: '#community' },
-  chest: { lbl: 'Сундук припасов · 7 дней подряд', title: 'Сундук припасов',
-    list: ['Открывается за 7 дней голосования подряд', 'Тройной жетон мастерства и камни улучшения', 'Осколки и эмблемы льда для покупок в магазине', 'Редкий шанс на питомца или маунта сезона'],
-    btn: 'Открыть награды', href: '#rewards' },
-  shards: { lbl: 'Осколки и камни', title: 'Камни улучшения и удачи',
-    list: ['Камни улучшения повышают уровень предметов', 'Камни удачи увеличивают шанс редкой добычи', 'Осколки падают в Mythic+ и на мировых боссах', 'Обмениваются у Хранителя наград'],
-    btn: 'Смотреть магазин', href: '#rewards' },
-  badges: { lbl: 'Эмблемы Mythic', title: 'Эмблемы Mythic и льда',
-    list: ['Эмблема Mythic — валюта магазина рангов', 'Эмблемы льда — награда за голосование и события', 'Рецепты самоцветов, глифы и диадемы рангов', 'Копятся в личном кабинете без срока сгорания'],
-    btn: 'К рангам', href: '#ladder' },
-  orb: { lbl: 'Редкий приз · CRAZY FUN', title: 'Dragon Orb 7 уровня',
-    list: ['Главный приз рулетки голосования', 'Шанс выпадения растёт с серией голосов', 'Даёт редкого дракона-компаньона', 'Выдаётся один раз на аккаунт'],
-    btn: 'Крутить рулетку', href: '#community' }
+/* ===== Возможности портала (табы) ===== */
+const FEATS = {
+  search: { lbl: 'Поиск по новостям', title: 'Найдите материал за секунду',
+    list: ['Поиск по заголовку, рубрике и дате публикации', 'Подсветка совпадений прямо в ленте новостей', 'История запросов сохраняется в кабинете читателя'], btn: 'Открыть поиск' },
+  cabinet: { lbl: 'Личный кабинет', title: 'Закладки и уведомления',
+    list: ['Сохраняйте материалы в закладки и читайте позже', 'Уведомления о патчах, хотфиксах и событиях', 'Единый вход для форума и комментариев'], btn: 'Войти в кабинет' },
+  forum: { lbl: 'Форум портала', title: 'Обсуждения без лишнего шума',
+    list: ['Темы по рубрикам: патчи, эпохи, события', 'Гайды и билды от читателей портала', 'Жалобы и предложения — напрямую редакции'], btn: 'Перейти на форум' },
+  rubrics: { lbl: 'Рубрики и разделы', title: 'Пять рубрик вместо ленты',
+    list: ['Обновления Midnight и Патчи', 'Forever и Hardcore, События и Магазин', 'Дайджест недели WoW Weekly'], btn: 'Открыть атлас рубрик' },
+  tags: { lbl: 'Теги и метки', title: 'Всё связано между собой',
+    list: ['Метки #midnight, #eclipse, #hardcore, #forever', 'Переход по тегу собирает подборку материалов', 'Удобно следить за одной темой, а не за всем сразу'], btn: 'Смотреть темы недели' }
 };
 const featTabs = Array.from(document.querySelectorAll('.tab'));
 const fLbl = document.getElementById('fLbl'), fTitle = document.getElementById('fTitle'), fList = document.getElementById('fList'), fBtn = document.getElementById('fBtn');
 featTabs.forEach((b) => b.addEventListener('click', () => {
-  const d = REWARDS[b.dataset.feat];
+  const d = FEATS[b.dataset.feat];
   if (!d) return;
   featTabs.forEach((x) => x.classList.toggle('is-on', x === b));
   fLbl.textContent = d.lbl;
   fTitle.textContent = d.title;
   fList.innerHTML = d.list.map((t) => '<li>' + t + '</li>').join('');
   fBtn.textContent = d.btn;
-  fBtn.setAttribute('href', d.href);
+  fBtn.setAttribute('href', b.dataset.feat === 'rubrics' ? '#atlas' : b.dataset.feat === 'forum' ? '#forum' : '#cab');
 }));
 
-/* ===== Обратный отсчёт до мирового события (воскресенье, 20:00) ===== */
-const now = new Date();
-const eventAt = new Date(now.getTime());
-eventAt.setDate(now.getDate() + ((7 - now.getDay()) % 7));
-eventAt.setHours(20, 0, 0, 0);
-if (eventAt.getTime() <= now.getTime()) eventAt.setDate(eventAt.getDate() + 7);
-const EVENT_TS = eventAt.getTime();
-const ev = { d: document.getElementById('evD'), h: document.getElementById('evH'), m: document.getElementById('evM'), s: document.getElementById('evS') };
+/* ===== Обратный отсчёт до Eclipse ===== */
+const TARGET = new Date('2027-02-15T00:00:00+03:00').getTime();
+const cd = { d: document.getElementById('cdD'), h: document.getElementById('cdH'), m: document.getElementById('cdM'), s: document.getElementById('cdS') };
 function pad(n) { return String(n).padStart(2, '0'); }
-function tickEvent() {
-  let left = Math.max(0, EVENT_TS - Date.now());
+function tickCountdown() {
+  let left = Math.max(0, TARGET - Date.now());
   const days = Math.floor(left / 86400000); left -= days * 86400000;
   const hours = Math.floor(left / 3600000); left -= hours * 3600000;
   const mins = Math.floor(left / 60000); left -= mins * 60000;
   const secs = Math.floor(left / 1000);
-  ev.d.textContent = pad(days); ev.h.textContent = pad(hours); ev.m.textContent = pad(mins); ev.s.textContent = pad(secs);
+  cd.d.textContent = pad(days); cd.h.textContent = pad(hours); cd.m.textContent = pad(mins); cd.s.textContent = pad(secs);
 }
-tickEvent();
-setInterval(tickEvent, 1000);
+tickCountdown();
+setInterval(tickCountdown, 1000);
 
 /* ===== Появление секций ===== */
 const reveals = Array.from(document.querySelectorAll('.reveal'));
@@ -171,7 +156,7 @@ mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', 'false');
 }));
 
-/* ===== Поиск (переход к хроникам) ===== */
+/* ===== Поиск (переход к ленте) ===== */
 document.getElementById('searchBtn').addEventListener('click', () => {
   document.getElementById('news').scrollIntoView({ behavior: 'smooth' });
   const main = document.querySelector('.news-main');
