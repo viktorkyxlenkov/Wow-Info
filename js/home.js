@@ -1,6 +1,17 @@
 document.documentElement.classList.remove('no-js');
 document.documentElement.classList.add('js');
 
+/* ===== Часы под гербом (как на WoW Prime) ===== */
+const crestTime = document.getElementById('crestTime');
+if (crestTime) {
+  const tickClock = () => {
+    const d = new Date();
+    crestTime.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  };
+  tickClock();
+  setInterval(tickClock, 20000);
+}
+
 /* ===== Герой: переключатель эпох ===== */
 const HERO = {
   midnight: 'Команда WoW объяснила перенос патча 12.2: Eclipse выйдет в середине февраля, а сезон 1 продлится до 2 февраля. Подробности и новые сроки — в обращении разработчиков.',
