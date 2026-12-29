@@ -226,7 +226,7 @@
     navItems.forEach(item => {
       const tab = document.createElement('div');
       tab.className = 'nav-tab' + (item.active ? ' active' : '');
-      const iconWrap = frameEl('frame_icon', 'nav-icon');
+      const iconWrap = frameEl('frame_icon', 'nav-icon' + (item.id === 'nav_shop' ? ' nav-shop' : ''));
       iconWrap.appendChild(imgEl(item.id, 'nav-img'));
       if (item.badge) {
         const b = document.createElement('div');
