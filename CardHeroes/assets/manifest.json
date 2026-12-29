@@ -2,7 +2,7 @@
   "version": 1,
   "assets": [
     { "id": "Gl", "name": "Gl.jpg", "path": "assets/Gl.jpg", "size": [1080, 1920], "slice": null, "type": "image" },
-    { "id": "frame_hud", "name": "frame_hud.png", "path": "assets/frame_hud.png", "size": [600, 120], "slice": [24, 24, 24, 24], "type": "frame" },
+    { "id": "frame_hud", "name": "frame_hud.jpg", "path": "assets/frame_hud.jpg", "size": [600, 120], "slice": [24, 24, 24, 24], "type": "frame" },
     { "id": "frame_bp", "name": "frame_bp.png", "path": "assets/frame_bp.png", "size": [320, 120], "slice": [20, 20, 20, 20], "type": "frame" },
     { "id": "frame_icon", "name": "frame_icon.png", "path": "assets/frame_icon.png", "size": [96, 96], "slice": [18, 18, 18, 18], "type": "frame" },
     { "id": "frame_node", "name": "frame_node.png", "path": "assets/frame_node.png", "size": [160, 160], "slice": [28, 28, 28, 28], "type": "frame" },
