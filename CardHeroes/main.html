@@ -12,6 +12,10 @@
   .screen { position: absolute; inset: 0; }
   .bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #2a1b55; }
   .bg-placeholder { display: flex; align-items: center; justify-content: center; color: #ffd36a; font-size: 12px; text-align: center; padding: 20px; }
+  .water-fx { position: absolute; left: 0; right: 0; bottom: 0; height: 55%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(40,120,220,0.28)); mix-blend-mode: screen; animation: waterPulse 4s ease-in-out infinite; }
+  .stream-fx { position: absolute; left: 12%; top: 42%; width: 34%; height: 38%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(120,200,255,0.35), transparent); mix-blend-mode: screen; animation: streamFlow 3s linear infinite; }
+  @keyframes waterPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.65; } }
+  @keyframes streamFlow { 0% { transform: translateX(-15%); opacity: 0.35; } 50% { opacity: 0.6; } 100% { transform: translateX(15%); opacity: 0.35; } }
   .asset-placeholder { background: rgba(255,255,255,0.08); border: 1px dashed #ffd36a; color: #ffd36a; font-size: 10px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px; }
 
   /* HUD */
