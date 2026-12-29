@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "assets": [
+    { "id": "Gl", "name": "Gl.jpg", "path": "assets/Gl.jpg", "size": [1080, 1920], "slice": null, "type": "image" },
+    { "id": "frame_hud", "name": "frame_hud.png", "path": "assets/frame_hud.png", "size": [600, 120], "slice": [24, 24, 24, 24], "type": "frame" },
+    { "id": "frame_bp", "name": "frame_bp.png", "path": "assets/frame_bp.png", "size": [320, 120], "slice": [20, 20, 20, 20], "type": "frame" },
+    { "id": "frame_icon", "name": "frame_icon.png", "path": "assets/frame_icon.png", "size": [96, 96], "slice": [18, 18, 18, 18], "type": "frame" },
+    { "id": "frame_node", "name": "frame_node.png", "path": "assets/frame_node.png", "size": [160, 160], "slice": [28, 28, 28, 28], "type": "frame" },
+    { "id": "frame_nav", "name": "frame_nav.png", "path": "assets/frame_nav.png", "size": [800, 140], "slice": [20, 20, 20, 20], "type": "frame" },
+    { "id": "icon_avatar", "name": "icon_avatar.png", "path": "assets/icon_avatar.png", "size": [96, 96], "slice": null, "type": "image" },
+    { "id": "icon_coin", "name": "icon_coin.png", "path": "assets/icon_coin.png", "size": [48, 48], "slice": null, "type": "image" },
+    { "id": "icon_gem", "name": "icon_gem.png", "path": "assets/icon_gem.png", "size": [48, 48], "slice": null, "type": "image" },
+    { "id": "icon_key", "name": "icon_key.png", "path": "assets/icon_key.png", "size": [48, 48], "slice": null, "type": "image" },
+    { "id": "icon_settings", "name": "icon_settings.png", "path": "assets/icon_settings.png", "size": [48, 48], "slice": null, "type": "image" },
+    { "id": "icon_mail", "name": "icon_mail.png", "path": "assets/icon_mail.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "icon_trophy", "name": "icon_trophy.png", "path": "assets/icon_trophy.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "icon_chat", "name": "icon_chat.png", "path": "assets/icon_chat.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "icon_quest", "name": "icon_quest.png", "path": "assets/icon_quest.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "icon_sale", "name": "icon_sale.png", "path": "assets/icon_sale.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "node_adventures", "name": "node_adventures.png", "path": "assets/node_adventures.png", "size": [128, 128], "slice": null, "type": "image" },
+    { "id": "node_clan_battle", "name": "node_clan_battle.png", "path": "assets/node_clan_battle.png", "size": [128, 128], "slice": null, "type": "image" },
+    { "id": "node_arena", "name": "node_arena.png", "path": "assets/node_arena.png", "size": [128, 128], "slice": null, "type": "image" },
+    { "id": "node_tournament", "name": "node_tournament.png", "path": "assets/node_tournament.png", "size": [128, 128], "slice": null, "type": "image" },
+    { "id": "node_championship", "name": "node_championship.png", "path": "assets/node_championship.png", "size": [128, 128], "slice": null, "type": "image" },
+    { "id": "node_extra", "name": "node_extra.png", "path": "assets/node_extra.png", "size": [96, 96], "slice": null, "type": "image" },
+    { "id": "nav_shop", "name": "nav_shop.png", "path": "assets/nav_shop.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "nav_cards", "name": "nav_cards.png", "path": "assets/nav_cards.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "nav_main", "name": "nav_main.png", "path": "assets/nav_main.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "nav_inventory", "name": "nav_inventory.png", "path": "assets/nav_inventory.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "nav_clan", "name": "nav_clan.png", "path": "assets/nav_clan.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "badge_red", "name": "badge_red.png", "path": "assets/badge_red.png", "size": [32, 32], "slice": null, "type": "image" }
+  ]
+}

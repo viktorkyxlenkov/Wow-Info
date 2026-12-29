@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="ua-bg" cx="50%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#5a9a76"/>
+      <stop offset="0.45" stop-color="#1d4436"/>
+      <stop offset="1" stop-color="#071510"/>
+    </radialGradient>
+    <radialGradient id="ua-glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0" stop-color="#d8ffb0" stop-opacity="0.7"/>
+      <stop offset="0.45" stop-color="#8ee06a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#4aa85a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ua-hood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f9a5e"/>
+      <stop offset="0.6" stop-color="#245e3e"/>
+      <stop offset="1" stop-color="#103422"/>
+    </linearGradient>
+    <linearGradient id="ua-cloak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3e7e52"/>
+      <stop offset="1" stop-color="#153e2c"/>
+    </linearGradient>
+    <linearGradient id="ua-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe8cf"/>
+      <stop offset="1" stop-color="#d7a37f"/>
+    </linearGradient>
+    <linearGradient id="ua-leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a8723f"/>
+      <stop offset="1" stop-color="#54351d"/>
+    </linearGradient>
+    <linearGradient id="ua-hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2c4"/>
+      <stop offset="1" stop-color="#c49a4d"/>
+    </linearGradient>
+    <linearGradient id="ua-bow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="0.5" stop-color="#d49a3c"/>
+      <stop offset="1" stop-color="#7c4d12"/>
+    </linearGradient>
+    <linearGradient id="ua-arrow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecfff0"/>
+      <stop offset="1" stop-color="#72e39a"/>
+    </linearGradient>
+    <filter id="ua-blur"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="ua-blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#ua-bg)"/>
+  <rect width="512" height="512" fill="url(#ua-glow)"/>
+  <g fill="none" stroke="#b7f5a2" stroke-opacity="0.18" stroke-width="3">
+    <circle cx="256" cy="250" r="178"/>
+    <circle cx="256" cy="250" r="198" stroke-dasharray="5 15"/>
+  </g>
+  <!-- колчан со стрелами за спиной -->
+  <g transform="translate(120 300) rotate(-18)">
+    <rect x="-24" y="-40" width="48" height="150" rx="14" fill="url(#ua-leather)" stroke="#2c1a0d" stroke-width="6"/>
+    <g stroke="#e8d6a8" stroke-width="6">
+      <line x1="-12" y1="-40" x2="-14" y2="-96"/>
+      <line x1="0" y1="-40" x2="2" y2="-104"/>
+      <line x1="12" y1="-40" x2="16" y2="-94"/>
+    </g>
+    <g fill="#7fe39b" stroke="#1f5a38" stroke-width="3">
+      <path d="M-14 -96 L-26 -82 L-16 -84 L-8 -98 Z"/>
+      <path d="M2 -104 L-10 -88 L0 -92 L10 -106 Z"/>
+      <path d="M16 -94 L4 -78 L14 -82 L24 -98 Z"/>
+    </g>
+  </g>
+  <!-- плащ -->
+  <path d="M84 512 L72 392 Q104 320 182 302 L330 302 Q408 320 440 392 L428 512 Z" fill="url(#ua-cloak)" stroke="#0b2016" stroke-width="7"/>
+  <path d="M126 512 L114 404 Q140 348 190 332 L190 512 Z" fill="#4b8f61" opacity="0.55"/>
+  <!-- кожаный доспех -->
+  <path d="M182 324 Q256 296 330 324 L352 440 Q314 490 256 512 Q198 490 160 440 Z" fill="url(#ua-leather)" stroke="#24140a" stroke-width="7"/>
+  <path d="M184 346 Q256 380 328 346" fill="none" stroke="#e3b36a" stroke-width="7" opacity="0.8"/>
+  <path d="M170 404 Q256 438 342 404" fill="none" stroke="#e3b36a" stroke-width="5" opacity="0.6"/>
+  <circle cx="256" cy="378" r="13" fill="url(#ua-bow)" stroke="#4c320c" stroke-width="3"/>
+  <!-- капюшон -->
+  <path d="M132 256 Q140 112 256 96 Q372 112 380 256 Q380 316 334 348 L178 348 Q132 316 132 256 Z" fill="url(#ua-hood)" stroke="#0b2016" stroke-width="7"/>
+  <path d="M160 244 Q170 136 256 120" fill="none" stroke="#a8e6ae" stroke-width="5" opacity="0.5" stroke-linecap="round"/>
+  <!-- лицо -->
+  <path d="M186 238 Q256 190 326 238 Q336 300 308 334 Q286 360 256 362 Q226 360 204 334 Q176 300 186 238 Z" fill="url(#ua-skin)" stroke="#2a1a10" stroke-width="6"/>
+  <!-- волосы из-под капюшона -->
+  <path d="M180 238 Q204 194 256 190 Q308 194 332 238 Q300 214 280 218 Q256 206 232 218 Q212 214 180 238 Z" fill="url(#ua-hair)" stroke="#6b4a1c" stroke-width="4"/>
+  <path d="M178 256 Q154 330 176 396 Q200 350 198 288 Z" fill="url(#ua-hair)" stroke="#6b4a1c" stroke-width="4"/>
+  <path d="M334 256 Q358 330 336 396 Q312 350 314 288 Z" fill="url(#ua-hair)" stroke="#6b4a1c" stroke-width="4"/>
+  <!-- уши эльфа -->
+  <path d="M184 268 L140 242 L182 288 Z" fill="url(#ua-skin)" stroke="#2a1a10" stroke-width="4"/>
+  <path d="M328 268 L372 242 L330 288 Z" fill="url(#ua-skin)" stroke="#2a1a10" stroke-width="4"/>
+  <!-- глаза -->
+  <path d="M204 268 Q224 256 244 268" fill="none" stroke="#5d4420" stroke-width="5" stroke-linecap="round"/>
+  <path d="M268 268 Q288 256 308 268" fill="none" stroke="#5d4420" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="226" cy="286" rx="10" ry="8" fill="#1f5a3d"/>
+  <ellipse cx="286" cy="286" rx="10" ry="8" fill="#1f5a3d"/>
+  <circle cx="229" cy="283" r="3" fill="#e8fff1"/>
+  <circle cx="289" cy="283" r="3" fill="#e8fff1"/>
+  <path d="M256 304 L250 322 L262 322 Z" fill="#bd8667" opacity="0.7"/>
+  <path d="M240 336 Q256 346 272 336" fill="none" stroke="#9f4d4d" stroke-width="5" stroke-linecap="round"/>
+  <!-- лук и стрела -->
+  <g transform="translate(398 280)">
+    <path d="M20 -180 Q118 -70 44 150 Q70 0 -10 -140" fill="none" stroke="url(#ua-bow)" stroke-width="16" stroke-linecap="round"/>
+    <path d="M12 -168 L38 138" fill="none" stroke="#fff3d0" stroke-width="3" opacity="0.85"/>
+    <line x1="18" y1="0" x2="-116" y2="0" stroke="#e8b45c" stroke-width="7"/>
+    <path d="M-148 0 L-110 -14 L-112 0 L-110 14 Z" fill="url(#ua-arrow)" stroke="#1f5a38" stroke-width="3"/>
+    <path d="M-88 0 Q-106 -18 -124 -14 M-88 0 Q-106 18 -124 14" fill="none" stroke="#b7f5a2" stroke-width="4" opacity="0.75"/>
+    <path d="M18 0 L66 -28 L66 28 Z" fill="url(#ua-arrow)" opacity="0.75"/>
+    <circle cx="-100" cy="0" r="24" fill="#a8ffc0" opacity="0.3" filter="url(#ua-blur)"/>
+  </g>
+  <!-- рука на луке -->
+  <path d="M342 362 Q372 330 402 340 Q416 360 392 380 Q366 388 348 402 Z" fill="url(#ua-leather)" stroke="#24140a" stroke-width="5"/>
+  <!-- искры -->
+  <g fill="#d2ffb8">
+    <circle cx="92" cy="132" r="3" opacity="0.8"/>
+    <circle cx="428" cy="116" r="2.5" opacity="0.7"/>
+    <circle cx="470" cy="244" r="2.5" opacity="0.6"/>
+    <circle cx="62" cy="278" r="2" opacity="0.6"/>
+    <circle cx="350" cy="66" r="2.5" opacity="0.65"/>
+  </g>
+</svg>

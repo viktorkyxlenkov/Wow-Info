@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "card": {
+    "aspectRatio": "2 / 3",
+    "orbs": {
+      "mana": { "x": 12, "y": 10, "size": 22 },
+      "attack": { "x": 12, "y": 82, "size": 22 },
+      "health": { "x": 88, "y": 82, "size": 22 },
+      "ruby": { "x": 88, "y": 10, "size": 14 }
+    }
+  },
+  "assets": [
+    { "id": "frame_gold", "name": "frame_gold.png", "path": "assets/frames/frame_gold.png", "size": [832, 1248], "slice": null, "type": "image" },
+    { "id": "mana_orb", "name": "mana_orb.png", "path": "assets/orbs/mana_orb.png", "size": [96, 96], "slice": null, "type": "image" },
+    { "id": "attack_orb", "name": "attack_orb.png", "path": "assets/orbs/attack_orb.png", "size": [96, 96], "slice": null, "type": "image" },
+    { "id": "health_orb", "name": "health_orb.png", "path": "assets/orbs/health_orb.png", "size": [96, 96], "slice": null, "type": "image" },
+    { "id": "ruby_gem", "name": "ruby_gem.png", "path": "assets/orbs/ruby_gem.png", "size": [64, 64], "slice": null, "type": "image" },
+    { "id": "nameplate", "name": "nameplate.png", "path": "assets/nameplate.png", "size": [400, 80], "slice": null, "type": "image" },
+    { "id": "card_art", "name": "card_art.webp", "path": "assets/art/card_art.webp", "size": [832, 1248], "slice": null, "type": "image" }
+  ]
+}

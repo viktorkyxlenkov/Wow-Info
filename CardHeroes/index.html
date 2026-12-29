@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardHeroes — макет</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, #2a1b55, #0b0e1a 60%); color: #e9eef7; font-family: "Segoe UI", sans-serif; }
+  header { padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .logo { font-weight: 800; font-size: 20px; color: #ffd36a; letter-spacing: 1px; }
+  .nav a { color: #b8c4e0; text-decoration: none; margin-left: 18px; font-size: 14px; }
+  .hero { text-align: center; padding: 60px 20px 30px; }
+  .hero h1 { font-size: 44px; margin: 0 0 10px; }
+  .hero p { color: #9aa7c7; max-width: 640px; margin: 0 auto; }
+  .arena { max-width: 960px; margin: 40px auto; padding: 24px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; }
+  .board { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .side { background: rgba(0,0,0,.25); border-radius: 12px; padding: 16px; }
+  .side h3 { margin: 0 0 12px; font-size: 14px; color: #9aa7c7; text-transform: uppercase; letter-spacing: 1px; }
+  .cards { display: flex; gap: 10px; flex-wrap: wrap; }
+  .card { width: 90px; height: 130px; border-radius: 10px; background: linear-gradient(135deg, #5a3bc7, #2b1a6b); border: 2px solid #ffd36a; display: flex; flex-direction: column; justify-content: space-between; padding: 8px; font-size: 12px; box-shadow: 0 6px 14px rgba(0,0,0,.4); overflow: hidden; }
+  .card img { width: 100%; height: 70px; object-fit: cover; border-radius: 6px; margin-bottom: 4px; }
+  .card .name { font-weight: 700; }
+  .card .stat { font-size: 11px; color: #ffd36a; }
+  .vs { text-align: center; font-size: 28px; font-weight: 800; color: #ff6b6b; align-self: center; }
+  .clans { max-width: 960px; margin: 20px auto 60px; display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; padding: 0 20px; }
+  .clan { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 16px; text-align: center; }
+  .clan h4 { margin: 0 0 6px; color: #ffd36a; }
+  .clan p { margin: 0; color: #9aa7c7; font-size: 13px; }
+  footer { text-align: center; padding: 20px; color: #5a6480; font-size: 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">CardHeroes</div>
+    <nav class="nav"><a href="#">Арена</a><a href="#">Колода</a><a href="#">Кланы</a><a href="#">Рейтинг</a></nav>
+  </header>
+  <section class="hero">
+    <h1>Карточная стратегия</h1>
+    <p>Собирай карты, улучшай колоду, сражайся в карточных дуэлях и побеждай в PvP-арене и клановых войнах.</p>
+  </section>
+  <section class="arena">
+    <div class="board">
+      <div class="side">
+        <h3>Вы</h3>
+        <div class="cards">
+          <div class="card"><img src="img/heroes/knight.jpg" alt="Рыцарь"><span class="name">Рыцарь</span><span class="stat">АТК 4 / HP 6</span></div>
+          <div class="card"><img src="img/heroes/mage.jpg" alt="Маг"><span class="name">Маг</span><span class="stat">АТК 3 / HP 4</span></div>
+          <div class="card"><img src="img/heroes/archer.jpg" alt="Лучник"><span class="name">Лучник</span><span class="stat">АТК 2 / HP 3</span></div>
+        </div>
+      </div>
+      <div class="side">
+        <h3>Противник</h3>
+        <div class="cards">
+          <div class="card"><img src="img/heroes/orc.jpg" alt="Орк"><span class="name">Орк</span><span class="stat">АТК 5 / HP 5</span></div>
+          <div class="card"><img src="img/heroes/demon.jpg" alt="Демон"><span class="name">Демон</span><span class="stat">АТК 4 / HP 4</span></div>
+          <div class="card"><img src="img/heroes/golem.jpg" alt="Голем"><span class="name">Голем</span><span class="stat">АТК 1 / HP 10</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="vs">VS</div>
+  </section>
+  <section class="clans">
+    <div class="clan"><h4>Клан «Драконы»</h4><p>128 участников · 45 побед</p></div>
+    <div class="clan"><h4>Клан «Тени»</h4><p>96 участников · 38 побед</p></div>
+    <div class="clan"><h4>Клан «Свет»</h4><p>112 участников · 41 победа</p></div>
+  </section>
+  <footer>Макет интерфейса CardHeroes. Только дизайн.</footer>
+</body>
+</html>

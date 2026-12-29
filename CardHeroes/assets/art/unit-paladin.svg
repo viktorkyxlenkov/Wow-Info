@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="up-bg" cx="50%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#d4a44f"/>
+      <stop offset="0.42" stop-color="#3f6f86"/>
+      <stop offset="1" stop-color="#0c1926"/>
+    </radialGradient>
+    <radialGradient id="up-glow" cx="50%" cy="36%" r="55%">
+      <stop offset="0" stop-color="#fff0b4" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#ffcb63" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ffb43b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="up-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3be"/>
+      <stop offset="0.45" stop-color="#e3ab3d"/>
+      <stop offset="1" stop-color="#8a5812"/>
+    </linearGradient>
+    <linearGradient id="up-silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6fbff"/>
+      <stop offset="0.5" stop-color="#b6c8da"/>
+      <stop offset="1" stop-color="#63788f"/>
+    </linearGradient>
+    <linearGradient id="up-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe4c8"/>
+      <stop offset="1" stop-color="#d39a77"/>
+    </linearGradient>
+    <linearGradient id="up-hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe28c"/>
+      <stop offset="1" stop-color="#b8742a"/>
+    </linearGradient>
+    <linearGradient id="up-white" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9cadb"/>
+    </linearGradient>
+    <filter id="up-blur"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="up-blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#up-bg)"/>
+  <rect width="512" height="512" fill="url(#up-glow)"/>
+  <g fill="#ffe9ad" opacity="0.16">
+    <polygon points="256,250 26,60 96,34"/>
+    <polygon points="256,250 486,60 416,34"/>
+    <polygon points="256,250 20,220 30,140"/>
+    <polygon points="256,250 492,220 482,140"/>
+  </g>
+  <circle cx="256" cy="240" r="164" fill="none" stroke="#ffe9a8" stroke-opacity="0.35" stroke-width="4"/>
+  <!-- белый плащ -->
+  <path d="M86 512 L72 390 Q100 318 176 300 L336 300 Q412 318 440 390 L426 512 Z" fill="url(#up-white)" stroke="#1c2c40" stroke-width="7"/>
+  <path d="M116 512 L104 404 Q130 344 184 328 L184 512 Z" fill="#e3edf5" opacity="0.75"/>
+  <path d="M396 512 L408 404 Q382 344 328 328 L328 512 Z" fill="#91a8bd" opacity="0.55"/>
+  <!-- золотые наплечники -->
+  <path d="M54 386 Q64 304 154 288 Q200 306 208 360 L184 430 Q124 444 82 420 Z" fill="url(#up-gold)" stroke="#4c320c" stroke-width="7"/>
+  <path d="M458 386 Q448 304 358 288 Q312 306 304 360 L328 430 Q388 444 430 420 Z" fill="url(#up-gold)" stroke="#4c320c" stroke-width="7"/>
+  <path d="M80 372 Q94 322 150 304" fill="none" stroke="#fff9dd" stroke-width="5" opacity="0.8" stroke-linecap="round"/>
+  <circle cx="120" cy="378" r="10" fill="#7fe5ff" stroke="#143c5c" stroke-width="3"/>
+  <circle cx="392" cy="378" r="10" fill="#7fe5ff" stroke="#143c5c" stroke-width="3"/>
+  <!-- броня -->
+  <path d="M182 318 Q256 294 330 318 L350 450 Q310 494 256 512 Q202 494 162 450 Z" fill="url(#up-silver)" stroke="#182838" stroke-width="7"/>
+  <path d="M256 348 L298 386 L256 452 L214 386 Z" fill="url(#up-gold)" stroke="#4c320c" stroke-width="4"/>
+  <path d="M256 370 L276 390 L256 422 L236 390 Z" fill="#7fe5ff" stroke="#143c5c" stroke-width="3"/>
+  <path d="M186 340 Q176 398 192 456" fill="none" stroke="#fff" stroke-width="6" opacity="0.65" stroke-linecap="round"/>
+  <!-- волосы сзади -->
+  <path d="M146 244 Q116 334 140 426 Q168 374 174 290 Z" fill="url(#up-hair)" stroke="#4a2f10" stroke-width="5"/>
+  <path d="M366 244 Q396 334 372 426 Q344 374 338 290 Z" fill="url(#up-hair)" stroke="#4a2f10" stroke-width="5"/>
+  <!-- лицо -->
+  <path d="M180 214 Q256 152 332 214 Q340 288 312 322 Q286 356 256 358 Q226 356 200 322 Q172 288 180 214 Z" fill="url(#up-skin)" stroke="#2c1d14" stroke-width="6"/>
+  <!-- волосы спереди -->
+  <path d="M170 234 Q172 150 256 132 Q340 150 342 234 Q316 190 288 186 Q270 216 256 188 Q238 214 220 188 Q194 194 170 234 Z" fill="url(#up-hair)" stroke="#4a2f10" stroke-width="5"/>
+  <path d="M222 154 Q256 124 290 154" fill="none" stroke="#fff3bb" stroke-width="6" opacity="0.8" stroke-linecap="round"/>
+  <!-- глаза -->
+  <path d="M204 256 Q224 244 244 256" fill="none" stroke="#6b4224" stroke-width="5" stroke-linecap="round"/>
+  <path d="M268 256 Q288 244 308 256" fill="none" stroke="#6b4224" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="226" cy="274" rx="10" ry="8" fill="#20405f"/>
+  <ellipse cx="286" cy="274" rx="10" ry="8" fill="#20405f"/>
+  <circle cx="229" cy="271" r="3" fill="#e2f8ff"/>
+  <circle cx="289" cy="271" r="3" fill="#e2f8ff"/>
+  <path d="M256 292 L251 308 L261 308 Z" fill="#b77e60" opacity="0.7"/>
+  <path d="M238 326 Q256 338 274 326" fill="none" stroke="#a84854" stroke-width="6" stroke-linecap="round"/>
+  <!-- сияние на лбу -->
+  <path d="M256 204 L262 220 L278 224 L264 234 L266 250 L256 240 L246 250 L248 234 L234 224 L250 220 Z" fill="#fff5c8" stroke="#c9932f" stroke-width="2"/>
+  <!-- булава справа -->
+  <g transform="translate(420 336) rotate(16)">
+    <ellipse cx="0" cy="-70" rx="62" ry="62" fill="#ffe08c" opacity="0.45" filter="url(#up-blur)"/>
+    <rect x="-9" y="-34" width="18" height="150" rx="8" fill="#8a5a2c" stroke="#3a2410" stroke-width="5"/>
+    <rect x="-15" y="-52" width="30" height="22" rx="6" fill="url(#up-gold)" stroke="#4c320c" stroke-width="4"/>
+    <path d="M0 -128 Q44 -108 40 -62 Q36 -28 0 -16 Q-36 -28 -40 -62 Q-44 -108 0 -128 Z" fill="url(#up-gold)" stroke="#4c320c" stroke-width="6"/>
+    <path d="M0 -114 L12 -86 L38 -78 L18 -58 L22 -30 L0 -44 L-22 -30 L-18 -58 L-38 -78 L-12 -86 Z" fill="#fff4c4" opacity="0.75"/>
+    <circle cx="0" cy="-72" r="12" fill="#fff9df" stroke="#8a5a12" stroke-width="3"/>
+  </g>
+  <!-- искры -->
+  <g fill="#fff0b8">
+    <circle cx="86" cy="126" r="3" opacity="0.8"/>
+    <circle cx="430" cy="132" r="2.5" opacity="0.75"/>
+    <circle cx="464" cy="252" r="3" opacity="0.6"/>
+    <circle cx="62" cy="280" r="2.5" opacity="0.6"/>
+    <circle cx="350" cy="66" r="2.5" opacity="0.7"/>
+  </g>
+</svg>

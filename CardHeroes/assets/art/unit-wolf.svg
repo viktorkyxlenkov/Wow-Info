@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="uw-bg" cx="50%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#4f7a6e"/>
+      <stop offset="0.45" stop-color="#1f3540"/>
+      <stop offset="1" stop-color="#071018"/>
+    </radialGradient>
+    <radialGradient id="uw-glow" cx="50%" cy="44%" r="55%">
+      <stop offset="0" stop-color="#d8e6d2" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#7fb0a2" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#315b5a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="uw-fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9c4cd"/>
+      <stop offset="0.45" stop-color="#6f7f8e"/>
+      <stop offset="1" stop-color="#2b3542"/>
+    </linearGradient>
+    <linearGradient id="uw-fur2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dfe8ee"/>
+      <stop offset="1" stop-color="#8a99a8"/>
+    </linearGradient>
+    <linearGradient id="uw-eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7b0"/>
+      <stop offset="1" stop-color="#ff9d22"/>
+    </linearGradient>
+    <radialGradient id="uw-moon" cx="50%" cy="30%" r="60%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#cfe6ff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#a8c8e8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="uw-blur"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#uw-bg)"/>
+  <rect width="512" height="512" fill="url(#uw-glow)"/>
+  <!-- луна и лес -->
+  <circle cx="392" cy="104" r="64" fill="url(#uw-moon)"/>
+  <circle cx="392" cy="104" r="34" fill="#e8f2ff" opacity="0.85"/>
+  <g fill="#122830" opacity="0.75">
+    <path d="M0 512 L0 332 L52 268 L104 340 L150 296 L210 370 L280 320 L352 382 L420 318 L512 380 L512 512 Z"/>
+    <path d="M30 512 L30 210 L52 160 L74 210 L74 512 Z"/>
+    <path d="M82 512 L82 260 L102 220 L122 260 L122 512 Z"/>
+    <path d="M432 512 L432 236 L452 196 L472 236 L472 512 Z"/>
+  </g>
+  <circle cx="256" cy="230" r="170" fill="none" stroke="#cfe8f2" stroke-opacity="0.16" stroke-width="3"/>
+
+  <!-- уши -->
+  <path d="M148 220 Q124 110 148 58 Q204 116 216 192 Z" fill="url(#uw-fur)" stroke="#18222e" stroke-width="8"/>
+  <path d="M364 220 Q388 110 364 58 Q308 116 296 192 Z" fill="url(#uw-fur)" stroke="#18222e" stroke-width="8"/>
+  <path d="M160 204 Q146 134 156 96 Q188 136 198 190 Z" fill="#c98c82" opacity="0.7"/>
+  <path d="M352 204 Q366 134 356 96 Q324 136 314 190 Z" fill="#c98c82" opacity="0.7"/>
+
+  <!-- голова -->
+  <path d="M144 246 Q146 152 256 140 Q366 152 368 246 Q376 332 326 388 Q292 426 256 428 Q220 426 186 388 Q136 332 144 246 Z" fill="url(#uw-fur)" stroke="#18222e" stroke-width="9"/>
+  <!-- маска морды -->
+  <path d="M256 262 Q212 270 188 316 Q178 350 200 382 Q226 418 256 424 Q286 418 312 382 Q334 350 324 316 Q300 270 256 262 Z" fill="url(#uw-fur2)" stroke="#18222e" stroke-width="6"/>
+  <path d="M196 238 Q236 218 256 244 Q276 218 316 238 Q300 258 256 256 Q212 258 196 238 Z" fill="#dbe6ee" opacity="0.55"/>
+  <!-- брови -->
+  <path d="M166 258 Q202 236 242 258" fill="none" stroke="#18222e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M346 258 Q310 236 270 258" fill="none" stroke="#18222e" stroke-width="10" stroke-linecap="round"/>
+  <!-- глаза -->
+  <path d="M180 286 Q208 266 236 282 Q222 304 192 302 Z" fill="#17202a"/>
+  <path d="M332 286 Q304 266 276 282 Q290 304 320 302 Z" fill="#17202a"/>
+  <path d="M190 287 Q208 274 226 284 Q216 297 196 297 Z" fill="url(#uw-eye)" filter="url(#uw-blur)" opacity="0.8"/>
+  <path d="M322 287 Q304 274 286 284 Q296 297 316 297 Z" fill="url(#uw-eye)" filter="url(#uw-blur)" opacity="0.8"/>
+  <path d="M190 287 Q208 274 226 284 Q216 297 196 297 Z" fill="url(#uw-eye)"/>
+  <path d="M322 287 Q304 274 286 284 Q296 297 316 297 Z" fill="url(#uw-eye)"/>
+  <ellipse cx="208" cy="286" rx="4" ry="8" fill="#1b1306"/>
+  <ellipse cx="304" cy="286" rx="4" ry="8" fill="#1b1306"/>
+  <circle cx="204" cy="282" r="3" fill="#fff8d6"/>
+  <circle cx="300" cy="282" r="3" fill="#fff8d6"/>
+  <!-- нос -->
+  <path d="M228 340 Q256 322 284 340 Q290 360 256 372 Q222 360 228 340 Z" fill="#1a1f28" stroke="#0c1016" stroke-width="5"/>
+  <ellipse cx="244" cy="344" rx="7" ry="4" fill="#46525f"/>
+  <!-- пасть -->
+  <path d="M206 376 Q256 350 306 376 Q298 414 256 424 Q214 414 206 376 Z" fill="#2c1318" stroke="#160a0c" stroke-width="6"/>
+  <path d="M220 380 L228 402 L238 382 Z" fill="#fff4dc" stroke="#5b5548" stroke-width="2"/>
+  <path d="M292 380 L284 402 L274 382 Z" fill="#fff4dc" stroke="#5b5548" stroke-width="2"/>
+  <path d="M228 394 Q256 408 284 394 Q270 420 256 424 Q242 420 228 394 Z" fill="#c2555a"/>
+  <!-- шерсть на щеках -->
+  <g fill="none" stroke="#d5e0e8" stroke-width="4" stroke-linecap="round" opacity="0.55">
+    <path d="M150 328 l-26 10 M154 350 l-28 18 M162 372 l-22 24"/>
+    <path d="M362 328 l26 10 M358 350 l28 18 M350 372 l22 24"/>
+  </g>
+  <!-- шрам -->
+  <path d="M292 210 L316 250 M306 206 L282 246" stroke="#c9d7e2" stroke-width="4" opacity="0.65"/>
+  <!-- искры -->
+  <g fill="#d8f0ff">
+    <circle cx="88" cy="132" r="3" opacity="0.7"/>
+    <circle cx="430" cy="188" r="2.5" opacity="0.6"/>
+    <circle cx="66" cy="282" r="2" opacity="0.55"/>
+    <circle cx="450" cy="302" r="2.5" opacity="0.55"/>
+  </g>
+</svg>

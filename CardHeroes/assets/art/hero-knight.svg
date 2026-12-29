@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="hk-bg" cx="50%" cy="36%" r="68%">
+      <stop offset="0" stop-color="#4b7fb5"/>
+      <stop offset="0.55" stop-color="#1d3554"/>
+      <stop offset="1" stop-color="#0a1220"/>
+    </radialGradient>
+    <radialGradient id="hk-glow" cx="50%" cy="34%" r="55%">
+      <stop offset="0" stop-color="#ffe3a1" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#ffbf5c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffb13b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hk-armor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f7fb"/>
+      <stop offset="0.35" stop-color="#aebfd2"/>
+      <stop offset="0.72" stop-color="#6f859d"/>
+      <stop offset="1" stop-color="#3d4e63"/>
+    </linearGradient>
+    <linearGradient id="hk-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0b4"/>
+      <stop offset="0.5" stop-color="#dfa637"/>
+      <stop offset="1" stop-color="#8c5a12"/>
+    </linearGradient>
+    <linearGradient id="hk-cape" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4d8ed0"/>
+      <stop offset="0.6" stop-color="#1e4d84"/>
+      <stop offset="1" stop-color="#102a4c"/>
+    </linearGradient>
+    <linearGradient id="hk-shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5eaeef"/>
+      <stop offset="0.6" stop-color="#245a94"/>
+      <stop offset="1" stop-color="#102f55"/>
+    </linearGradient>
+    <linearGradient id="hk-visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1b2c"/>
+      <stop offset="1" stop-color="#02070d"/>
+    </linearGradient>
+    <linearGradient id="hk-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe0c2"/>
+      <stop offset="1" stop-color="#c98f70"/>
+    </linearGradient>
+    <filter id="hk-shadow"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#hk-bg)"/>
+  <rect width="512" height="512" fill="url(#hk-glow)"/>
+  <!-- лучи -->
+  <g fill="#ffe7ae" opacity="0.12">
+    <polygon points="256,256 40,40 110,30"/>
+    <polygon points="256,256 430,20 480,80"/>
+    <polygon points="256,256 20,240 26,170"/>
+    <polygon points="256,256 492,210 490,280"/>
+  </g>
+  <circle cx="256" cy="252" r="170" fill="none" stroke="#ffe1a1" stroke-opacity="0.18" stroke-width="3"/>
+  <circle cx="256" cy="252" r="190" fill="none" stroke="#ffe1a1" stroke-opacity="0.1" stroke-width="2" stroke-dasharray="5 12"/>
+
+  <!-- плащ -->
+  <path d="M104 512 L78 376 Q108 300 178 286 L334 286 Q404 300 434 376 L408 512 Z" fill="url(#hk-cape)" stroke="#0c1d33" stroke-width="6"/>
+  <path d="M130 512 L112 392 Q140 328 196 316 L196 512 Z" fill="#2f6cab" opacity="0.55"/>
+  <path d="M382 512 L400 392 Q372 328 316 316 L316 512 Z" fill="#0f2948" opacity="0.55"/>
+
+  <!-- наплечники -->
+  <path d="M68 372 Q74 300 152 286 Q190 306 196 356 L172 420 Q118 432 84 408 Z" fill="url(#hk-armor)" stroke="#182838" stroke-width="7"/>
+  <path d="M444 372 Q438 300 360 286 Q322 306 316 356 L340 420 Q394 432 428 408 Z" fill="url(#hk-armor)" stroke="#182838" stroke-width="7"/>
+  <path d="M86 366 Q96 316 150 302" fill="none" stroke="#fff6d6" stroke-width="5" opacity="0.8" stroke-linecap="round"/>
+  <path d="M426 366 Q416 316 362 302" fill="none" stroke="#fff6d6" stroke-width="5" opacity="0.6" stroke-linecap="round"/>
+  <path d="M96 342 Q114 314 150 306 L162 344 Q124 350 100 370 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="4"/>
+  <path d="M416 342 Q398 314 362 306 L350 344 Q388 350 412 370 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="4"/>
+  <circle cx="132" cy="332" r="9" fill="#7fdcff" stroke="#143c5c" stroke-width="3"/>
+  <circle cx="380" cy="332" r="9" fill="#7fdcff" stroke="#143c5c" stroke-width="3"/>
+
+  <!-- торс -->
+  <path d="M178 304 Q256 280 334 304 L356 432 Q322 490 256 512 Q190 490 156 432 Z" fill="url(#hk-armor)" stroke="#182838" stroke-width="8"/>
+  <path d="M220 306 L256 360 L292 306 L272 300 L256 322 L240 300 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="4"/>
+  <path d="M256 350 L294 386 L256 456 L218 386 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="4"/>
+  <path d="M256 368 L276 390 L256 426 L236 390 Z" fill="#6fc6f2" stroke="#143c5c" stroke-width="3"/>
+  <path d="M184 336 Q176 394 190 454" fill="none" stroke="#fff6d6" stroke-width="6" opacity="0.55" stroke-linecap="round"/>
+  <path d="M334 336 Q342 360 340 386" fill="none" stroke="#0f1f2f" stroke-width="7" opacity="0.35" stroke-linecap="round"/>
+
+  <!-- голова: шлем -->
+  <ellipse cx="256" cy="236" rx="118" ry="108" fill="#000" opacity="0.35" filter="url(#hk-shadow)"/>
+  <path d="M148 258 Q140 142 256 126 Q372 142 364 258 Q364 308 320 322 L192 322 Q148 308 148 258 Z" fill="url(#hk-armor)" stroke="#182838" stroke-width="8"/>
+  <!-- золотой обод -->
+  <path d="M156 218 Q256 176 356 218 L352 246 Q256 206 160 246 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="4"/>
+  <path d="M256 188 L266 206 L286 210 L270 224 L274 246 L256 234 L238 246 L242 224 L226 210 L246 206 Z" fill="#ffe9b0" stroke="#6f4b12" stroke-width="2"/>
+  <!-- лицо -->
+  <path d="M184 242 Q256 220 328 242 L320 292 Q290 326 256 328 Q222 326 192 292 Z" fill="url(#hk-skin)" stroke="#182838" stroke-width="5"/>
+  <path d="M198 254 Q224 244 248 250" fill="none" stroke="#6e442d" stroke-width="6" stroke-linecap="round"/>
+  <path d="M314 254 Q288 244 264 250" fill="none" stroke="#6e442d" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="222" cy="270" rx="10" ry="7" fill="#183049"/>
+  <ellipse cx="290" cy="270" rx="10" ry="7" fill="#183049"/>
+  <circle cx="225" cy="268" r="3" fill="#c9f3ff"/>
+  <circle cx="293" cy="268" r="3" fill="#c9f3ff"/>
+  <path d="M256 274 L250 292 L262 292 Z" fill="#b57d62" opacity="0.7"/>
+  <path d="M236 304 Q256 314 276 304" fill="none" stroke="#7b3f36" stroke-width="5" stroke-linecap="round"/>
+  <!-- борода -->
+  <path d="M188 294 Q216 326 256 334 Q296 326 324 294 Q314 348 256 366 Q198 348 188 294 Z" fill="#6d4a34" stroke="#332016" stroke-width="5"/>
+  <path d="M232 322 Q256 342 280 322" fill="none" stroke="#b38b67" stroke-width="4" opacity="0.65" stroke-linecap="round"/>
+  <!-- боковые крылья шлема -->
+  <path d="M150 226 Q118 202 106 154 Q144 176 160 202 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="4"/>
+  <path d="M362 226 Q394 202 406 154 Q368 176 352 202 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="4"/>
+
+  <!-- щит -->
+  <g transform="translate(356 350) rotate(12)">
+    <path d="M0 -72 L74 -42 L64 32 Q36 82 0 104 Q-36 82 -64 32 L-74 -42 Z" fill="url(#hk-shield)" stroke="#3a2a12" stroke-width="8"/>
+    <path d="M0 -54 L56 -32 L48 22 Q28 62 0 80 Q-28 62 -48 22 L-56 -32 Z" fill="none" stroke="url(#hk-gold)" stroke-width="8"/>
+    <path d="M0 -34 L10 -8 L38 -8 L16 8 L24 34 L0 18 L-24 34 L-16 8 L-38 -8 L-10 -8 Z" fill="url(#hk-gold)" stroke="#4c320c" stroke-width="3"/>
+    <path d="M-42 -26 Q-24 -44 0 -50" fill="none" stroke="#d8f4ff" stroke-width="4" opacity="0.7" stroke-linecap="round"/>
+  </g>
+
+  <!-- искры -->
+  <g fill="#ffe9ad">
+    <circle cx="86" cy="130" r="3" opacity="0.8"/>
+    <circle cx="424" cy="112" r="2.5" opacity="0.7"/>
+    <circle cx="450" cy="234" r="3" opacity="0.6"/>
+    <circle cx="62" cy="260" r="2.5" opacity="0.55"/>
+    <circle cx="388" cy="88" r="2" opacity="0.7"/>
+  </g>
+</svg>

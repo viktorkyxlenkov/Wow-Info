@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="un-bg" cx="50%" cy="34%" r="70%">
+      <stop offset="0" stop-color="#3b6d55"/>
+      <stop offset="0.45" stop-color="#1d2c3a"/>
+      <stop offset="1" stop-color="#080d14"/>
+    </radialGradient>
+    <radialGradient id="un-glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#9bffc4" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#35d88f" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#15835c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="un-robe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5c3d86"/>
+      <stop offset="0.55" stop-color="#35234f"/>
+      <stop offset="1" stop-color="#150e24"/>
+    </linearGradient>
+    <linearGradient id="un-hood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f4b9e"/>
+      <stop offset="1" stop-color="#211431"/>
+    </linearGradient>
+    <linearGradient id="un-bone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8e9"/>
+      <stop offset="1" stop-color="#a9b6a1"/>
+    </linearGradient>
+    <linearGradient id="un-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6fff1"/>
+      <stop offset="0.5" stop-color="#5ef2a4"/>
+      <stop offset="1" stop-color="#0e8458"/>
+    </linearGradient>
+    <radialGradient id="un-orb" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#f2fff8"/>
+      <stop offset="0.35" stop-color="#7dffc0"/>
+      <stop offset="0.75" stop-color="#1e9c6b"/>
+      <stop offset="1" stop-color="#0a3929"/>
+    </radialGradient>
+    <filter id="un-blur"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="un-blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#un-bg)"/>
+  <rect width="512" height="512" fill="url(#un-glow)"/>
+  <!-- магический круг -->
+  <g fill="none" stroke="#7dffc0" opacity="0.25">
+    <circle cx="256" cy="266" r="176" stroke-width="3"/>
+    <circle cx="256" cy="266" r="196" stroke-width="2" stroke-dasharray="6 14"/>
+  </g>
+  <!-- мантия -->
+  <path d="M66 512 L52 412 Q78 326 164 300 L348 300 Q434 326 460 412 L446 512 Z" fill="url(#un-robe)" stroke="#0e0918" stroke-width="7"/>
+  <path d="M112 512 L98 414 Q116 350 178 330 L190 512 Z" fill="#7352a8" opacity="0.55"/>
+  <path d="M400 512 L414 414 Q396 350 334 330 L322 512 Z" fill="#1b102c" opacity="0.6"/>
+  <!-- рваный ворот -->
+  <path d="M168 318 L196 288 L222 318 L256 278 L290 318 L316 288 L344 318 L326 366 Q256 396 186 366 Z" fill="#2a1b42" stroke="#0e0918" stroke-width="5"/>
+  <!-- капюшон -->
+  <path d="M142 256 Q152 118 256 102 Q360 118 370 256 Q372 314 330 344 L182 344 Q140 314 142 256 Z" fill="url(#un-hood)" stroke="#0e0918" stroke-width="7"/>
+  <path d="M170 250 Q180 142 256 126" fill="none" stroke="#b68fe8" stroke-width="5" opacity="0.55" stroke-linecap="round"/>
+  <!-- тьма внутри капюшона -->
+  <path d="M178 252 Q256 214 334 252 L322 328 Q256 360 190 328 Z" fill="#07110d"/>
+  <!-- череп -->
+  <path d="M196 250 Q194 202 256 198 Q318 202 316 250 Q316 286 292 304 L286 328 Q270 342 256 342 Q242 342 226 328 L220 304 Q196 286 196 250 Z" fill="url(#un-bone)" stroke="#1a241d" stroke-width="5"/>
+  <ellipse cx="226" cy="256" rx="18" ry="14" fill="#07110d"/>
+  <ellipse cx="286" cy="256" rx="18" ry="14" fill="#07110d"/>
+  <ellipse cx="226" cy="256" rx="8" ry="6" fill="url(#un-green)" filter="url(#un-blur3)"/>
+  <ellipse cx="286" cy="256" rx="8" ry="6" fill="url(#un-green)" filter="url(#un-blur3)"/>
+  <circle cx="226" cy="256" r="4" fill="#f0fff7"/>
+  <circle cx="286" cy="256" r="4" fill="#f0fff7"/>
+  <path d="M256 264 L248 282 L264 282 Z" fill="#1b271f"/>
+  <path d="M230 304 Q256 296 282 304 L278 316 Q256 324 234 316 Z" fill="#0c1511"/>
+  <g stroke="#edf5e8" stroke-width="4" stroke-linecap="round">
+    <path d="M240 302 L240 314"/>
+    <path d="M256 300 L256 316"/>
+    <path d="M272 302 L272 314"/>
+  </g>
+  <!-- костяная рука с огнём -->
+  <g transform="translate(118 366)">
+    <ellipse cx="0" cy="-12" rx="62" ry="62" fill="#4dffa0" opacity="0.3" filter="url(#un-blur)"/>
+    <path d="M-40 24 Q-26 2 -8 12 L-4 26 Q-20 26 -28 42 Z" fill="url(#un-bone)" stroke="#1a241d" stroke-width="4"/>
+    <path d="M-38 46 Q-22 30 -2 38 L0 52 Q-16 48 -26 60 Z" fill="url(#un-bone)" stroke="#1a241d" stroke-width="4"/>
+    <path d="M20 34 Q8 18 -4 20 L-6 34 Q8 32 18 46 Z" fill="url(#un-bone)" stroke="#1a241d" stroke-width="4"/>
+    <path d="M2 -20 Q18 -48 4 -76 Q20 -58 24 -40 Q42 -34 30 -10 Q14 4 2 -20 Z" fill="url(#un-green)" filter="url(#un-blur3)"/>
+    <path d="M8 -14 Q18 -34 8 -54 Q20 -38 20 -22 Q28 -16 18 0 Q8 4 8 -14 Z" fill="#eafff3"/>
+  </g>
+  <!-- посох/сфера справа -->
+  <g transform="translate(402 300)">
+    <ellipse cx="0" cy="0" rx="70" ry="70" fill="#4dffa0" opacity="0.4" filter="url(#un-blur)"/>
+    <circle cx="0" cy="0" r="40" fill="url(#un-orb)" stroke="#0d3d2c" stroke-width="5"/>
+    <ellipse cx="-12" cy="-14" rx="13" ry="8" fill="#f4fffa" opacity="0.6" transform="rotate(-25 -12 -14)"/>
+    <rect x="-8" y="46" width="16" height="140" rx="6" fill="#4b3220" stroke="#22140a" stroke-width="4" transform="rotate(8 0 46)"/>
+  </g>
+  <!-- искры -->
+  <g fill="#9dffd0">
+    <circle cx="92" cy="154" r="3" opacity="0.8"/>
+    <circle cx="424" cy="170" r="2.5" opacity="0.7"/>
+    <circle cx="466" cy="248" r="2" opacity="0.6"/>
+    <circle cx="148" cy="470" r="2.5" opacity="0.65"/>
+    <circle cx="330" cy="86" r="2.5" opacity="0.65"/>
+  </g>
+</svg>

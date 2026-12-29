@@ -1,0 +1,138 @@
+/* CardHeroes — единый Style Block для карт (dark heroic fantasy). */
+
+:root {
+  --gold: #c9a24b;
+  --gold-light: #f3d98b;
+  --purple-deep: #1b0f2b;
+  --purple-mid: #3a1c5e;
+  --mana-blue: #2f7df6;
+  --health-red: #d93838;
+  --text-main: #ffffff;
+  --text-outline: #12081c;
+  --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.ch-card {
+  position: relative;
+  width: var(--card-w, 280px);
+  aspect-ratio: 2 / 3;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  color: var(--text-main);
+  user-select: none;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  transition: filter 0.2s ease;
+}
+
+.ch-card:hover {
+  filter: drop-shadow(0 0 18px var(--gold-light));
+}
+
+.ch-card.is-selected {
+  filter: drop-shadow(0 0 22px var(--mana-blue));
+}
+
+.ch-card.is-damaged .ch-card__num--health {
+  color: #ff6b6b;
+  animation: ch-stat-pop 0.35s ease;
+}
+
+.ch-card__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.ch-card__art {
+  background-size: cover;
+  background-position: center;
+  background-color: var(--purple-deep);
+}
+
+.ch-card__frame {
+  pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.ch-card__orb {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 4;
+}
+
+.ch-card__num {
+  font-size: clamp(12px, calc(var(--card-w, 280px) * 0.11), 32px);
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1;
+  text-shadow: 0 1px 0 var(--text-outline), 0 0 6px rgba(0, 0, 0, 0.85);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.ch-card__num.is-animating {
+  animation: ch-stat-pop 0.35s ease;
+}
+
+@keyframes ch-stat-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.ch-card__nameplate {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 6%;
+  min-height: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: rgba(27, 15, 43, 0.92);
+  border: 2px solid var(--gold);
+  z-index: 5;
+  padding: 4px 8px;
+}
+
+.ch-card__name {
+  font-size: clamp(11px, calc(var(--card-w, 280px) * 0.06), 20px);
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-shadow: 0 1px 0 var(--text-outline), 0 0 8px rgba(0, 0, 0, 0.9);
+  line-height: 1.1;
+}
+
+.ch-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--gold);
+  text-align: center;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed var(--gold);
+}
+
+.ch-card__ruby {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 4;
+}

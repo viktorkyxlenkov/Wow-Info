@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="hl-bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#3f7a68"/>
+      <stop offset="0.45" stop-color="#1d3a40"/>
+      <stop offset="1" stop-color="#0a0e16"/>
+    </radialGradient>
+    <radialGradient id="hl-glow" cx="50%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#8dffbf" stop-opacity="0.7"/>
+      <stop offset="0.5" stop-color="#35c58b" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#1b7a5f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hl-robe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b3e86"/>
+      <stop offset="0.55" stop-color="#31204d"/>
+      <stop offset="1" stop-color="#170e27"/>
+    </linearGradient>
+    <linearGradient id="hl-robe2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b58ad"/>
+      <stop offset="1" stop-color="#2a1a43"/>
+    </linearGradient>
+    <linearGradient id="hl-bone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f6e9"/>
+      <stop offset="0.6" stop-color="#c4d0bb"/>
+      <stop offset="1" stop-color="#7f8f7c"/>
+    </linearGradient>
+    <linearGradient id="hl-crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8dfe8"/>
+      <stop offset="0.5" stop-color="#7c8796"/>
+      <stop offset="1" stop-color="#333c48"/>
+    </linearGradient>
+    <linearGradient id="hl-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcffe9"/>
+      <stop offset="0.45" stop-color="#5ef2a4"/>
+      <stop offset="1" stop-color="#108a5b"/>
+    </linearGradient>
+    <radialGradient id="hl-orb" cx="38%" cy="32%" r="72%">
+      <stop offset="0" stop-color="#f0fff7"/>
+      <stop offset="0.35" stop-color="#7dffc0"/>
+      <stop offset="0.75" stop-color="#1d9b6a"/>
+      <stop offset="1" stop-color="#0b3c2c"/>
+    </radialGradient>
+    <filter id="hl-blur"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="hl-blur3"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#hl-bg)"/>
+  <rect width="512" height="512" fill="url(#hl-glow)"/>
+  <g fill="none" stroke="#8dffc2" stroke-opacity="0.16" stroke-width="3">
+    <circle cx="256" cy="250" r="176"/>
+    <circle cx="256" cy="250" r="202" stroke-dasharray="4 16"/>
+  </g>
+  <!-- магические руны на фоне -->
+  <g fill="none" stroke="#7dffc0" stroke-width="3" opacity="0.25">
+    <path d="M76 112 l26 14 l-26 14 l26 14"/>
+    <path d="M436 112 l-26 14 l26 14 l-26 14"/>
+    <path d="M90 400 l22 10 l-22 10"/>
+    <path d="M422 400 l-22 10 l22 10"/>
+  </g>
+
+  <!-- плащ/мантия -->
+  <path d="M82 512 L66 400 Q86 330 158 302 L354 302 Q426 330 446 400 L430 512 Z" fill="url(#hl-robe)" stroke="#120a1e" stroke-width="7"/>
+  <path d="M122 512 L108 408 Q122 350 176 326 L190 512 Z" fill="url(#hl-robe2)" opacity="0.65"/>
+  <path d="M390 512 L404 408 Q390 350 336 326 L322 512 Z" fill="#1c1130" opacity="0.65"/>
+  <!-- высокий воротник -->
+  <path d="M128 328 Q88 244 118 178 Q152 252 178 300 Z" fill="url(#hl-robe2)" stroke="#120a1e" stroke-width="6"/>
+  <path d="M384 328 Q424 244 394 178 Q360 252 334 300 Z" fill="url(#hl-robe2)" stroke="#120a1e" stroke-width="6"/>
+  <path d="M140 300 Q114 242 126 204" fill="none" stroke="#b58bea" stroke-width="4" opacity="0.5" stroke-linecap="round"/>
+
+  <!-- горловина -->
+  <path d="M196 306 Q256 344 316 306 L334 358 Q256 396 178 358 Z" fill="#211538" stroke="#0d0715" stroke-width="5"/>
+  <path d="M222 322 L256 382 L290 322" fill="none" stroke="#5ef2a4" stroke-width="4" opacity="0.65"/>
+
+  <!-- череп -->
+  <ellipse cx="256" cy="232" rx="116" ry="116" fill="#04110d" opacity="0.55" filter="url(#hl-blur)"/>
+  <path d="M168 220 Q166 130 256 124 Q346 130 344 220 Q344 262 316 286 L306 318 Q282 338 256 338 Q230 338 206 318 L196 286 Q168 262 168 220 Z" fill="url(#hl-bone)" stroke="#1a241d" stroke-width="7"/>
+  <!-- скулы/тени -->
+  <path d="M184 228 Q204 210 226 214 L222 244 Q202 252 186 246 Z" fill="#5b6d5e" opacity="0.55"/>
+  <path d="M328 228 Q308 210 286 214 L290 244 Q310 252 326 246 Z" fill="#5b6d5e" opacity="0.55"/>
+  <!-- глазницы -->
+  <ellipse cx="210" cy="232" rx="28" ry="22" fill="#0b1512" stroke="#202f26" stroke-width="4"/>
+  <ellipse cx="302" cy="232" rx="28" ry="22" fill="#0b1512" stroke="#202f26" stroke-width="4"/>
+  <ellipse cx="210" cy="232" rx="12" ry="9" fill="url(#hl-green)" filter="url(#hl-blur3)"/>
+  <ellipse cx="302" cy="232" rx="12" ry="9" fill="url(#hl-green)" filter="url(#hl-blur3)"/>
+  <circle cx="210" cy="232" r="6" fill="#eafff3"/>
+  <circle cx="302" cy="232" r="6" fill="#eafff3"/>
+  <!-- нос -->
+  <path d="M256 246 L244 274 Q256 282 268 274 Z" fill="#18231c"/>
+  <!-- рот -->
+  <path d="M214 296 Q256 286 298 296 L294 314 Q256 328 218 314 Z" fill="#0c1410" stroke="#2d3d33" stroke-width="4"/>
+  <g stroke="#e7f0e4" stroke-width="6" stroke-linecap="round">
+    <path d="M226 296 L226 310"/>
+    <path d="M240 294 L240 312"/>
+    <path d="M256 292 L256 314"/>
+    <path d="M272 294 L272 312"/>
+    <path d="M286 296 L286 310"/>
+  </g>
+  <!-- трещины на черепе -->
+  <g fill="none" stroke="#33453a" stroke-width="3" opacity="0.75">
+    <path d="M292 156 L280 180 L292 194 L282 212"/>
+    <path d="M204 162 L214 184 L204 198"/>
+    <path d="M250 132 L258 150 L246 164"/>
+  </g>
+
+  <!-- корона -->
+  <path d="M160 158 L176 96 L212 132 L256 72 L300 132 L336 96 L352 158 Z" fill="url(#hl-crown)" stroke="#161d27" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M172 150 Q256 170 340 150 L344 172 Q256 194 168 172 Z" fill="#3a4452" stroke="#161d27" stroke-width="5"/>
+  <g fill="url(#hl-green)" stroke="#0e3a2a" stroke-width="2">
+    <path d="M176 104 L184 122 L176 136 L168 122 Z"/>
+    <path d="M256 82 L267 106 L256 126 L245 106 Z"/>
+    <path d="M336 104 L344 122 L336 136 L328 122 Z"/>
+  </g>
+  <circle cx="256" cy="172" r="8" fill="url(#hl-green)" stroke="#0e3a2a" stroke-width="2"/>
+
+  <!-- костяная рука с зелёным шаром -->
+  <g transform="translate(380 356)">
+    <ellipse cx="0" cy="0" rx="70" ry="70" fill="#3dff9d" opacity="0.25" filter="url(#hl-blur)"/>
+    <circle cx="0" cy="0" r="36" fill="url(#hl-orb)" stroke="#0d3d2c" stroke-width="5"/>
+    <ellipse cx="-10" cy="-12" rx="12" ry="7" fill="#f2fff9" opacity="0.55" transform="rotate(-25 -10 -12)"/>
+    <path d="M-44 30 Q-28 4 -8 14 L-2 28 Q-18 26 -28 42 Z" fill="url(#hl-bone)" stroke="#1a241d" stroke-width="4"/>
+    <path d="M-42 52 Q-24 34 0 42 L2 56 Q-16 52 -28 64 Z" fill="url(#hl-bone)" stroke="#1a241d" stroke-width="4"/>
+    <path d="M28 46 Q10 36 -4 48 L-4 62 Q14 54 30 60 Z" fill="url(#hl-bone)" stroke="#1a241d" stroke-width="4"/>
+    <g fill="none" stroke="#7dffc0" stroke-width="3" opacity="0.75">
+      <path d="M54 -42 Q82 -16 70 18"/>
+      <path d="M-58 -38 Q-80 -8 -66 20"/>
+    </g>
+  </g>
+
+  <!-- искры -->
+  <g fill="#9dffd0">
+    <circle cx="118" cy="140" r="3" opacity="0.8"/>
+    <circle cx="404" cy="188" r="2.5" opacity="0.7"/>
+    <circle cx="92" cy="304" r="2.5" opacity="0.6"/>
+    <circle cx="414" cy="436" r="3" opacity="0.7"/>
+    <circle cx="146" cy="452" r="2" opacity="0.6"/>
+    <circle cx="256" cy="44" r="2.5" opacity="0.6"/>
+  </g>
+</svg>

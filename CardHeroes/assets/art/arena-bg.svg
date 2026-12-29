@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a5b78"/>
+      <stop offset="0.45" stop-color="#6e8f8f"/>
+      <stop offset="1" stop-color="#d8a36b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="22%" r="58%">
+      <stop offset="0" stop-color="#fff0bf" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffd27a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cliffL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3d2c28"/>
+      <stop offset="0.5" stop-color="#7c5540"/>
+      <stop offset="1" stop-color="#b9855a"/>
+    </linearGradient>
+    <linearGradient id="cliffR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#3b2a27"/>
+      <stop offset="0.5" stop-color="#76513e"/>
+      <stop offset="1" stop-color="#b07c53"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2b67d"/>
+      <stop offset="0.45" stop-color="#c58e58"/>
+      <stop offset="1" stop-color="#8d5c38"/>
+    </linearGradient>
+    <radialGradient id="sandLight" cx="50%" cy="30%" r="65%">
+      <stop offset="0" stop-color="#ffe2a6" stop-opacity="0.65"/>
+      <stop offset="0.6" stop-color="#ffc978" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7a484"/>
+      <stop offset="0.55" stop-color="#8d6c53"/>
+      <stop offset="1" stop-color="#543d31"/>
+    </linearGradient>
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f5545"/>
+      <stop offset="1" stop-color="#31221d"/>
+    </linearGradient>
+    <linearGradient id="rune" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6fbff"/>
+      <stop offset="1" stop-color="#3ab9e8"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a1f"/>
+      <stop offset="0.55" stop-color="#ffd35c"/>
+      <stop offset="1" stop-color="#fff7d6"/>
+    </linearGradient>
+    <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd06a" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#ff8c2e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="portal" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9ff0ff" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#3aa8d8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0e2c40" stop-opacity="0.1"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="46%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#120a08" stop-opacity="0.72"/>
+    </radialGradient>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 0.08"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Небо и свет -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#sun)"/>
+
+  <!-- Дальние скалы -->
+  <path d="M0 390 L0 120 L120 90 L230 180 L330 160 L430 300 L520 380 Z" fill="#5f4c55" opacity="0.65"/>
+  <path d="M1280 390 L1280 110 L1150 84 L1030 190 L930 165 L830 310 L760 390 Z" fill="#5b4952" opacity="0.62"/>
+  <path d="M420 420 L520 260 L600 330 L680 250 L760 340 L820 420 Z" fill="#8d6b58" opacity="0.45"/>
+
+  <!-- Центральные врата -->
+  <g>
+    <ellipse cx="640" cy="400" rx="270" ry="150" fill="#241613" opacity="0.35" filter="url(#blur8)"/>
+    <!-- задняя стена -->
+    <path d="M420 470 L420 280 L480 240 L800 240 L860 280 L860 470 Z" fill="url(#stoneDark)" stroke="#39261f" stroke-width="6"/>
+    <!-- арка -->
+    <path d="M492 470 L492 330 Q492 245 640 245 Q788 245 788 330 L788 470 L718 470 L718 340 Q718 305 640 305 Q562 305 562 340 L562 470 Z" fill="url(#stone)" stroke="#3c2a21" stroke-width="6"/>
+    <!-- портал -->
+    <path d="M562 470 L562 340 Q562 305 640 305 Q718 305 718 340 L718 470 Z" fill="#0d2939"/>
+    <ellipse cx="640" cy="392" rx="88" ry="105" fill="url(#portal)"/>
+    <g fill="none" stroke="url(#rune)" stroke-width="4" opacity="0.85">
+      <circle cx="640" cy="380" r="52"/>
+      <circle cx="640" cy="380" r="34" stroke-dasharray="6 9"/>
+      <path d="M640 324 L652 366 L696 380 L652 394 L640 436 L628 394 L584 380 L628 366 Z" fill="#7fe4ff" fill-opacity="0.16"/>
+      <path d="M612 350 L668 410 M668 350 L612 410"/>
+    </g>
+    <!-- колонны -->
+    <rect x="450" y="300" width="42" height="190" rx="6" fill="url(#stone)" stroke="#3c2a21" stroke-width="5"/>
+    <rect x="788" y="300" width="42" height="190" rx="6" fill="url(#stone)" stroke="#3c2a21" stroke-width="5"/>
+    <rect x="442" y="292" width="58" height="18" rx="5" fill="#b08a69" stroke="#3c2a21" stroke-width="4"/>
+    <rect x="780" y="292" width="58" height="18" rx="5" fill="#b08a69" stroke="#3c2a21" stroke-width="4"/>
+    <rect x="438" y="478" width="66" height="20" rx="5" fill="#8d6a52" stroke="#3c2a21" stroke-width="4"/>
+    <rect x="776" y="478" width="66" height="20" rx="5" fill="#8d6a52" stroke="#3c2a21" stroke-width="4"/>
+    <!-- руны на колоннах -->
+    <g fill="none" stroke="#6fd8f6" stroke-width="3" opacity="0.75">
+      <path d="M471 340 l-9 12 l9 12 l-9 12 l9 12"/>
+      <path d="M809 340 l9 12 l-9 12 l9 12 l-9 12"/>
+    </g>
+    <!-- чаши с огнём -->
+    <g>
+      <ellipse cx="440" cy="326" rx="52" ry="52" fill="url(#fireGlow)"/>
+      <rect x="431" y="326" width="18" height="24" rx="3" fill="#4a3328"/>
+      <path d="M422 326 Q440 300 458 326 Z" fill="#7a5a45" stroke="#30201a" stroke-width="3"/>
+      <path d="M430 324 Q432 298 440 286 Q444 304 450 324 Z" fill="url(#fire)" filter="url(#blur3)"/>
+      <path d="M434 324 Q436 306 440 298 Q444 310 447 324 Z" fill="#fff3c4"/>
+    </g>
+    <g>
+      <ellipse cx="842" cy="326" rx="52" ry="52" fill="url(#fireGlow)"/>
+      <rect x="833" y="326" width="18" height="24" rx="3" fill="#4a3328"/>
+      <path d="M824 326 Q842 300 860 326 Z" fill="#7a5a45" stroke="#30201a" stroke-width="3"/>
+      <path d="M832 324 Q834 298 842 286 Q846 304 852 324 Z" fill="url(#fire)" filter="url(#blur3)"/>
+      <path d="M836 324 Q838 306 842 298 Q846 310 849 324 Z" fill="#fff3c4"/>
+    </g>
+  </g>
+
+  <!-- Боковые скалы -->
+  <path d="M0 0 L0 640 L150 640 L230 520 L285 500 L315 380 L250 300 L300 200 L210 130 L150 40 L80 0 Z" fill="url(#cliffL)"/>
+  <path d="M0 0 L0 300 L90 260 L160 320 L230 250 L150 120 L70 40 Z" fill="#2b2021" opacity="0.35"/>
+  <path d="M0 640 L150 640 L220 560 L160 520 L230 430 L120 400 L80 470 L0 450 Z" fill="#42302a" opacity="0.55"/>
+
+  <path d="M1280 0 L1280 640 L1140 640 L1050 530 L990 505 L940 390 L1000 300 L955 180 L1060 110 L1110 40 L1190 0 Z" fill="url(#cliffR)"/>
+  <path d="M1280 0 L1280 280 L1180 240 L1120 310 L1040 240 L1120 120 L1190 40 Z" fill="#2b2021" opacity="0.35"/>
+  <path d="M1280 640 L1140 640 L1060 560 L1140 520 L1060 430 L1170 400 L1210 470 L1280 450 Z" fill="#42302a" opacity="0.55"/>
+
+  <!-- Трещины на скалах -->
+  <g fill="none" stroke="#2a1c19" stroke-width="4" opacity="0.45">
+    <path d="M70 180 L110 240 L95 300 L140 360"/>
+    <path d="M1150 180 L1120 260 L1160 320 L1110 380"/>
+    <path d="M190 500 L230 540 L210 590"/>
+    <path d="M1080 500 L1040 550 L1070 600"/>
+  </g>
+
+  <!-- Песчаная арена -->
+  <path d="M0 470 Q320 430 640 468 Q960 505 1280 462 L1280 720 L0 720 Z" fill="url(#sand)"/>
+  <path d="M0 470 Q320 430 640 468 Q960 505 1280 462 L1280 720 L0 720 Z" fill="url(#sandLight)"/>
+  <ellipse cx="640" cy="560" rx="460" ry="120" fill="#ffe0a3" opacity="0.18"/>
+
+  <!-- Плиты и трещины на песке -->
+  <g fill="none" stroke="#7e5032" stroke-width="3" opacity="0.38">
+    <path d="M120 560 L420 540 L740 552 L1080 530"/>
+    <path d="M160 620 L520 596 L820 610 L1160 588"/>
+    <path d="M80 690 L420 658 L760 672 L1180 646"/>
+    <path d="M300 470 L270 720 M640 460 L640 720 M960 472 L1000 720"/>
+    <path d="M170 530 L260 570 L230 640 L310 680"/>
+    <path d="M880 540 L940 590 L910 650"/>
+    <path d="M520 520 L560 560 L530 590"/>
+  </g>
+  <g fill="#6f4a31" opacity="0.45">
+    <ellipse cx="260" cy="610" rx="26" ry="9"/>
+    <ellipse cx="930" cy="600" rx="22" ry="8"/>
+    <ellipse cx="520" cy="650" rx="18" ry="7"/>
+    <ellipse cx="1080" cy="640" rx="28" ry="9"/>
+    <ellipse cx="140" cy="650" rx="20" ry="8"/>
+  </g>
+  <g fill="#f7d29a" opacity="0.5">
+    <ellipse cx="330" cy="560" rx="18" ry="5"/>
+    <ellipse cx="840" cy="568" rx="22" ry="6"/>
+    <ellipse cx="620" cy="612" rx="24" ry="6"/>
+    <ellipse cx="1020" cy="560" rx="14" ry="4"/>
+  </g>
+
+  <!-- Осыпавшиеся камни у врат -->
+  <g fill="url(#stone)" stroke="#39271f" stroke-width="4">
+    <path d="M350 500 L410 488 L438 520 L420 550 L360 545 L330 525 Z"/>
+    <path d="M905 495 L960 486 L985 516 L960 540 L905 535 L885 514 Z"/>
+    <path d="M470 510 L500 500 L510 526 L482 536 Z"/>
+    <path d="M790 508 L822 502 L832 526 L800 532 Z"/>
+  </g>
+
+  <!-- Знамена на вратах -->
+  <g>
+    <path d="M548 256 L548 320 L566 308 L584 320 L584 256 Z" fill="#8c1f32" stroke="#3a1218" stroke-width="4"/>
+    <circle cx="566" cy="286" r="10" fill="#f2c35b"/>
+    <path d="M696 256 L696 320 L714 308 L732 320 L732 256 Z" fill="#8c1f32" stroke="#3a1218" stroke-width="4"/>
+    <circle cx="714" cy="286" r="10" fill="#f2c35b"/>
+  </g>
+
+  <!-- Пыль и искры -->
+  <g fill="#ffe7a8">
+    <circle cx="210" cy="380" r="2.2" opacity="0.6"/>
+    <circle cx="1060" cy="360" r="2.5" opacity="0.55"/>
+    <circle cx="480" cy="220" r="2" opacity="0.5"/>
+    <circle cx="810" cy="210" r="1.8" opacity="0.55"/>
+    <circle cx="350" cy="440" r="2" opacity="0.5"/>
+    <circle cx="960" cy="430" r="2.2" opacity="0.5"/>
+    <circle cx="640" cy="180" r="2" opacity="0.45"/>
+  </g>
+
+  <!-- Виньетка и текстура -->
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+  <rect width="1280" height="720" filter="url(#grain)" opacity="0.55"/>
+</svg>

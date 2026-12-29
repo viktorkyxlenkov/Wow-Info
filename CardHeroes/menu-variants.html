@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardHeroes — 5 вариантов главного меню</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0b0e1a; color: #e9eef7; font-family: "Segoe UI", sans-serif; padding: 32px; }
+  h1 { text-align: center; color: #ffd36a; margin: 0 0 8px; }
+  .intro { text-align: center; color: #9aa7c7; max-width: 720px; margin: 0 auto 28px; }
+  .variants { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1100px; margin: 0 auto; }
+  .variant { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 18px; }
+  .variant h2 { margin: 0 0 4px; font-size: 18px; color: #fff; }
+  .variant p { margin: 0 0 14px; color: #9aa7c7; font-size: 13px; }
+  .map { position: relative; height: 260px; border-radius: 12px; overflow: hidden; background: radial-gradient(400px 200px at 50% 40%, rgba(90,59,199,.35), transparent 70%), #131022; border: 1px solid rgba(255,211,106,.25); }
+  .loc { position: absolute; width: 150px; height: 96px; border-radius: 12px; background: rgba(20,16,40,.85); border: 2px solid #ffd36a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; box-shadow: 0 8px 18px rgba(0,0,0,.5); }
+  .loc .icon { font-size: 26px; }
+  .loc .name { font-size: 13px; font-weight: 700; color: #fff; }
+  .loc .desc { font-size: 10px; color: #b8c4e0; }
+  /* variant 1: cross layout */
+  .v1 .castle { left: 50%; top: 20px; transform: translateX(-50%); }
+  .v1 .arena { left: 20px; bottom: 20px; }
+  .v1 .guild { right: 20px; bottom: 20px; }
+  .v1 .market { left: 50%; bottom: 20px; transform: translateX(-50%); }
+  /* variant 2: diamond */
+  .v2 .castle { left: 50%; top: 16px; transform: translateX(-50%); }
+  .v2 .arena { left: 120px; top: 110px; }
+  .v2 .guild { right: 120px; top: 110px; }
+  .v2 .market { left: 50%; bottom: 16px; transform: translateX(-50%); }
+  /* variant 3: row */
+  .v3 .loc { top: 80px; }
+  .v3 .castle { left: 20px; }
+  .v3 .arena { left: 190px; }
+  .v3 .guild { left: 360px; }
+  .v3 .market { left: 530px; }
+  /* variant 4: scattered */
+  .v4 .castle { left: 60px; top: 30px; }
+  .v4 .arena { right: 60px; top: 50px; }
+  .v4 .guild { left: 120px; bottom: 30px; }
+  .v4 .market { right: 120px; bottom: 50px; }
+  /* variant 5: circle */
+  .v5 .castle { left: 50%; top: 16px; transform: translateX(-50%); }
+  .v5 .arena { left: 20px; top: 120px; }
+  .v5 .guild { right: 20px; top: 120px; }
+  .v5 .market { left: 50%; bottom: 16px; transform: translateX(-50%); }
+  .v5::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 120px; height: 120px; border-radius: 50%; border: 2px dashed rgba(255,211,106,.3); }
+</style>
+</head>
+<body>
+  <h1>5 вариантов главного меню</h1>
+  <p class="intro">Каждый вариант показывает карту с локациями: Замок, Арена, Гильд хаус, Рынок. Меняются раскладка и стиль.</p>
+  <div class="variants">
+
+    <div class="variant">
+      <h2>Вариант 1 — Крест</h2>
+      <p>Замок сверху, Арена и Гильд хаус по бокам, Рынок снизу.</p>
+      <div class="map v1">
+        <div class="loc castle"><span class="icon">🏰</span><span class="name">Замок</span><span class="desc">База и колода</span></div>
+        <div class="loc arena"><span class="icon">⚔️</span><span class="name">Арена</span><span class="desc">PvP-дуэли</span></div>
+        <div class="loc guild"><span class="icon">🛡️</span><span class="name">Гильд хаус</span><span class="desc">Кланы и войны</span></div>
+        <div class="loc market"><span class="icon">🛒</span><span class="name">Рынок</span><span class="desc">Карты и товары</span></div>
+      </div>
+    </div>
+
+    <div class="variant">
+      <h2>Вариант 2 — Ромб</h2>
+      <p>Замок сверху, Арена и Гильд хаус по диагонали, Рынок снизу.</p>
+      <div class="map v2">
+        <div class="loc castle"><span class="icon">🏰</span><span class="name">Замок</span><span class="desc">База и колода</span></div>
+        <div class="loc arena"><span class="icon">⚔️</span><span class="name">Арена</span><span class="desc">PvP-дуэли</span></div>
+        <div class="loc guild"><span class="icon">🛡️</span><span class="name">Гильд хаус</span><span class="desc">Кланы и войны</span></div>
+        <div class="loc market"><span class="icon">🛒</span><span class="name">Рынок</span><span class="desc">Карты и товары</span></div>
+      </div>
+    </div>
+
+    <div class="variant">
+      <h2>Вариант 3 — Ряд</h2>
+      <p>Все локации в одну линию.</p>
+      <div class="map v3">
+        <div class="loc castle"><span class="icon">🏰</span><span class="name">Замок</span><span class="desc">База и колода</span></div>
+        <div class="loc arena"><span class="icon">⚔️</span><span class="name">Арена</span><span class="desc">PvP-дуэли</span></div>
+        <div class="loc guild"><span class="icon">🛡️</span><span class="name">Гильд хаус</span><span class="desc">Кланы и войны</span></div>
+        <div class="loc market"><span class="icon">🛒</span><span class="name">Рынок</span><span class="desc">Карты и товары</span></div>
+      </div>
+    </div>
+
+    <div class="variant">
+      <h2>Вариант 4 — Разброс</h2>
+      <p>Локации разбросаны по карте.</p>
+      <div class="map v4">
+        <div class="loc castle"><span class="icon">🏰</span><span class="name">Замок</span><span class="desc">База и колода</span></div>
+        <div class="loc arena"><span class="icon">⚔️</span><span class="name">Арена</span><span class="desc">PvP-дуэли</span></div>
+        <div class="loc guild"><span class="icon">🛡️</span><span class="name">Гильд хаус</span><span class="desc">Кланы и войны</span></div>
+        <div class="loc market"><span class="icon">🛒</span><span class="name">Рынок</span><span class="desc">Карты и товары</span></div>
+      </div>
+    </div>
+
+    <div class="variant">
+      <h2>Вариант 5 — Круг</h2>
+      <p>Локации по кругу вокруг центра.</p>
+      <div class="map v5">
+        <div class="loc castle"><span class="icon">🏰</span><span class="name">Замок</span><span class="desc">База и колода</span></div>
+        <div class="loc arena"><span class="icon">⚔️</span><span class="name">Арена</span><span class="desc">PvP-дуэли</span></div>
+        <div class="loc guild"><span class="icon">🛡️</span><span class="name">Гильд хаус</span><span class="desc">Кланы и войны</span></div>
+        <div class="loc market"><span class="icon">🛒</span><span class="name">Рынок</span><span class="desc">Карты и товары</span></div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
