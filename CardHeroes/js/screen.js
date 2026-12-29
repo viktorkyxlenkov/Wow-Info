@@ -83,13 +83,6 @@
     }
     root.appendChild(bg);
 
-    const water = document.createElement('div');
-    water.className = 'water-fx';
-    root.appendChild(water);
-    const stream = document.createElement('div');
-    stream.className = 'stream-fx';
-    root.appendChild(stream);
-
     // top hud
     const hud = document.createElement('div');
     hud.className = 'hud-top';
