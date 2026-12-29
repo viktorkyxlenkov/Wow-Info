@@ -6,11 +6,25 @@
 <title>CardHeroes — Shop</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: url('assets/shop_bg.jpg') center/cover no-repeat; color: #fff; font-family: "Segoe UI", sans-serif; }
-  .back { position: fixed; top: 16px; left: 16px; padding: 8px 14px; background: rgba(0,0,0,.6); border: 1px solid #ffd36a; border-radius: 8px; color: #ffd36a; text-decoration: none; font-size: 14px; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b0e1a; color: #fff; font-family: "Segoe UI", sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .stage { width: min(430px, 100vw); aspect-ratio: 9 / 16; max-height: 932px; position: relative; overflow: hidden; background: #1a1230; border: 2px solid #333; }
+  .bg { position: absolute; inset: 0; background: url('assets/shop_bg.jpg') center/cover no-repeat; }
+  .back { position: absolute; top: 16px; left: 16px; padding: 8px 14px; background: rgba(0,0,0,.6); border: 1px solid #ffd36a; border-radius: 8px; color: #ffd36a; text-decoration: none; font-size: 14px; z-index: 5; }
+  .items { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 80px 16px 16px; z-index: 2; }
+  .item { background: url('assets/shop_item_card.png') center/contain no-repeat; min-height: 180px; }
 </style>
 </head>
 <body>
-  <a class="back" href="main.html">← Back</a>
+  <div class="stage">
+    <div class="bg"></div>
+    <div class="items">
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+      <div class="item"></div>
+    </div>
+    <a class="back" href="main.html">← Back</a>
+  </div>
 </body>
 </html>
