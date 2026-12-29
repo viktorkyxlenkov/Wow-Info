@@ -226,6 +226,8 @@
     navItems.forEach(item => {
       const tab = document.createElement('div');
       tab.className = 'nav-tab' + (item.active ? ' active' : '');
+      if (item.id === 'nav_shop') tab.style.cursor = 'pointer';
+      tab.onclick = function () { if (item.id === 'nav_shop') window.location.href = 'shop.html'; };
       const iconWrap = frameEl('frame_icon', 'nav-icon' + (item.id === 'nav_shop' ? ' nav-shop' : '') + (item.id === 'nav_cards' ? ' nav-cards' : ''));
       iconWrap.appendChild(imgEl(item.id, 'nav-img'));
       if (item.badge) {
