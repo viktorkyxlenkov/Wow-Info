@@ -13,9 +13,18 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" as="image" href="gpt-image-2.5-sunburst_Vertical_fantasy_card_game_poster_diagonal_split_composition._Left_side_cool_blu-0.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__status">
+      <span class="splash__flame">🔥</span>
+      <span>Загрузка</span>
+      <span class="splash__dots"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+
   <div class="app" id="app">
     <div class="ambient ambient--one"></div>
     <div class="ambient ambient--two"></div>

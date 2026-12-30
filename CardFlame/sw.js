@@ -1,4 +1,4 @@
-const CACHE = 'cardflame-v2';
+const CACHE = 'cardflame-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,8 @@ const ASSETS = [
   './game.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './gpt-image-2.5-sunburst_Vertical_fantasy_card_game_poster_diagonal_split_composition._Left_side_cool_blu-0.jpg'
 ];
 
 self.addEventListener('install', (event) => {

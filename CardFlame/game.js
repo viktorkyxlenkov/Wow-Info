@@ -2270,6 +2270,16 @@
     saveProfile();
     renderHub();
     showScreen('screen-hub');
+    const splash = document.getElementById('splash');
+    if (splash) {
+      const wait = Math.max(0, 900 - performance.now());
+      setTimeout(() => {
+        splash.classList.add('is-done');
+        const removeSplash = () => splash.remove();
+        splash.addEventListener('transitionend', removeSplash, { once: true });
+        setTimeout(removeSplash, 800);
+      }, wait);
+    }
     if ('serviceWorker' in navigator &&
       (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
