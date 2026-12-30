@@ -276,7 +276,21 @@ button:focus-visible {
 }
 
 /* ===== Главный экран ===== */
+#screen-hub {
+  background: #0d0907 url("lucid-origin_Vertical_mobile_game_main_menu_world_map_background_high-angle_isometric_fantasy-0.jpg") center / cover no-repeat;
+}
+
+#screen-hub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 7, 5, 0.64) 0%, rgba(10, 7, 5, 0.36) 42%, rgba(10, 7, 5, 0.72) 100%);
+  pointer-events: none;
+}
+
 .hub {
+  position: relative;
+  z-index: 1;
   width: min(560px, 100%);
   height: 100%;
   margin: 0 auto;
