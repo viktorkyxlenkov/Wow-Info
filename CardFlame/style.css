@@ -86,6 +86,7 @@ strong {
   display: none;
   justify-content: center;
   z-index: 1;
+  overflow: hidden;
 }
 
 .screen.is-active {
@@ -94,6 +95,8 @@ strong {
 }
 
 .screen__inner {
+  position: relative;
+  z-index: 1;
   width: min(560px, 100%);
   height: 100%;
   padding: calc(14px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
@@ -118,6 +121,45 @@ strong {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ===== Фон главного меню ===== */
+
+/* Размытая подложка на весь экран, чтобы по краям не было пустых полей. */
+#screen-hub::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: url("seedream-5.0-flash_Vertical_mobile_game_world_map_background_9_16_aspect_ratio_stylized_2.5D_isomet-0.jpg") center / cover no-repeat;
+  filter: blur(24px) brightness(0.4) saturate(1.15);
+  transform: scale(1.15);
+}
+
+/* Сам фон целиком, без обрезки, с мягким растворением краёв в подложке. */
+.hub-bg-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+/* Затемнение под интерфейс. */
+#screen-hub::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 5, 4, 0.42) 0%, rgba(8, 5, 4, 0.08) 36%, rgba(8, 5, 4, 0.48) 100%);
 }
 
 /* ===== Шапка главного меню ===== */
