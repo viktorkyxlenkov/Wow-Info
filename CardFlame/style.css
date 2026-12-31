@@ -431,6 +431,50 @@ strong {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
+.dev-note {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  margin: 4px auto 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 80, 66, 0.5);
+  background: rgba(60, 10, 8, 0.42);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ff5a4d;
+  text-shadow: 0 0 8px rgba(255, 50, 40, 0.9), 0 0 20px rgba(255, 40, 30, 0.6);
+  box-shadow: 0 0 18px rgba(255, 50, 40, 0.25), inset 0 0 12px rgba(255, 60, 40, 0.14);
+  animation: dev-pulse 2.4s ease-in-out infinite;
+}
+
+.dev-note__dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff4a3d;
+  box-shadow: 0 0 8px #ff4a3d, 0 0 16px #ff2d20;
+}
+
+@keyframes dev-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(255, 50, 40, 0.9), 0 0 20px rgba(255, 40, 30, 0.6);
+    box-shadow: 0 0 18px rgba(255, 50, 40, 0.25), inset 0 0 12px rgba(255, 60, 40, 0.14);
+  }
+  50% {
+    opacity: 0.74;
+    text-shadow: 0 0 5px rgba(255, 50, 40, 0.6), 0 0 12px rgba(255, 40, 30, 0.35);
+    box-shadow: 0 0 10px rgba(255, 50, 40, 0.14), inset 0 0 8px rgba(255, 60, 40, 0.08);
+  }
+}
+
 .hub-foot {
   display: flex;
   align-items: center;
