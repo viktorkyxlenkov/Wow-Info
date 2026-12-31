@@ -28,52 +28,52 @@
               <span class="logo__sub">Пламя Карт</span>
             </div>
           </div>
-          <button class="icon-btn" type="button" data-goto="settings" aria-label="Настройки">⚙️</button>
+          <button class="icon-btn" type="button" aria-label="Настройки">⚙️</button>
         </header>
 
         <section class="profile-card" aria-label="Профиль">
           <div class="profile-top">
             <div class="avatar" aria-hidden="true">🔥</div>
             <div class="profile-meta">
-              <strong data-bind="name">Картокузнец</strong>
+              <strong>Картокузнец</strong>
               <span id="profile-title">Искра · Рейтинг 0</span>
             </div>
-            <div class="profile-level"><span>Ур.</span><b data-bind="level">1</b></div>
+            <div class="profile-level"><span>Ур.</span><b>1</b></div>
           </div>
-          <div class="xp-bar" aria-hidden="true"><span class="xp-bar__fill" data-bind-style="xpFill"></span></div>
+          <div class="xp-bar" aria-hidden="true"><span class="xp-bar__fill"></span></div>
           <div class="profile-res">
-            <span>🪙 <b data-bind="gold">100</b></span>
-            <span>💎 <b data-bind="crystals">10</b></span>
-            <span>⚔️ <b data-bind="wins">0</b> / <b data-bind="losses">0</b></span>
+            <span>🪙 <b>100</b></span>
+            <span>💎 <b>10</b></span>
+            <span>⚔️ <b>0</b> / <b>0</b></span>
           </div>
         </section>
 
-        <button class="battle-btn" type="button" data-goto="arena">
+        <button class="battle-btn" type="button">
           <span class="battle-btn__icon" aria-hidden="true">⚔️</span>
           <span class="battle-btn__text">
             <b>В бой</b>
-            <small>PvP-арена · рейтинг <span data-bind="rating">0</span></small>
+            <small>PvP-арена · рейтинг <span>0</span></small>
           </span>
           <span class="battle-btn__arrow" aria-hidden="true">›</span>
         </button>
 
         <div class="mode-grid">
-          <button class="mode-card mode-card--hero" type="button" data-goto="hero">
+          <button class="mode-card mode-card--hero" type="button">
             <span class="mode-icon" aria-hidden="true">🧙</span>
             <b>Герой</b>
             <small>RPG-прокачка</small>
           </button>
-          <button class="mode-card mode-card--clan" type="button" data-goto="clan">
+          <button class="mode-card mode-card--clan" type="button">
             <span class="mode-icon" aria-hidden="true">🛡️</span>
             <b>Клан</b>
             <small>Клановые войны</small>
           </button>
-          <button class="mode-card mode-card--deck" type="button" data-goto="deck">
+          <button class="mode-card mode-card--deck" type="button">
             <span class="mode-icon" aria-hidden="true">🃏</span>
             <b>Колода</b>
             <small>Кузница колоды</small>
           </button>
-          <button class="mode-card mode-card--campaign" type="button" data-goto="campaign">
+          <button class="mode-card mode-card--campaign" type="button">
             <span class="mode-icon" aria-hidden="true">🗺️</span>
             <b>Кампания</b>
             <small>Поход по Кузницам</small>
@@ -90,7 +90,7 @@
         </footer>
       </div>
 
-      <button class="shop-btn" type="button" data-soon="Магазин откроется на следующем этапе" aria-label="Магазин">
+      <button class="shop-btn" type="button" aria-label="Магазин">
         <img src="icons/shop.png" alt="" width="256" height="256">
         <span>Магазин</span>
       </button>
@@ -100,31 +100,31 @@
     <section id="screen-hero" class="screen" aria-labelledby="hero-title">
       <div class="screen__inner">
         <header class="sub-head">
-          <button class="back-btn" type="button" data-goto="hub" aria-label="Назад">←</button>
+          <button class="back-btn" type="button" aria-label="Назад">←</button>
           <div class="sub-head__text">
             <h2 id="hero-title">Герой</h2>
             <p>Прокачка и снаряжение</p>
           </div>
-          <span class="level-chip">Ур. <b data-bind="level">1</b></span>
+          <span class="level-chip">Ур. <b>1</b></span>
         </header>
 
         <section class="panel hero-card">
           <div class="hero-emblem" aria-hidden="true">🔥</div>
-          <h3 class="hero-name" data-bind="name">Картокузнец</h3>
-          <p class="hero-class">Пламенный кузнец · <span data-bind="rank">Искра</span></p>
+          <h3 class="hero-name">Картокузнец</h3>
+          <p class="hero-class">Пламенный кузнец · <span>Искра</span></p>
           <div class="xp-row">
             <span>Опыт</span>
-            <span><b data-bind="xp">0</b> / <b data-bind="xpNext">100</b></span>
+            <span><b>0</b> / <b>100</b></span>
           </div>
-          <div class="xp-bar" aria-hidden="true"><span class="xp-bar__fill" data-bind-style="xpFill"></span></div>
+          <div class="xp-bar" aria-hidden="true"><span class="xp-bar__fill"></span></div>
         </section>
 
         <section class="panel">
           <h3 class="panel-title">Характеристики</h3>
           <div class="stat-grid">
-            <div class="stat"><span>❤️ Здоровье</span><b data-bind="statHealth">20</b></div>
-            <div class="stat"><span>⚔️ Атака</span><b data-bind="statAttack">1</b></div>
-            <div class="stat"><span>✨ Магия</span><b data-bind="statMagic">1</b></div>
+            <div class="stat"><span>❤️ Здоровье</span><b>20</b></div>
+            <div class="stat"><span>⚔️ Атака</span><b>1</b></div>
+            <div class="stat"><span>✨ Магия</span><b>1</b></div>
           </div>
         </section>
 
@@ -149,7 +149,7 @@
           </ul>
         </section>
 
-        <button class="btn btn--primary" type="button" data-soon="Прокачка героя откроется на следующем этапе">Улучшить героя</button>
+        <button class="btn btn--primary" type="button">Улучшить героя</button>
         <p class="hint">RPG-элементы: уровни, характеристики и снаряжение появятся в следующих обновлениях.</p>
       </div>
     </section>
@@ -158,7 +158,7 @@
     <section id="screen-arena" class="screen" aria-labelledby="arena-title">
       <div class="screen__inner">
         <header class="sub-head">
-          <button class="back-btn" type="button" data-goto="hub" aria-label="Назад">←</button>
+          <button class="back-btn" type="button" aria-label="Назад">←</button>
           <div class="sub-head__text">
             <h2 id="arena-title">PvP-арена</h2>
             <p>Рейтинг и соперники</p>
@@ -169,14 +169,14 @@
           <div class="rank-row">
             <div class="rank-info">
               <span class="label">Текущий ранг</span>
-              <strong data-bind="rank">Искра</strong>
-              <small>Рейтинг <b data-bind="rating">0</b></small>
+              <strong>Искра</strong>
+              <small>Рейтинг <b>0</b></small>
             </div>
             <div class="rank-emblem" aria-hidden="true">🏅</div>
           </div>
           <div class="mini-stats">
-            <div><b data-bind="wins">0</b><span>Победы</span></div>
-            <div><b data-bind="losses">0</b><span>Поражения</span></div>
+            <div><b>0</b><span>Победы</span></div>
+            <div><b>0</b><span>Поражения</span></div>
             <div><b>1</b><span>Сезон</span></div>
           </div>
           <p class="note">Сезон 1 ещё не начался — арена откроется вместе с боевой системой.</p>
@@ -203,7 +203,7 @@
           </ul>
         </section>
 
-        <button class="btn btn--primary" type="button" data-soon="Боевая система и PvP-арена появятся на следующем этапе">Начать бой</button>
+        <button class="btn btn--primary" type="button">Начать бой</button>
 
         <section class="panel">
           <h3 class="panel-title">Таблица лидеров</h3>
@@ -216,7 +216,7 @@
     <section id="screen-clan" class="screen" aria-labelledby="clan-title">
       <div class="screen__inner">
         <header class="sub-head">
-          <button class="back-btn" type="button" data-goto="hub" aria-label="Назад">←</button>
+          <button class="back-btn" type="button" aria-label="Назад">←</button>
           <div class="sub-head__text">
             <h2 id="clan-title">Клан</h2>
             <p>Клановые войны</p>
@@ -228,8 +228,8 @@
           <h3 class="hero-name">Вы вне клана</h3>
           <p class="note">Объединяйтесь с союзниками, копите силу и сражайтесь за Пепельные Кузницы.</p>
           <div class="btn-row">
-            <button class="btn btn--primary" type="button" data-soon="Создание клана появится вместе с онлайн-режимом">Создать клан</button>
-            <button class="btn btn--ghost" type="button" data-soon="Вступление в клан появится вместе с онлайн-режимом">Вступить</button>
+            <button class="btn btn--primary" type="button">Создать клан</button>
+            <button class="btn btn--ghost" type="button">Вступить</button>
           </div>
         </section>
 
@@ -249,17 +249,17 @@
             <li class="row">
               <span class="row__emblem" aria-hidden="true">🔥</span>
               <div class="row__text"><b>Пепельные</b><small>12 бойцов · 4 победы</small></div>
-              <button class="btn btn--small" type="button" data-soon="Вступление в клан появится позже">Вступить</button>
+              <button class="btn btn--small" type="button">Вступить</button>
             </li>
             <li class="row">
               <span class="row__emblem" aria-hidden="true">🌹</span>
               <div class="row__text"><b>Алое Пламя</b><small>9 бойцов · 2 победы</small></div>
-              <button class="btn btn--small" type="button" data-soon="Вступление в клан появится позже">Вступить</button>
+              <button class="btn btn--small" type="button">Вступить</button>
             </li>
             <li class="row">
               <span class="row__emblem" aria-hidden="true">🏰</span>
               <div class="row__text"><b>Хранители Кузниц</b><small>7 бойцов · 1 победа</small></div>
-              <button class="btn btn--small" type="button" data-soon="Вступление в клан появится позже">Вступить</button>
+              <button class="btn btn--small" type="button">Вступить</button>
             </li>
           </ul>
           <p class="note">Список кланов — демонстрационный, для будущего онлайн-режима.</p>
@@ -271,7 +271,7 @@
     <section id="screen-deck" class="screen" aria-labelledby="deck-title">
       <div class="screen__inner">
         <header class="sub-head">
-          <button class="back-btn" type="button" data-goto="hub" aria-label="Назад">←</button>
+          <button class="back-btn" type="button" aria-label="Назад">←</button>
           <div class="sub-head__text">
             <h2 id="deck-title">Кузница колоды</h2>
             <p>Сборка боевой колоды</p>
@@ -317,7 +317,7 @@
           </ul>
         </section>
 
-        <button class="btn btn--primary" type="button" data-soon="Сборка колоды откроется на следующем этапе">Открыть кузницу</button>
+        <button class="btn btn--primary" type="button">Открыть кузницу</button>
       </div>
     </section>
 
@@ -325,7 +325,7 @@
     <section id="screen-campaign" class="screen" aria-labelledby="campaign-title">
       <div class="screen__inner">
         <header class="sub-head">
-          <button class="back-btn" type="button" data-goto="hub" aria-label="Назад">←</button>
+          <button class="back-btn" type="button" aria-label="Назад">←</button>
           <div class="sub-head__text">
             <h2 id="campaign-title">Кампания</h2>
             <p>Поход по Пепельным Кузницам</p>
@@ -363,7 +363,7 @@
     <section id="screen-settings" class="screen" aria-labelledby="settings-title">
       <div class="screen__inner">
         <header class="sub-head">
-          <button class="back-btn" type="button" data-goto="hub" aria-label="Назад">←</button>
+          <button class="back-btn" type="button" aria-label="Назад">←</button>
           <div class="sub-head__text">
             <h2 id="settings-title">Настройки</h2>
             <p>Звук, прогресс и об игре</p>
@@ -374,12 +374,12 @@
           <h3 class="panel-title">Звук</h3>
           <label class="toggle-row">
             <span>🔊 Звуки боя</span>
-            <input type="checkbox" id="setting-sound" data-setting="sound">
+            <input type="checkbox" id="setting-sound">
             <span class="toggle" aria-hidden="true"></span>
           </label>
           <label class="toggle-row">
             <span>🎵 Музыка</span>
-            <input type="checkbox" id="setting-music" data-setting="music">
+            <input type="checkbox" id="setting-music">
             <span class="toggle" aria-hidden="true"></span>
           </label>
         </section>
@@ -387,7 +387,7 @@
         <section class="panel">
           <h3 class="panel-title">Прогресс</h3>
           <p class="note">Профиль хранится в этом браузере (localStorage) и не синхронизируется с сервером.</p>
-          <button class="btn btn--danger" type="button" data-action="open-reset">Сбросить прогресс</button>
+          <button class="btn btn--danger" type="button">Сбросить прогресс</button>
         </section>
 
         <section class="panel">
@@ -400,20 +400,6 @@
 
   </div>
 
-  <!-- ===== Подтверждение сброса ===== -->
-  <div class="modal" id="modal-reset" hidden>
-    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="reset-title">
-      <h3 id="reset-title">Сбросить прогресс?</h3>
-      <p>Уровень, рейтинг, золото и настройки вернутся к начальным значениям.</p>
-      <div class="modal__actions">
-        <button class="btn btn--ghost" type="button" data-action="close-reset">Отмена</button>
-        <button class="btn btn--danger" type="button" data-action="confirm-reset">Сбросить</button>
-      </div>
-    </div>
-  </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="game.js"></script>
 </body>
 </html>
