@@ -140,7 +140,7 @@ strong {
 /* Сам фон целиком, без обрезки: contain по центру экрана. */
 .hub-bg-art {
   position: absolute;
-  inset: 0 0 calc(104px + var(--safe-bottom)) 0;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
   background-image: url("seedream-5.0-flash_Vertical_mobile_game_world_map_background_9_16_aspect_ratio_stylized_2.5D_isomet-0.jpg");
@@ -548,18 +548,18 @@ strong {
 
 .shop-btn {
   position: absolute;
-  left: 12px;
-  bottom: calc(12px + var(--safe-bottom));
+  left: 10px;
+  bottom: calc(8px + var(--safe-bottom));
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  padding: 6px 10px 5px;
-  border-radius: 18px;
+  gap: 0;
+  padding: 4px 7px 3px;
+  border-radius: 13px;
   border: 1px solid rgba(255, 170, 90, 0.34);
   background: linear-gradient(180deg, rgba(46, 30, 20, 0.88), rgba(18, 12, 9, 0.94));
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 130, 50, 0.2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 130, 50, 0.2);
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
@@ -571,17 +571,18 @@ strong {
 
 .shop-btn img {
   display: block;
-  width: 54px;
-  height: 54px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
 }
 
 .shop-btn span {
-  font-size: 9px;
+  font-size: 7px;
+  line-height: 1.2;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffe0a8;
 }
