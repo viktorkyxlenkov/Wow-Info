@@ -1,0 +1,20 @@
+{
+  "name": "Cardflame — Пламя Карт",
+  "short_name": "Cardflame",
+  "description": "Мобильная ККИ с элементами RPG, PvP-ареной и клановыми войнами.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0806",
+  "theme_color": "#120b08",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
