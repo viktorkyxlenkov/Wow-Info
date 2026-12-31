@@ -159,6 +159,15 @@ strong {
   background: linear-gradient(180deg, rgba(8, 5, 4, 0.42) 0%, rgba(8, 5, 4, 0.08) 36%, rgba(8, 5, 4, 0.48) 100%);
 }
 
+.hub {
+  align-items: center;
+  justify-content: center;
+}
+
+.hub .dev-note {
+  margin: 0;
+}
+
 /* ===== Шапка главного меню ===== */
 
 .hub-head {
