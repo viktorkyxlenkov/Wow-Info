@@ -133,7 +133,7 @@ strong {
   z-index: 0;
   pointer-events: none;
   background: url("Glav.jpg") center / cover no-repeat;
-  filter: blur(24px) brightness(0.4) saturate(1.15);
+  filter: blur(24px) brightness(0.82) saturate(1.2);
   transform: scale(1.15);
 }
 
@@ -348,7 +348,7 @@ strong {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 5, 4, 0.42) 0%, rgba(8, 5, 4, 0.08) 36%, rgba(8, 5, 4, 0.48) 100%);
+  background: linear-gradient(180deg, rgba(8, 5, 4, 0.16) 0%, rgba(8, 5, 4, 0) 32%, rgba(8, 5, 4, 0.18) 100%);
 }
 
 .hub {
