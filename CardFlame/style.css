@@ -133,7 +133,7 @@ strong {
   z-index: 0;
   pointer-events: none;
   background: url("Glav.jpg") center / cover no-repeat;
-  filter: blur(24px) brightness(0.82) saturate(1.2);
+  filter: blur(22px) brightness(0.98) saturate(1.28);
   transform: scale(1.15);
 }
 
@@ -163,6 +163,10 @@ strong {
   -webkit-user-drag: none;
 }
 
+.hub-scene__base {
+  filter: brightness(1.07) saturate(1.12) contrast(1.03);
+}
+
 /* ===== Анимация объектов главного фона ===== */
 
 .hub-scene__fx {
@@ -182,7 +186,7 @@ strong {
 }
 
 .fx-water-glow {
-  animation: fx-water-pulse 5s ease-in-out infinite;
+  animation: fx-water-pulse 4.6s ease-in-out infinite;
 }
 
 .fx-water {
@@ -190,10 +194,10 @@ strong {
   background-image: repeating-linear-gradient(
     180deg,
     rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.55) 2px,
-    rgba(255, 255, 255, 0) 5px,
-    rgba(255, 255, 255, 0.3) 8px,
-    rgba(255, 255, 255, 0) 13px
+    rgba(255, 255, 255, 0.85) 2px,
+    rgba(255, 255, 255, 0) 6px,
+    rgba(255, 255, 255, 0.5) 10px,
+    rgba(255, 255, 255, 0) 16px
   );
   background-size: 100% var(--water-step);
   background-repeat: repeat-y;
@@ -203,92 +207,157 @@ strong {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  opacity: 0.55;
-  animation: fx-water-flow 1.5s linear infinite;
+  opacity: 0.72;
+  animation: fx-water-flow 1.15s linear infinite;
 }
 
 .fx-water--a {
-  opacity: 0.5;
+  opacity: 0.72;
 }
 
 .fx-water--b {
-  --water-step: 36px;
+  --water-step: 38px;
   background-image: repeating-linear-gradient(
     180deg,
     rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.4) 3px,
-    rgba(255, 255, 255, 0) 7px,
-    rgba(255, 255, 255, 0.22) 11px,
-    rgba(255, 255, 255, 0) 17px
+    rgba(255, 255, 255, 0.6) 3px,
+    rgba(255, 255, 255, 0) 9px,
+    rgba(255, 255, 255, 0.36) 14px,
+    rgba(255, 255, 255, 0) 21px
   );
-  opacity: 0.38;
-  animation-duration: 2.3s;
-  animation-delay: -0.7s;
+  opacity: 0.55;
+  animation-duration: 1.75s;
+  animation-delay: -0.5s;
+}
+
+.fx-water-glints {
+  animation: fx-glint-twinkle 1.9s ease-in-out infinite alternate;
+}
+
+.fx-mist {
+  right: auto;
+  bottom: auto;
+  background: radial-gradient(ellipse at center, rgba(238, 250, 255, 0.85) 0%, rgba(238, 250, 255, 0.35) 42%, rgba(238, 250, 255, 0) 72%);
+  filter: blur(5px);
+  animation: fx-mist-puff 3.6s ease-in-out infinite;
+}
+
+.fx-mist--1 {
+  left: 69%;
+  top: 24%;
+  width: 13%;
+  height: 9%;
+}
+
+.fx-mist--2 {
+  left: 64%;
+  top: 49.5%;
+  width: 20%;
+  height: 11%;
+  animation-duration: 4.4s;
+  animation-delay: -1.3s;
+}
+
+.fx-mist--3 {
+  left: 66.5%;
+  top: 68.5%;
+  width: 17%;
+  height: 8%;
+  animation-duration: 5s;
+  animation-delay: -2.4s;
+}
+
+.fx-dome-shine {
+  inset: auto;
+  left: 25%;
+  top: 34.5%;
+  width: 30%;
+  height: 14%;
+  border-radius: 50%;
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 64%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  background-position: 135% 0;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, 0) 78%);
+  mask-image: radial-gradient(ellipse at center, #000 48%, rgba(0, 0, 0, 0) 78%);
+  filter: blur(2px);
+  opacity: 0;
+  animation: fx-dome-sweep 7s ease-in-out infinite;
 }
 
 .fx-portal-glow {
-  animation: fx-portal-pulse 4.6s ease-in-out infinite;
+  animation: fx-portal-pulse 3.8s ease-in-out infinite;
 }
 
 .fx-portal-swirl {
   transform-origin: 14.526% 26.12%;
-  animation: fx-portal-spin 22s linear infinite;
-  opacity: 0.85;
+  animation: fx-portal-spin 16s linear infinite;
+  opacity: 0.95;
 }
 
 .fx-purple-glow {
-  animation: fx-purple-pulse 4.2s ease-in-out infinite;
+  animation: fx-purple-pulse 3.6s ease-in-out infinite;
 }
 
 .fx-purple-sparkle {
-  animation: fx-sparkle-twinkle 2.4s ease-in-out infinite alternate;
+  animation: fx-sparkle-twinkle 2s ease-in-out infinite alternate;
+}
+
+.fx-fireflies {
+  animation: fx-firefly-drift 5.5s ease-in-out infinite alternate;
+}
+
+.fx-fireflies--b {
+  animation-duration: 7s;
+  animation-delay: -2.2s;
+  animation-direction: alternate-reverse;
 }
 
 @keyframes fx-gold-pulse {
   0%,
   100% {
-    opacity: 0.38;
+    opacity: 0.45;
   }
   50% {
-    opacity: 0.78;
+    opacity: 0.9;
   }
 }
 
 @keyframes fx-lantern-flicker {
   0%,
   100% {
-    opacity: 0.72;
+    opacity: 0.75;
   }
-  10% {
+  8% {
     opacity: 1;
   }
-  22% {
-    opacity: 0.58;
+  19% {
+    opacity: 0.52;
   }
-  35% {
-    opacity: 0.94;
+  30% {
+    opacity: 0.96;
   }
-  48% {
-    opacity: 0.68;
-  }
-  60% {
-    opacity: 1;
-  }
-  73% {
+  44% {
     opacity: 0.62;
   }
-  86% {
-    opacity: 0.9;
+  57% {
+    opacity: 1;
+  }
+  69% {
+    opacity: 0.55;
+  }
+  82% {
+    opacity: 0.93;
   }
 }
 
 @keyframes fx-water-pulse {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.35;
   }
   50% {
-    opacity: 0.68;
+    opacity: 0.85;
   }
 }
 
@@ -301,13 +370,54 @@ strong {
   }
 }
 
+@keyframes fx-glint-twinkle {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fx-mist-puff {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(2px) scale(0.96);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+
+@keyframes fx-dome-sweep {
+  0%,
+  55% {
+    background-position: 135% 0;
+    opacity: 0;
+  }
+  62% {
+    opacity: 0.85;
+  }
+  84% {
+    background-position: -35% 0;
+    opacity: 0.85;
+  }
+  93%,
+  100% {
+    background-position: -35% 0;
+    opacity: 0;
+  }
+}
+
 @keyframes fx-portal-pulse {
   0%,
   100% {
-    opacity: 0.5;
+    opacity: 0.45;
   }
   50% {
-    opacity: 0.95;
+    opacity: 1;
   }
 }
 
@@ -326,18 +436,32 @@ strong {
     opacity: 0.4;
   }
   50% {
-    opacity: 0.95;
+    opacity: 1;
   }
 }
 
 @keyframes fx-sparkle-twinkle {
   0% {
-    opacity: 0.35;
-    transform: translateY(2px);
+    opacity: 0.25;
+    transform: translateY(3px);
   }
   100% {
     opacity: 1;
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes fx-firefly-drift {
+  0% {
+    opacity: 0.35;
+    transform: translate(-4px, 4px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+    transform: translate(5px, -7px);
   }
 }
 
@@ -348,7 +472,7 @@ strong {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 5, 4, 0.16) 0%, rgba(8, 5, 4, 0) 32%, rgba(8, 5, 4, 0.18) 100%);
+  background: linear-gradient(180deg, rgba(8, 5, 4, 0.05) 0%, rgba(8, 5, 4, 0) 30%, rgba(8, 5, 4, 0.08) 100%);
 }
 
 .hub {
@@ -687,7 +811,7 @@ strong {
   padding: 6px 14px;
   border-radius: 999px;
   border: 1px solid rgba(255, 80, 66, 0.5);
-  background: rgba(60, 10, 8, 0.42);
+  background: rgba(48, 8, 6, 0.56);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.14em;
