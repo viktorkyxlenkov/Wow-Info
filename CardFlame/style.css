@@ -132,7 +132,7 @@ strong {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("seedream-5.0-flash_Vertical_mobile_game_world_map_background_9_16_aspect_ratio_stylized_2.5D_isomet-0.jpg") center / cover no-repeat;
+  background: url("seedream-5.0-flash_фон_без_зданий-0.jpg") center / cover no-repeat;
   filter: blur(24px) brightness(0.4) saturate(1.15);
   transform: scale(1.15);
 }
@@ -161,103 +161,6 @@ strong {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-}
-
-.hub-scene__fx {
-  mix-blend-mode: screen;
-  will-change: opacity, transform;
-}
-
-.fx-warm {
-  animation: fx-warm-pulse 5.2s ease-in-out infinite;
-}
-
-.fx-fire {
-  animation: fx-fire-flicker 2.8s linear infinite;
-}
-
-.fx-cyan {
-  animation: fx-cyan-pulse 6s ease-in-out infinite;
-}
-
-.fx-portal {
-  transform-origin: 13.867% 40.365%;
-  animation: fx-portal-spin 26s linear infinite;
-  opacity: 0.9;
-}
-
-.fx-purple {
-  animation: fx-purple-pulse 4.4s ease-in-out infinite;
-}
-
-@keyframes fx-warm-pulse {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-
-@keyframes fx-fire-flicker {
-  0%,
-  100% {
-    opacity: 0.72;
-  }
-  8% {
-    opacity: 1;
-  }
-  17% {
-    opacity: 0.56;
-  }
-  28% {
-    opacity: 0.95;
-  }
-  39% {
-    opacity: 0.64;
-  }
-  52% {
-    opacity: 1;
-  }
-  63% {
-    opacity: 0.58;
-  }
-  74% {
-    opacity: 0.9;
-  }
-  86% {
-    opacity: 0.68;
-  }
-}
-
-@keyframes fx-cyan-pulse {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-
-@keyframes fx-portal-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes fx-purple-pulse {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-  50% {
-    opacity: 1;
-  }
 }
 
 /* Затемнение под интерфейс. */
