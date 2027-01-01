@@ -132,7 +132,7 @@ strong {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("seedream-5.0-flash_фон_без_зданий-0.jpg") center / cover no-repeat;
+  background: url("Glav.jpg") center / cover no-repeat;
   filter: blur(24px) brightness(0.4) saturate(1.15);
   transform: scale(1.15);
 }
