@@ -132,7 +132,7 @@ strong {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url("Glav.jpg") center / cover no-repeat;
+  background: url("Glav-novi.jpg") center / cover no-repeat;
   filter: blur(22px) brightness(0.98) saturate(1.28);
   transform: scale(1.15);
 }
@@ -185,6 +185,10 @@ strong {
   animation: fx-lantern-flicker 2.6s linear infinite;
 }
 
+.fx-tree-lights {
+  animation: fx-tree-twinkle 2.6s linear infinite;
+}
+
 .fx-water-glow {
   animation: fx-water-pulse 4.6s ease-in-out infinite;
 }
@@ -201,8 +205,8 @@ strong {
   );
   background-size: 100% var(--water-step);
   background-repeat: repeat-y;
-  -webkit-mask-image: url("fx-water-mask.png");
-  mask-image: url("fx-water-mask.png");
+  -webkit-mask-image: url("fx-novi-water-mask.png");
+  mask-image: url("fx-novi-water-mask.png");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -281,7 +285,7 @@ strong {
 }
 
 .fx-portal-swirl {
-  transform-origin: 15.332% 25.521%;
+  transform-origin: 14.697% 26.367%;
   animation: fx-portal-spin 16s linear infinite;
   opacity: 0.95;
 }
@@ -302,6 +306,25 @@ strong {
   animation-duration: 7s;
   animation-delay: -2.2s;
   animation-direction: alternate-reverse;
+}
+
+@keyframes fx-tree-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  36% {
+    opacity: 0.55;
+  }
+  58% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.6;
+  }
 }
 
 @keyframes fx-gold-pulse {
@@ -480,6 +503,86 @@ strong {
   100% {
     opacity: 0.45;
     transform: translate(5px, -7px);
+  }
+}
+
+/* ===== Падающий снег (новогодний фон) ===== */
+
+.hub-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow-layer {
+  --snow-tile: 180px;
+  position: absolute;
+  inset: -12%;
+  background-repeat: repeat;
+  will-change: background-position;
+  animation: snow-fall 16s linear infinite;
+}
+
+.snow-layer--far {
+  --snow-tile: 180px;
+  background-image:
+    radial-gradient(circle at 6% 12%, rgba(255, 255, 255, 0.85) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 22% 44%, rgba(255, 255, 255, 0.65) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 38% 8%, rgba(255, 255, 255, 0.85) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 54% 62%, rgba(255, 255, 255, 0.6) 0 1.1px, transparent 1.8px),
+    radial-gradient(circle at 70% 28%, rgba(255, 255, 255, 0.8) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 86% 74%, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 14% 86%, rgba(255, 255, 255, 0.8) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 62% 90%, rgba(255, 255, 255, 0.65) 0 1.1px, transparent 1.8px),
+    radial-gradient(circle at 92% 48%, rgba(255, 255, 255, 0.75) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 46% 34%, rgba(255, 255, 255, 0.6) 0 0.9px, transparent 1.6px);
+  background-size: 100% var(--snow-tile);
+  transform: rotate(-3deg) scale(1.12);
+  animation-duration: 26s;
+}
+
+.snow-layer--mid {
+  --snow-tile: 250px;
+  background-image:
+    radial-gradient(circle at 10% 14%, rgba(255, 255, 255, 0.9) 0 2px, transparent 2.9px),
+    radial-gradient(circle at 26% 52%, rgba(255, 255, 255, 0.75) 0 1.7px, transparent 2.5px),
+    radial-gradient(circle at 42% 22%, rgba(255, 255, 255, 0.9) 0 2.2px, transparent 3.1px),
+    radial-gradient(circle at 58% 70%, rgba(255, 255, 255, 0.75) 0 1.8px, transparent 2.6px),
+    radial-gradient(circle at 74% 38%, rgba(255, 255, 255, 0.85) 0 2.1px, transparent 3px),
+    radial-gradient(circle at 90% 82%, rgba(255, 255, 255, 0.75) 0 1.7px, transparent 2.5px),
+    radial-gradient(circle at 34% 88%, rgba(255, 255, 255, 0.8) 0 1.9px, transparent 2.7px),
+    radial-gradient(circle at 66% 6%, rgba(255, 255, 255, 0.7) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 82% 58%, rgba(255, 255, 255, 0.85) 0 2px, transparent 2.9px);
+  background-size: 100% var(--snow-tile);
+  transform: rotate(4deg) scale(1.18);
+  animation-duration: 16s;
+  animation-delay: -6s;
+}
+
+.snow-layer--near {
+  --snow-tile: 360px;
+  background-image:
+    radial-gradient(circle at 8% 20%, rgba(255, 255, 255, 0.95) 0 2.4px, rgba(255, 255, 255, 0.35) 3.8px, transparent 4.8px),
+    radial-gradient(circle at 28% 62%, rgba(255, 255, 255, 0.9) 0 2.1px, rgba(255, 255, 255, 0.3) 3.3px, transparent 4.2px),
+    radial-gradient(circle at 46% 30%, rgba(255, 255, 255, 0.95) 0 2.7px, rgba(255, 255, 255, 0.35) 4.1px, transparent 5.2px),
+    radial-gradient(circle at 64% 82%, rgba(255, 255, 255, 0.9) 0 2.3px, rgba(255, 255, 255, 0.3) 3.6px, transparent 4.6px),
+    radial-gradient(circle at 84% 48%, rgba(255, 255, 255, 0.95) 0 2.9px, rgba(255, 255, 255, 0.35) 4.4px, transparent 5.6px),
+    radial-gradient(circle at 94% 12%, rgba(255, 255, 255, 0.85) 0 2px, rgba(255, 255, 255, 0.3) 3.2px, transparent 4.1px),
+    radial-gradient(circle at 18% 94%, rgba(255, 255, 255, 0.9) 0 2.4px, rgba(255, 255, 255, 0.3) 3.7px, transparent 4.7px);
+  background-size: 100% var(--snow-tile);
+  transform: rotate(-6deg) scale(1.25);
+  animation-duration: 9.5s;
+  animation-delay: -3s;
+}
+
+@keyframes snow-fall {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 var(--snow-tile);
   }
 }
 
